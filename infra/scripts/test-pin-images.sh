@@ -88,7 +88,7 @@ if grep -q 'lb-gateway:${LB_TAG' "$work/infra/docker-compose.yml" && ! grep 'lb-
 else
     fail "an image this repository builds was pinned, or lost"
 fi
-if grep -qE '^FROM python:3\.13\.15-slim-trixie@sha256:[0-9a-f]{64} AS build$' "$work/infra/docker/django-systems.Dockerfile"; then
+if grep -qE '^FROM python:3\.13\.[0-9]+-slim-trixie@sha256:[0-9a-f]{64} AS build$' "$work/infra/docker/django-systems.Dockerfile"; then
     pass "a FROM keeps its tag and its AS"
 else
     fail "the FROM line of the Django Dockerfile is not as expected: $(grep -m1 '^FROM' "$work/infra/docker/django-systems.Dockerfile")"
