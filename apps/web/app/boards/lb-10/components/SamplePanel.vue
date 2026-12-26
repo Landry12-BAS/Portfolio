@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import { LB10_SAMPLES } from '#shared/data/samples/lb10'
 import type { Lb10SampleId } from '#shared/data/samples/lb10'
 import { useLb10Words } from '../words'
+import { isOffered } from '../views'
 
 const props = defineProps<{
   /** The IDs of the samples that have a recording, or undefined while that is not known yet. */
@@ -28,6 +29,7 @@ const { t } = useI18n()
 const words = useLb10Words()
 const id = useId()
 
+const samples = LB10_SAMPLES.filter(item => isOffered(item.pack))
 const selected = ref<Lb10SampleId>(LB10_SAMPLES[0].id)
 const sample = computed(() => LB10_SAMPLES.find(item => item.id === selected.value) ?? LB10_SAMPLES[0])
 const hasRecording = computed(() => props.recorded?.includes(selected.value) === true)
@@ -48,7 +50,7 @@ const providerNames = computed(() => sample.value.providers.map(provider => word
         {{ t('lb10.samples.legend') }}
       </legend>
       <label
-        v-for="item in LB10_SAMPLES"
+        v-for="item in samples"
         :key="item.id"
         class="choice"
         :data-testid="`sample-${item.id}`"
@@ -193,7 +195,7 @@ const providerNames = computed(() => sample.value.providers.map(provider => word
   cursor: pointer;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-rule);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .choice:has(input:checked) {
   border-color: var(--lb-ink);

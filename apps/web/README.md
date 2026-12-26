@@ -1,13 +1,17 @@
 # apps/web: the site
 
-The portfolio's site, in Nuxt: the catalog and the datasheets of the ten systems in English and
-Czech, the server that stands between a visitor's browser and the back ends, and the evaluation
-boards, the live demos. Stack and reasons: [`docs/STACK.md`](../../docs/STACK.md). Security:
+The portfolio's site, in Nuxt: the home page and the pages of the ten projects in English and Czech, their demos, and
+the server that stands between a visitor's browser and the back ends. How it looks and why:
+[`docs/DESIGN.md`](../../docs/DESIGN.md). Stack and reasons: [`docs/STACK.md`](../../docs/STACK.md). Security:
 [`docs/SECURITY.md`](../../docs/SECURITY.md) (sections 2 and 3, "What the site's server does" and
 its threat model). Rules for the code: [`AGENTS.md`](../../AGENTS.md).
 
-Built so far: the catalog, the datasheets, the server (session, Turnstile, the proxy, the Scope's
-route, the recordings), the evaluation-board kit, **LB-01's board**, the reference every other
+Two kinds of demo live here. The six that run in the browser (LB-11 to LB-16) are an engine in `shared/labs` (plain
+TypeScript, no library, no Vue) with a board on the shared bench, and send nothing anywhere. The others have a back end
+and an evaluation board on the kit below. `shared/data/shelf.ts` says which projects are on the site; the six that left
+it keep their boards here, and only the test build still serves them, so that their journeys go on proving them.
+
+The boards with a back end: **LB-01's board**, the reference every other
 board follows, **LB-02's board**, the one that streams (a WebSocket) and can be installed as an app, and
 **LB-05's board** (the Data Analyst: a question that takes up to 90 seconds in one request, a result table, a chart
 drawn in the browser, and the safety demo), **LB-08's board** (the Workflow Automator: a graph on a canvas and as an
@@ -45,18 +49,24 @@ and the site refuses to start, naming the variable and never its value.
 
 ```
 app/
-  pages/systems/[slug]/index.vue   the datasheet            /systems/lb-01
-  pages/systems/[slug]/board.vue   the board page           /systems/lb-01/board
+  pages/index.vue                  the home page            /
+  pages/systems/[slug]/index.vue   a project's page         /systems/lb-01
+  pages/systems/[slug]/board.vue   its demo                 /systems/lb-01/board
   pages/runs/[runId].vue           a run's trace            /runs/<id>
+  components/home/                 the shelf and the bands of the home page
+  components/stage/                the ten scenes, one per project
+  components/lab/                  the bench of the browser demos, and their charts, map and drawing pad
   components/board/                the evaluation-board kit (components)
   board-kit/                       the kit's logic: plain modules, no Nuxt, tested alone
   boards/registry.ts               which systems have a board
   boards/<system>/                 one folder per board (LB-01: Lb01Board.vue, store.ts, ...; LB-05 also chart/; LB-04 also pdf/; LB-06 also socket.ts)
-  stores/                          Pinia: session, scope, replay (kit-wide), reading, catalog
+  stores/                          Pinia: session, scope, replay (kit-wide), reading
   plugins/00.zod-jitless.ts        Zod without `new Function`, which the CSP forbids
+  plugins/sheets.client.ts         names the sheet a page change grows from
 public/                            static files; LB-02's service worker is written by hand, its icon, manifests and offline pages are generated
 server/                            Nitro: api-routes.ts is the one list of routes
-shared/                            code the app, the server and the tests share: schemas, datasheets, samples
+shared/                            code the app, the server and the tests share: schemas, project texts, samples,
+                                   labs/ and router/ (the engines of LB-11 to LB-16), data/shelf.ts (what is on the site)
 i18n/locales/                      en.ts and cs.ts, and boards/<name>.en.ts / .cs.ts for each module
 scripts/                           samples, record-sample, record-fixtures, dev-with-mock, check-production-build
 test/  e2e/                        Vitest (unit, components, integration, contract, production-flag) and Playwright
@@ -99,9 +109,9 @@ visitor with no session of their own gets a 404 for a document that is not their
 
 A board is a demo wrapped in the same frame. Everything below is system-neutral.
 
-- **`<BoardShell>`**: the frame. A deep-blue title bar (part number, name, the badge **Live** or
-  **Replay**), a main column, a side column and the Scope across the full width below. The deep
-  blue marks live demos and nothing else.
+- **`<BoardShell>`**: the frame. The badge **Live** or **Replay**, a main column, a side column in the
+  project's pale wash and the Scope across the full width below. The page around it carries the
+  project's name on its colour.
 - **`<BoardLimitsPanel>`**: what is left of the visitor's day and when it starts again, and in the
   Technical reading the datasheet's own operating limits (the board never states a limit the
   datasheet doesn't).

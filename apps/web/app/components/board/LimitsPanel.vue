@@ -111,7 +111,7 @@ const rows = computed(() => props.limits.map(row => ({ label: row.label, value: 
 }
 
 .resets {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 </style>

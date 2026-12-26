@@ -2,7 +2,7 @@
 
 Rev C · 27 Sep 2026 · the owner's logo, traced to vector
 
-The logo of Landry Bodjona is an L and a stemless B joined by a blue ribbon. The ribbon
+The logo of Tchiwa Kibolou Bodjona is an L and a stemless B joined by a blue ribbon. The ribbon
 runs from the B's middle bar down to the foot of the L. The owner designed it in two
 versions: ink on white for the light theme and brushed silver on black for the dark
 theme. Both originals are in [`source/`](source).

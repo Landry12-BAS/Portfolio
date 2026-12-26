@@ -43,7 +43,7 @@ test.describe('replays', () => {
 
   test('say there is no recording of a prepared edit yet, and offer it live only', async ({ page }) => {
     await openBoard(page)
-    await chooseSample(page, 'planner-records-later')
+    await chooseSample(page, 'sql-writer-unchanged')
     await expect(page.getByTestId('no-recording')).toBeVisible()
     await expect(page.getByTestId('replay-sample')).toBeDisabled()
     await expect(page.getByTestId('live-sample')).toBeEnabled()
@@ -140,7 +140,7 @@ test.describe('live runs', () => {
 test.describe('the prompt and the day\'s run', () => {
   test('check the prompt as it is typed, keep the run back until it can run, and put production\'s prompt back', async ({ page }) => {
     await openBoard(page)
-    await chooseTarget(page, 'lb02-planner')
+    await chooseTarget(page, 'lb01-drafter')
     const production = await promptOf(page)
     const writes = watchWrites(page)
     await setPrompt(page, `${production.replace('{{language}}', 'English')} {{tomorrow}}`)
@@ -246,7 +246,7 @@ test.describe('the nightly, the reading modes, the keyboard, Czech and a phone',
     })
     await control(page, 'baselines', { baselines: [{ pack: 'lb01-drafter', pack_version: '0123456789abcdef', alias: 'lb-eval-groq-120b', score: 0.8, low: 0.6, high: 1, cases: 20, measured_on: '2026-10-01', source: 'live' }] })
     await openBoard(page)
-    await expect(page.getByTestId('nightly-results')).toContainText('LB-01 reply drafter')
+    await expect(page.getByTestId('nightly-results')).toContainText('Reply drafter, support desk')
     await expect(page.getByTestId('judge-row')).toHaveAttribute('data-counts', 'false')
     await expect(page.getByTestId('baseline-row')).toHaveCount(1)
   })
@@ -273,8 +273,8 @@ test.describe('the nightly, the reading modes, the keyboard, Czech and a phone',
     const drafter = page.getByTestId('target-lb01-drafter').locator('input')
     await drafter.focus()
     await page.keyboard.press('ArrowDown')
-    await expect(page.getByTestId('target-lb02-planner').locator('input')).toBeChecked()
-    await expect(page.getByTestId('target-details')).toHaveAttribute('data-pack', 'lb02-planner')
+    await expect(page.getByTestId('target-lb05-sql-writer').locator('input')).toBeChecked()
+    await expect(page.getByTestId('target-details')).toHaveAttribute('data-pack', 'lb05-sql-writer')
     const editor = page.getByTestId('prompt-input')
     await editor.focus()
     await page.keyboard.press('End')

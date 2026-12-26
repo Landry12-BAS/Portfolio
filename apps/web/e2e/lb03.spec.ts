@@ -337,7 +337,9 @@ test.describe('a document read live', () => {
     await expect(page).toHaveURL(/\/runs\/run-[\da-f]{20}$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trace of a run')
     await expect(page.getByTestId('scope-row').first()).toContainText('invoice reading')
-    await expect(page.locator('.facts a[href="/systems/lb-03"]')).toContainText('LB-03')
+    // Off the site since 2026-12-26: its name stands there, with no page to link to.
+    await expect(page.locator('.facts')).toContainText('Invoice Reader')
+    await expect(page.locator('.facts a')).toHaveCount(0)
   })
 
   test('works in Czech, from the visitor\'s own file to a corrected field', async ({ page }) => {
@@ -516,11 +518,10 @@ test.describe('when something fails', () => {
   })
 })
 
-test.describe('reading modes, the datasheet link and the page', () => {
-  test('shows less in the Brief reading, and the datasheet links to the board in both languages', async ({ page }) => {
+test.describe('reading modes, the project link and the page', () => {
+  test('shows less in the Brief reading, and the project page links to the demo in both languages', async ({ page }) => {
     await page.goto('/systems/lb-03')
-    await expect(page.getByText('The evaluation board for this part is open.')).toBeVisible()
-    await page.getByRole('link', { name: 'Open the evaluation board' }).first().click()
+    await page.getByRole('link', { name: 'Open the demo' }).first().click()
     await expect(page).toHaveURL(/\/systems\/lb-03\/board$/)
     await expect(page.getByTestId('quota')).toContainText('10 of 10')
 
@@ -536,7 +537,7 @@ test.describe('reading modes, the datasheet link and the page', () => {
     await expect(page.getByTestId('quota')).toBeVisible()
 
     await page.goto('/cs/systems/lb-03')
-    await page.getByRole('link', { name: 'Otevřít vývojovou desku' }).first().click()
+    await page.getByRole('link', { name: 'Otevřít demo' }).first().click()
     await expect(page).toHaveURL(/\/cs\/systems\/lb-03\/board$/)
   })
 

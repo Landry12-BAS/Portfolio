@@ -166,14 +166,14 @@ function numberOf(id: string): number | undefined {
 .cite {
   margin-left: 4px;
   font-family: var(--lb-font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .flag {
   display: block;
   margin-top: 4px;
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .sources {
@@ -201,22 +201,19 @@ function numberOf(id: string): number | undefined {
 }
 
 .source-title {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
 .num {
   margin-right: 8px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .source-text {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 </style>

@@ -12,6 +12,7 @@ import { nightlyEvalSchema, nightlyJudgeSchema } from '../schemas'
 import type { Lb10NightlyRow } from '../schemas'
 import { useLb10Store } from '../store'
 import { useLb10Words } from '../words'
+import { isOffered } from '../views'
 
 const { t } = useI18n()
 const words = useLb10Words()
@@ -67,10 +68,11 @@ function judgeRows(rows: readonly Lb10NightlyRow[]) {
   })
 }
 
-const evals = computed(() => evalRows(nightly.value))
-const judges = computed(() => judgeRows(nightly.value))
-const unreadable = computed(() => nightly.value.length > evals.value.length + judges.value.length)
-const committed = computed(() => baselines.value.map((baseline, index) => ({
+const offered = computed(() => nightly.value.filter(row => isOffered(row.pack)))
+const evals = computed(() => evalRows(offered.value))
+const judges = computed(() => judgeRows(offered.value))
+const unreadable = computed(() => offered.value.length > evals.value.length + judges.value.length)
+const committed = computed(() => baselines.value.filter(baseline => isOffered(baseline.pack)).map((baseline, index) => ({
   key: index,
   pack: packName(baseline.pack),
   alias: baseline.alias,

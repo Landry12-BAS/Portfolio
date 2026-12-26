@@ -99,7 +99,7 @@ pre {
   margin: 0;
   padding: 10px 12px;
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -145,7 +145,7 @@ code {
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .copy:hover {
@@ -153,7 +153,7 @@ code {
 }
 
 .copied {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 </style>

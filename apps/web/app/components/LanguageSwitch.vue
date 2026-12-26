@@ -25,7 +25,6 @@ const links = computed(() => locales.value.map(item => ({
 <template>
   <nav
     class="langs"
-    :class="{ 'langs--expanded': props.showFullLabels }"
     :aria-label="t('toolbar.language')"
   >
     <NuxtLink
@@ -33,12 +32,11 @@ const links = computed(() => locales.value.map(item => ({
       :key="link.code"
       :to="link.to"
       class="lang"
-      :class="{ 'lang--expanded': props.showFullLabels }"
       :lang="link.language"
       :hreflang="link.language"
       :aria-current="link.code === locale ? 'true' : undefined"
     >
-      <span class="lang-short">{{ link.short }}</span><span :class="props.showFullLabels ? 'lang-full' : 'lb-sr-only'"> {{ link.name }}</span>
+      <span>{{ link.short }}</span><span :class="props.showFullLabels ? 'lang-full' : 'lb-sr-only'"> {{ link.name }}</span>
     </NuxtLink>
   </nav>
 </template>
@@ -47,8 +45,8 @@ const links = computed(() => locales.value.map(item => ({
 .langs {
   display: inline-flex;
   flex: none;
-  border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border: 1px solid var(--lb-rule);
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -57,16 +55,21 @@ const links = computed(() => locales.value.map(item => ({
   align-items: center;
   justify-content: center;
   min-width: 36px;
-  min-height: 32px;
-  padding: 0 10px;
-  font: 600 11.5px/1 var(--lb-font-mono);
-  letter-spacing: 0.06em;
+  min-height: 36px;
+  padding: 0 11px;
+  font: 600 13.5px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   text-decoration: none;
 }
 
+/* The full name follows the short one in the narrow screens' panel. */
+.lang-full {
+  margin-left: 0.35em;
+  font-weight: 450;
+}
+
 .lang + .lang {
-  border-left: 1.5px solid var(--lb-ink);
+  border-left: 1px solid var(--lb-rule);
 }
 
 .lang:hover {
@@ -74,8 +77,8 @@ const links = computed(() => locales.value.map(item => ({
 }
 
 .lang[aria-current="true"] {
-  color: var(--lb-sheet);
-  background: var(--lb-ink);
+  background: var(--lb-shade);
+  box-shadow: inset 0 -2px var(--lb-ink);
 }
 
 .lang:focus-visible {

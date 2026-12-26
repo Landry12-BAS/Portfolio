@@ -4,7 +4,7 @@
 import type { KitMessages } from './kit.en'
 
 const kit = {
-  title: 'Vývojová deska',
+  title: 'demo',
   live: 'Živě',
   replay: 'Přehrání',
   side: 'Limity a záznam běhu',

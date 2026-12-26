@@ -112,16 +112,14 @@ function iconFor(state: StepState): 'success' | 'play' | 'clock' | 'close' | 'er
 .label::before {
   margin-right: 8px;
   font-family: var(--lb-font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--lb-graphite);
   content: counter(step, decimal-leading-zero);
 }
 
 .time,
 .state {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -131,7 +129,6 @@ function iconFor(state: StepState): 'success' | 'play' | 'clock' | 'close' | 'er
 }
 
 .state {
-  text-transform: uppercase;
 }
 
 .step[data-state="running"] {

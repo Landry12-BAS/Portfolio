@@ -254,7 +254,7 @@ const groups = computed<FigureGroup[]>(() => byProvider(props.report).map((group
   gap: 4px;
 }
 .group-name {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .line {
@@ -267,7 +267,7 @@ const groups = computed<FigureGroup[]>(() => byProvider(props.report).map((group
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .key {
   flex: none;
@@ -295,7 +295,7 @@ const groups = computed<FigureGroup[]>(() => byProvider(props.report).map((group
   stroke-width: 1.5;
 }
 .line-value {
-  font-size: 12.5px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 .axis {
@@ -307,7 +307,7 @@ const groups = computed<FigureGroup[]>(() => byProvider(props.report).map((group
   position: absolute;
   top: 0;
   font-family: var(--lb-font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--lb-graphite);
   white-space: nowrap;
   transform: translateX(-50%);
@@ -320,7 +320,7 @@ const groups = computed<FigureGroup[]>(() => byProvider(props.report).map((group
   gap: 2px;
   padding-left: 18px;
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 @container (max-width: 520px) {
   .line {

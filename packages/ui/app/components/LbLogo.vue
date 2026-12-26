@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
   label?: string
 }>(), {
   height: 32,
-  label: 'LB, Landry Bodjona',
+  label: 'LB, Tchiwa Kibolou Bodjona',
 })
 
 // The width that keeps the mark in proportion, to one decimal place.

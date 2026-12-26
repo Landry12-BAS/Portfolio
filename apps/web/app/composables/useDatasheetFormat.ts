@@ -11,9 +11,9 @@ export function useDatasheetFormat() {
 
   /** A duration as the Scope prints it: instants under 10 ms, milliseconds under a second, seconds with one decimal above. */
   function duration(ms: number): string {
-    if (ms < 10) return t('home.hero.scope.instant')
-    if (ms < 1000) return t('home.hero.scope.ms', { n: digits.value.format(Math.round(ms)) })
-    return t('home.hero.scope.s', { n: digits.value.format(Math.round(ms / 100) / 10) })
+    if (ms < 10) return t('datasheet.format.instant')
+    if (ms < 1000) return t('datasheet.format.ms', { n: digits.value.format(Math.round(ms)) })
+    return t('datasheet.format.s', { n: digits.value.format(Math.round(ms / 100) / 10) })
   }
 
   /** A count with the language's grouping, such as 1,351 or 1 351. */

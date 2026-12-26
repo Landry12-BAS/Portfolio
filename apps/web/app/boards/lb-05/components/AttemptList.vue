@@ -97,11 +97,8 @@ const { t } = useI18n()
 }
 
 .number {
-  font-family: var(--lb-font-mono);
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .verdict {
@@ -118,7 +115,7 @@ const { t } = useI18n()
 .message {
   display: grid;
   gap: 2px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 </style>

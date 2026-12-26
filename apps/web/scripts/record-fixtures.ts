@@ -61,11 +61,10 @@ const SAMPLES: Readonly<Record<string, readonly string[]>> = {
   // a task). The newsletter draft is left without a recording on purpose, so the tests can see a sample
   // that has none and run it live.
   'lb-09': ['monday-roasting-plan', 'weekend-staffing'],
-  // The drafter's word limit (one lucky case won back, which the paired interval calls no detectable difference), the
-  // classifier without its JSON rule on both providers (prose back on every case, a verdict of worse) and the SQL writer
-  // unchanged (production's prompt alone, run once). The planner's and the generator's edits have no recording on purpose,
-  // so the tests can see a prepared edit that has none.
-  'lb-10': ['drafter-word-limit', 'classifier-without-json', 'sql-writer-unchanged'],
+  // The drafter's word limit (one lucky case won back, which the paired interval calls no detectable difference) and the
+  // classifier without its JSON rule on both providers (prose back on every case, a verdict of worse). The SQL writer's,
+  // the third edit the site offers, has no recording on purpose, so the tests can see a prepared edit that has none.
+  'lb-10': ['drafter-word-limit', 'classifier-without-json'],
 }
 
 // The moment LB-02's mock stands still at.

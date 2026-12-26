@@ -347,7 +347,7 @@ blockquote {
 
 .source {
   max-width: 70ch;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -365,14 +365,14 @@ blockquote {
 }
 
 .facts dt {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .facts dd {
   margin: 0;
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 </style>

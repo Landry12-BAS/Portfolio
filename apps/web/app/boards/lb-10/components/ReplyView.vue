@@ -164,7 +164,7 @@ const graders = computed(() => props.outcome.grades.map((grade, index) => ({
 }
 .note {
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   border: 1.5px dashed var(--lb-ink);
 }
 .graders {
@@ -183,7 +183,7 @@ const graders = computed(() => props.outcome.grades.map((grade, index) => ({
   gap: 1px;
 }
 .grades .lb10-status {
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .grades .lb10-hint {
   overflow-wrap: anywhere;

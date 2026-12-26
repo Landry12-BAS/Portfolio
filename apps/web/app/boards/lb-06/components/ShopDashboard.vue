@@ -183,10 +183,7 @@ const note = computed(() => (te(`lb06.metricNotes.${metric.value}`) ? t(`lb06.me
 }
 .metrics legend {
   margin-bottom: 4px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 .metric {
@@ -195,10 +192,10 @@ const note = computed(() => (te(`lb06.metricNotes.${metric.value}`) ? t(`lb06.me
   align-items: center;
   min-height: 32px;
   padding: 4px 10px;
-  font-size: 13px;
+  font-size: 13.5px;
   cursor: pointer;
   border: 1.5px solid var(--lb-rule);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .metric:has(input:checked) {
   font-weight: 700;
@@ -215,11 +212,8 @@ const note = computed(() => (te(`lb06.metricNotes.${metric.value}`) ? t(`lb06.me
 }
 .legend h4 {
   margin: 0 0 4px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--lb-graphite);
 }
 .legend ul {
@@ -228,7 +222,7 @@ const note = computed(() => (te(`lb06.metricNotes.${metric.value}`) ? t(`lb06.me
   gap: 4px 16px;
   padding: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   list-style: none;
 }
 .letter {

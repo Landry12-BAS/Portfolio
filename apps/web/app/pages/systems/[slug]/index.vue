@@ -1,479 +1,423 @@
 <script setup lang="ts">
-// A system's datasheet page (/systems/lb-01, /cs/systems/lb-01): identity, the Brief or
-// Technical reading, the operating limits, what its recordings measured, its build status, and
-// links to the parts before and after it. An unknown part number answers a real 404.
+// A project's page (/systems/lb-01, /cs/systems/lb-01): on a sheet of its colour, its name, what it does and the
+// project at work; under it the problem, what a visitor can try, how one run goes, the decisions behind it and its
+// limits, with what its recordings measured where there are any; and at the foot the way to the next project.
+// An unknown address answers a real 404.
 import { LbIcon } from '@lb/icons'
-import { storeToRefs } from 'pinia'
 
 import { findSystemIn } from '#shared/data/datasheets'
 import { FIGURES, MEASURED } from '#shared/data/measured'
-import { hasBoard } from '~/boards/registry'
-import { useReadingStore } from '~/stores/reading'
+import { codeFolderOf, IN_BROWSER, isOnSite, ON_SITE } from '#shared/data/shelf'
+import { OWNER, REPOSITORY, SITE } from '#shared/owner'
 
-// Key the page by path so moving between parts, or languages, builds a fresh page.
+// Key the page by path so moving between projects, or languages, builds a fresh page.
 definePageMeta({ key: route => route.path })
 
 const { t, te } = useI18n()
 const route = useRoute()
 const locale = useLocaleCode()
-const datasheets = useDatasheets()
 
-const system = findSystemIn(String(route.params.slug), locale.value)
-if (!system) {
-  throw createError({ statusCode: 404, statusMessage: 'Part not found' })
+const project = findSystemIn(String(route.params.slug), locale.value)
+if (!project) {
+  throw createError({ statusCode: 404, statusMessage: 'Project not found' })
 }
 
-const canonicalUrl = computed(() => `https://landrybodjona.com${locale.value === 'cs' ? '/cs' : ''}/systems/${system.slug}`)
+const address = `${SITE}${locale.value === 'cs' ? '/cs' : ''}/systems/${project.slug}`
 useSeoMeta({
-  title: `${system.part} ${system.name}`,
-  description: system.function,
+  title: project.name,
+  description: project.function,
   ogType: 'article',
-  ogTitle: `${system.part} ${system.name} · Landry Bodjona`,
-  ogDescription: system.function,
-  ogUrl: () => canonicalUrl.value,
+  ogTitle: `${project.name} · ${OWNER}`,
+  ogDescription: project.function,
+  ogUrl: address,
   twitterCard: 'summary',
 })
-// Static canonical metadata only. JSON-LD requires a server-only Trusted Types-safe path.
-useHead(() => ({
-  link: [{ rel: 'canonical', href: canonicalUrl.value }],
-}))
+useHead({ link: [{ rel: 'canonical', href: address }] })
 
-// The reading mode is shared with every datasheet and board, and remembered between visits.
-const { mode } = storeToRefs(useReadingStore())
-// A part whose evaluation board has shipped links to it, and says so in its status.
-const board = hasBoard(system.slug)
+const code = `${REPOSITORY}/tree/main/${codeFolderOf(project)}`
+const inBrowser = IN_BROWSER.includes(project.slug)
 
-// What the system's recordings measured, for the parts that have recordings reduced to the page:
-// the first figure is one run's time per step, the second table is every curated sample's figures.
-const figure = FIGURES[system.slug]
-const measured = MEASURED[system.slug]
-// The board's strings, where each sample has its title in the visitor's language, live under lb01, lb02 and so on.
-const systemKey = system.slug.replace('-', '')
-const figureSample = figure ? (te(`${systemKey}.samples.${figure.sample}.title`) ? t(`${systemKey}.samples.${figure.sample}.title`) : figure.sample) : ''
+// What the project's recordings measured, for those that have recordings reduced to the page: the figure is one run's
+// time per step, the table is every curated sample's figures.
+const figure = FIGURES[project.slug]
+const measured = MEASURED[project.slug]
+// The demo's strings, where each sample has its title in the visitor's language, live under lb01, lb02 and so on.
+const systemKey = project.slug.replace('-', '')
+const figureTitle = figure ? `${systemKey}.samples.${figure.sample}.title` : ''
+const figureSample = figure ? (te(figureTitle) ? t(figureTitle) : figure.sample) : ''
 
-// The parts before and after this one, for the pager at the bottom.
-const index = datasheets.value.findIndex(item => item.slug === system.slug)
-const previous = datasheets.value[index - 1]
-const next = datasheets.value[index + 1]
+// The project after this one, and after the last the first again.
+const place = (ON_SITE as readonly string[]).indexOf(project.slug)
+const next = findSystemIn(ON_SITE[(place + 1) % ON_SITE.length]!, locale.value)!
 </script>
 
 <template>
   <article
-    v-if="system"
-    class="part"
+    v-if="project"
+    class="project"
+    :data-project="project.slug"
   >
-    <header class="part-head">
-      <div class="pn">
-        <LbIcon
-          :name="system.icon"
-          :size="30"
-        />
-        <span>{{ system.part }}</span>
-      </div>
-      <div>
-        <h1>{{ system.name }}</h1>
-        <p class="fn">
-          {{ system.function }}
-        </p>
-        <!-- The datasheet's one action, where the eye lands: the status line at the foot of the page
-             repeats it for a visitor who read to the end. -->
-        <NuxtLinkLocale
-          v-if="board"
-          :to="`/systems/${system.slug}/board`"
-          class="board-cta"
+    <header
+      class="top lb-stock"
+      data-sheet="open"
+    >
+      <div class="lb-wrap">
+        <h1 class="lb-display">
+          {{ project.name }}
+        </h1>
+        <div class="lead">
+          <p class="does">
+            {{ project.function }}
+          </p>
+          <p class="ways">
+            <NuxtLinkLocale
+              class="lb-button"
+              :to="`/systems/${project.slug}/board`"
+            >
+              {{ t('datasheet.openDemo') }}
+              <LbIcon
+                name="arrow-right"
+                :size="18"
+                tone="mono"
+              />
+            </NuxtLinkLocale>
+            <a
+              class="lb-button lb-button--plain"
+              :href="code"
+              rel="noopener"
+            >
+              {{ t('datasheet.source') }}
+              <LbIcon
+                name="arrow-up-right"
+                :size="18"
+                tone="mono"
+              />
+            </a>
+          </p>
+        </div>
+        <div
+          v-if="isOnSite(project.slug)"
+          class="scene"
         >
-          {{ t('datasheet.openBoard') }}
-          <LbIcon
-            name="arrow-right"
-            :size="16"
-          />
-        </NuxtLinkLocale>
-      </div>
-      <div class="meta">
-        <!-- Solid whatever the phase: all three are built. -->
-        <LbPill variant="solid">
-          {{ t('datasheet.phase', { n: system.phase }) }}
-        </LbPill>
-        <span class="meta-line">{{ system.runtime }} · {{ t('datasheet.size', { size: system.size }) }}</span>
-        <p class="meta-does">
-          <span class="lb-label">{{ t('datasheet.visitorDoes') }}</span>
-          {{ system.visitorAction }}
-        </p>
+          <ProjectStage :slug="project.slug" />
+          <p
+            v-if="inBrowser"
+            class="note"
+          >
+            {{ t('datasheet.browserNote') }}
+          </p>
+        </div>
       </div>
     </header>
 
-    <ReadingModeSwitch />
-
-    <div
-      class="part-body"
-      :class="{ brief: mode === 'brief' }"
-    >
-      <div class="col">
-        <div class="fld">
-          <h2>{{ t('datasheet.problem') }}</h2>
-          <p>{{ system.problem }}</p>
-        </div>
-        <div class="fld">
-          <h2>{{ t('datasheet.tryIt') }}</h2>
-          <p>{{ system.tryIt }}</p>
-        </div>
-        <div class="fld">
-          <h2>{{ t('datasheet.proves') }}</h2>
-          <p>{{ system.proves }}</p>
-        </div>
-        <ul
-          class="tags"
-          :aria-label="t('datasheet.techniques')"
+    <div class="body lb-wrap">
+      <section class="story">
+        <h2 class="lb-display">
+          {{ t('datasheet.problem') }}
+        </h2>
+        <p class="big">
+          {{ project.problem }}
+        </p>
+      </section>
+      <section class="story">
+        <h2 class="lb-display">
+          {{ t('datasheet.tryIt') }}
+        </h2>
+        <p>{{ project.tryIt }}</p>
+      </section>
+      <section class="story">
+        <h2 class="lb-display">
+          {{ t('datasheet.chain') }}
+        </h2>
+        <!-- A project with a recorded run shows its steps timed; the others list them. -->
+        <DatasheetRunFigure
+          v-if="figure"
+          :trace="figure"
+          :sample-title="figureSample"
+          :labels="project.chain"
+        />
+        <ol
+          v-else
+          class="chain"
         >
           <li
-            v-for="tag in system.tags"
-            :key="tag"
+            v-for="step in project.chain"
+            :key="step"
           >
-            {{ tag }}
+            {{ step }}
+          </li>
+        </ol>
+      </section>
+      <section class="story">
+        <h2 class="lb-display">
+          {{ t('datasheet.highlights') }}
+        </h2>
+        <ul class="decisions">
+          <li
+            v-for="line in project.highlights"
+            :key="line"
+          >
+            {{ line }}
           </li>
         </ul>
-      </div>
-      <div
-        v-if="mode === 'technical'"
-        class="col"
+      </section>
+      <section
+        v-if="measured"
+        class="story"
       >
-        <div class="fld">
-          <h2>{{ t('datasheet.chain') }}</h2>
-          <!-- A part with a recorded run shows its chain timed, step by step; the others list the chain. -->
-          <DatasheetRunFigure
-            v-if="figure"
-            :trace="figure"
-            :sample-title="figureSample"
-            :labels="system.chain"
-          />
-          <ol
-            v-else
-            class="chain"
-          >
-            <li
-              v-for="step in system.chain"
-              :key="step"
-            >
-              <span>{{ step }}</span>
-            </li>
-          </ol>
-        </div>
-        <div class="fld">
-          <h2>{{ t('datasheet.stack') }}</h2>
-          <p class="stackline">
-            {{ system.stack.join(' · ') }}
-          </p>
-        </div>
-        <div class="fld">
-          <h2>{{ t('datasheet.highlights') }}</h2>
-          <ul class="hl">
-            <li
-              v-for="line in system.highlights"
-              :key="line"
-            >
-              {{ line }}
-            </li>
-          </ul>
-        </div>
-        <LbSpecTable
-          :caption="t('datasheet.limitsTable')"
-          :columns="[t('datasheet.limit'), t('datasheet.value')]"
-          :rows="[...system.limits]"
+        <h2 class="lb-display">
+          {{ t('datasheet.measured.title') }}
+        </h2>
+        <DatasheetMeasuredTable
+          :rows="measured"
+          :system-key="systemKey"
         />
-      </div>
+      </section>
+      <section class="story">
+        <h2 class="lb-display">
+          {{ t('datasheet.limits') }}
+        </h2>
+        <div class="limits">
+          <LbSpecTable
+            :columns="[t('datasheet.limit'), t('datasheet.value')]"
+            :rows="[...project.limits]"
+          />
+          <dl class="facts">
+            <div>
+              <dt>{{ t('datasheet.runsOn') }}</dt>
+              <dd>{{ inBrowser ? t('datasheet.inBrowser') : project.runtime }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('datasheet.stack') }}</dt>
+              <dd>{{ project.stack.join(', ') }}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </div>
 
-    <DatasheetMeasuredTable
-      v-if="measured && mode === 'technical'"
-      :rows="measured"
-      :system-key="systemKey"
-    />
-
-    <p class="status">
-      <span class="lb-label">{{ t('datasheet.status') }}</span>
-      {{ board ? t('datasheet.boardOpen') : t('datasheet.statusText', { n: system.phase }) }}
-      <NuxtLinkLocale
-        v-if="board"
-        :to="`/systems/${system.slug}/board`"
-        class="board-link"
-      >
-        {{ t('datasheet.openBoard') }}
-        <LbIcon
-          name="arrow-right"
-          :size="16"
-        />
-      </NuxtLinkLocale>
-    </p>
-
     <nav
-      class="pager"
-      :aria-label="t('datasheet.otherParts')"
+      class="next"
+      data-sheet=""
+      :data-project="next.slug"
+      :aria-label="t('datasheet.next')"
     >
-      <NuxtLinkLocale
-        v-if="previous"
-        :to="`/systems/${previous.slug}`"
-        class="pager-link"
-      >
-        <LbIcon
-          name="arrow-left"
-          :size="16"
-        />
-        {{ previous.part }} {{ previous.name }}
-      </NuxtLinkLocale>
-      <NuxtLinkLocale
-        :to="{ path: '/', hash: '#systems' }"
-        class="pager-link"
-      >
-        {{ t('datasheet.allSystems') }}
-      </NuxtLinkLocale>
-      <NuxtLinkLocale
-        v-if="next"
-        :to="`/systems/${next.slug}`"
-        class="pager-link"
-      >
-        {{ next.part }} {{ next.name }}
-        <LbIcon
-          name="arrow-right"
-          :size="16"
-        />
-      </NuxtLinkLocale>
+      <div class="lb-wrap">
+        <NuxtLinkLocale
+          class="on"
+          :to="`/systems/${next.slug}`"
+        >
+          <span>{{ t('datasheet.next') }}</span>
+          <strong class="lb-display">{{ next.name }}</strong>
+        </NuxtLinkLocale>
+        <NuxtLinkLocale
+          class="lb-button lb-button--plain"
+          :to="{ path: '/', hash: '#projects' }"
+        >
+          {{ t('datasheet.all') }}
+        </NuxtLinkLocale>
+      </div>
     </nav>
   </article>
 </template>
 
 <style scoped>
-.part {
+.top .lb-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-}
-
-.part-head {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) minmax(0, 15rem);
-  gap: 8px 24px;
-  align-items: start;
-  padding-top: 18px;
-  border-top: 3px solid var(--lb-ink);
-}
-
-.pn {
-  display: grid;
-  gap: 10px;
-  justify-items: start;
-  font-family: var(--lb-font-mono);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 60px) clamp(32px, 5vw, 84px);
+  align-items: end;
+  padding-block: clamp(32px, 4vw, 60px) clamp(36px, 4.4vw, 64px);
 }
 
 h1 {
-  font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
-  font-weight: 800;
-  font-stretch: 118%;
-  line-height: 1;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
 }
 
-.fn {
-  max-width: 60ch;
-  margin-top: 10px;
-  font-size: 17px;
+.lead {
+  display: grid;
+  gap: 22px;
+}
+
+.does {
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   line-height: 1.45;
 }
 
-.meta {
+.ways {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  text-align: right;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.meta-line {
-  font-family: var(--lb-font-mono);
-  font-size: 10.5px;
-  color: var(--lb-graphite);
-  white-space: nowrap;
-}
-
-.meta-does {
-  display: grid;
-  gap: 2px;
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.part-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  gap: 30px;
-}
-
-.part-body.brief {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.col {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  align-content: start;
+.scene {
+  grid-column: 1 / -1;
   min-width: 0;
 }
 
-.fld h2 {
-  margin-bottom: 6px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lb-graphite);
+.note {
+  padding-top: 18px;
+  font-size: 14.5px;
 }
 
-.fld p {
-  max-width: 64ch;
+.body {
+  padding-block: clamp(24px, 4vw, 64px) clamp(56px, 8vw, 120px);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0;
-  list-style: none;
+/* Each part of the story: its name in the margin, its text in the measure. */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 18px clamp(32px, 5vw, 84px);
+  padding-block: clamp(36px, 4.5vw, 64px);
+  border-top: 1px solid var(--lb-rule);
 }
 
-.tags li {
-  padding: 3px 7px;
-  font-family: var(--lb-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--lb-graphite);
-  border: 1px solid var(--lb-rule);
-  border-radius: 2px;
+.story:first-child {
+  border-top: 0;
 }
 
+h2 {
+  font-size: clamp(1.35rem, 1.7vw, 1.6rem);
+}
+
+.story > p {
+  max-width: 62ch;
+  font-size: 1.1rem;
+}
+
+.story > .big {
+  max-width: 52ch;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+}
+
+/* The steps of a run, numbered because their order is the point, joined by a line in the project's colour. */
 .chain {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 0;
+  counter-reset: step;
   padding: 0;
   list-style: none;
 }
 
 .chain li {
-  display: inline-flex;
-  align-items: center;
+  position: relative;
+  padding: 0 0 26px 56px;
+  font-size: 1.2rem;
+  font-weight: 550;
+  line-height: 34px;
+  counter-increment: step;
 }
 
-.chain span {
-  padding: 4px 7px;
-  font-family: var(--lb-font-mono);
-  font-size: 10.5px;
-  font-stretch: 87.5%;
-  line-height: 1.3;
-  border: 1px solid var(--lb-ink);
-  border-radius: 2px;
+.chain li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  font-weight: 750;
+  color: #0d1220;
+  text-align: center;
+  content: counter(step);
+  background: var(--p-mark);
 }
 
 .chain li:not(:last-child)::after {
-  padding-inline: 5px;
-  font-size: 12px;
-  color: var(--lb-graphite);
-  content: "\2192";
+  position: absolute;
+  top: 34px;
+  bottom: 0;
+  left: 16px;
+  width: 2px;
+  content: "";
+  background: var(--p-mark);
 }
 
-.stackline {
-  font-family: var(--lb-font-mono);
-  font-size: 11.5px;
-  font-stretch: 87.5%;
-  line-height: 1.6;
-}
-
-.hl {
+.decisions {
   display: grid;
-  gap: 7px;
-  padding-left: 1.1em;
-  font-size: 15px;
+  gap: 24px;
+  max-width: 62ch;
+  padding: 0;
+  font-size: 1.15rem;
+  list-style: none;
 }
 
-.hl li::marker {
-  color: var(--lb-signal);
+.limits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(24px, 4vw, 60px);
 }
 
-.status {
+.facts {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.facts dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lb-graphite);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.next .lb-wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  padding: 12px 14px;
-  font-size: 14px;
-  border: 1px dashed var(--lb-rule);
-}
-
-.board-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-}
-
-.board-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 12px 18px;
-  font: 600 14px/1 var(--lb-font-sans);
-  color: var(--lb-sheet);
-  text-decoration: none;
-  background: var(--lb-ink);
-  border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
-  transition: background var(--lb-motion-fast) var(--lb-ease);
-}
-
-.board-cta:hover {
-  background: var(--lb-ink-hover);
-}
-
-.pager {
-  display: flex;
-  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: end;
   justify-content: space-between;
-  gap: 10px 20px;
-  padding-top: 14px;
+  padding-block: clamp(32px, 4vw, 60px);
   border-top: 1px solid var(--lb-rule);
 }
 
-.pager-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
+.on {
+  display: grid;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
 }
 
-@media (max-width: 760px) {
-  .part-head,
-  .part-body {
+.on span {
+  font-size: 15px;
+  color: var(--lb-graphite);
+}
+
+.on strong {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+}
+
+.on:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* The line that joins the steps draws itself as the reader comes to them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chain li:not(:last-child)::after {
+      transform-origin: center top;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+@keyframes draw {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+
+@media (max-width: 860px) {
+  .top .lb-wrap,
+  .story,
+  .limits {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    text-align: left;
-  }
-
-  .meta-does {
-    flex-basis: 100%;
-    margin-top: 2px;
   }
 }
 </style>

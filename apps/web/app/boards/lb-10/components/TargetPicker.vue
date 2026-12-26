@@ -9,6 +9,7 @@ import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLb10Store } from '../store'
 import { useLb10Words } from '../words'
+import { isOffered } from '../views'
 import TargetCases from './TargetCases.vue'
 
 defineProps<{
@@ -72,7 +73,7 @@ const knows = computed(() => (target.value ? words.knowsPack(target.value.pack) 
           {{ t('lb10.targets.legend') }}
         </legend>
         <label
-          v-for="item in targets.targets"
+          v-for="item in targets.targets.filter(offered => isOffered(offered.pack))"
           :key="item.pack"
           class="choice"
           :data-testid="`target-${item.pack}`"
@@ -248,7 +249,7 @@ const knows = computed(() => (target.value ? words.knowsPack(target.value.pack) 
   cursor: pointer;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-rule);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .choice:has(input:checked) {
   border-color: var(--lb-ink);

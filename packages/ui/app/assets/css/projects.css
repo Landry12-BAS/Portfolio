@@ -1,0 +1,46 @@
+/* The project colours. Each project keeps one, from the shelf to its page to its demo, and a screen shows one at a
+   time wherever it can: on the home page the spine that is open and the first project of each chapter, elsewhere the
+   head of the project's own page. An element with data-project="lb-01" (or lb-05 and so on) gets five variables, and
+   components use only those:
+
+     --p-ground   the project's sheet of colour, a whole panel at a time
+     --p-ink      text and solid shapes on the ground
+     --p-soft     second-rank text on the ground
+     --p-mark     the same colour for a bar, a dot or a rule
+     --p-tint     a panel beside plain page: a neutral grey, the same for every project
+
+   They are printing colours rather than screen ones: mixed by eye, each with its own weight, and none of them pure.
+   Contrast is checked against WCAG in both themes: ink is at least 6.8:1 on every ground, soft at least 4.8:1
+   (packages/ui/test/projects.test.ts measures every pair). A project that is not on the site's shelf
+   (apps/web/shared/data/shelf.ts) gets the neutral stock of the first rule. */
+[data-project] {
+  --p-ink: #0d1220;
+  --p-soft: #2a3040;
+  --p-ground: #d0d0ca;
+  --p-mark: #55585f;
+  --p-tint: #ebebe7;
+}
+
+[data-project="lb-01"] { --p-ground: #f0b323; --p-mark: #f0b323; }
+[data-project="lb-05"] { --p-ground: #8dbf9f; --p-mark: #8dbf9f; }
+[data-project="lb-06"] { --p-ground: #f08a68; --p-mark: #f08a68; }
+[data-project="lb-10"] { --p-ground: #b9c4c6; --p-mark: #b9c4c6; }
+[data-project="lb-11"] { --p-ground: #b5c45c; --p-mark: #b5c45c; }
+[data-project="lb-12"] { --p-ground: #d9bf87; --p-mark: #d9bf87; }
+[data-project="lb-13"] { --p-ground: #e2a3ae; --p-mark: #e2a3ae; }
+[data-project="lb-14"] { --p-ground: #8fb9de; --p-mark: #8fb9de; }
+[data-project="lb-15"] { --p-ground: #82bcb9; --p-mark: #82bcb9; }
+[data-project="lb-16"] { --p-ground: #c9c7bd; --p-mark: #c9c7bd; }
+
+/* The dark theme: the same ten hues as deep sheets, with light text and the lighter form for marks. */
+html.dark [data-project] { --p-ground: #222529; --p-ink: #f0f0ec; --p-soft: #d2d3d0; --p-mark: #a9adb3; --p-tint: #222529; }
+html.dark [data-project="lb-01"] { --p-ground: #3d2a00; --p-ink: #f5eee0; --p-soft: #d6c9b1; --p-mark: #f0b323; }
+html.dark [data-project="lb-05"] { --p-ground: #093720; --p-ink: #e4f3e9; --p-soft: #b9d2c1; --p-mark: #8dbf9f; }
+html.dark [data-project="lb-06"] { --p-ground: #492114; --p-ink: #fbeae5; --p-soft: #e0c3ba; --p-mark: #f08a68; }
+html.dark [data-project="lb-10"] { --p-ground: #273031; --p-ink: #e6f1f3; --p-soft: #c2cdcf; --p-mark: #b9c4c6; }
+html.dark [data-project="lb-11"] { --p-ground: #2c3204; --p-ink: #edf0e2; --p-soft: #c9ceb4; --p-mark: #b5c45c; }
+html.dark [data-project="lb-12"] { --p-ground: #3c2b00; --p-ink: #f4eee0; --p-soft: #d5c9b1; --p-mark: #d9bf87; }
+html.dark [data-project="lb-13"] { --p-ground: #481e28; --p-ink: #fbe9ec; --p-soft: #e0c2c6; --p-mark: #e2a3ae; }
+html.dark [data-project="lb-14"] { --p-ground: #0b304c; --p-ink: #e4f0fb; --p-soft: #b8cde0; --p-mark: #8fb9de; }
+html.dark [data-project="lb-15"] { --p-ground: #0c3534; --p-ink: #e1f3f1; --p-soft: #b6d2d0; --p-mark: #82bcb9; }
+html.dark [data-project="lb-16"] { --p-ground: #302e26; --p-ink: #f1efe4; --p-soft: #cdcbc1; --p-mark: #c9c7bd; }

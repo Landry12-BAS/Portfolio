@@ -175,11 +175,11 @@ async function showAll(): Promise<void> {
 
 .facts {
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .statement {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -197,7 +197,7 @@ async function showAll(): Promise<void> {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 th,
@@ -225,7 +225,7 @@ thead th {
 
 .kind {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--lb-graphite);
 }
@@ -237,7 +237,7 @@ thead th {
 
 td {
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 td.empty {
@@ -257,13 +257,14 @@ td.empty {
 }
 
 .button {
-  padding: 7px 14px;
-  font: 600 13px/1 var(--lb-font-sans);
+  min-height: 40px;
+  padding: 0 16px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover {

@@ -22,11 +22,11 @@ export const SystemSchema = z.object({
   /** The back end as the datasheet names it, such as "Flask · async". */
   runtime: z.string().min(1),
   techniques: z.array(z.enum(TECHNIQUES)).min(1).readonly(),
-  phase: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  size: z.enum(['M', 'L', 'XL']),
+  /** The round it was built in: the first three made the ten server systems, the fourth the six that run in the browser. */
+  phase: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  size: z.enum(['S', 'M', 'L', 'XL']),
   problem: sentence,
   tryIt: sentence,
-  proves: sentence,
   tags: z.array(z.string().min(1)).min(1).readonly(),
   chain: z.array(z.string().min(1)).min(3).readonly(),
   stack: z.array(z.string().min(1)).min(3).readonly(),

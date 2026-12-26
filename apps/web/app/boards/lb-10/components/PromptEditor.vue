@@ -267,7 +267,7 @@ function onInput(event: Event): void {
   min-width: 0;
 }
 .field-label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .control {
@@ -280,7 +280,7 @@ function onInput(event: Event): void {
   resize: vertical;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .control:focus-visible {
   outline: 2px solid var(--lb-signal);
@@ -301,7 +301,7 @@ function onInput(event: Event): void {
   justify-content: space-between;
 }
 .count {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 .count--over {

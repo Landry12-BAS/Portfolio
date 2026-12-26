@@ -115,7 +115,7 @@ function detail(step: PipelineStep): string {
 .label::before {
   margin-right: 8px;
   font-family: var(--lb-font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--lb-graphite);
   content: counter(step, decimal-leading-zero);
 }
@@ -128,10 +128,7 @@ function detail(step: PipelineStep): string {
 }
 
 .state {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 

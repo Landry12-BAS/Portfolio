@@ -30,25 +30,22 @@ withDefaults(defineProps<{
 .lb-sec {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: 14px;
   margin-bottom: 18px;
   border-top: 2px solid var(--lb-ink);
 }
 
 .lb-sec__num {
-  min-width: 1.7em;
-  font-family: var(--lb-font-mono);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--lb-graphite);
 }
 
 .lb-sec__title {
-  font-size: 1.02rem;
-  font-weight: 800;
-  font-stretch: 125%;
-  line-height: 1.25;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.15;
 }
 </style>

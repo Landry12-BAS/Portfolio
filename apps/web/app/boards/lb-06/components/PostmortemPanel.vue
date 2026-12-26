@@ -133,11 +133,8 @@ const sections = computed(() => {
 <style scoped>
 h4 {
   margin: 0 0 4px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--lb-graphite);
 }
 h5 {

@@ -78,7 +78,7 @@ function submit(): void {
 }
 
 label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -90,11 +90,11 @@ label {
   resize: vertical;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .hint {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -111,13 +111,14 @@ label {
 }
 
 .button {
-  padding: 9px 18px;
-  font: 600 13.5px/1 var(--lb-font-sans);
+  min-height: 44px;
+  padding: 0 18px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button--primary {

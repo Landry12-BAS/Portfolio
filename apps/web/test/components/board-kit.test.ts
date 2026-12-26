@@ -17,10 +17,8 @@ import { mountWithSite } from '../support/mount'
 describe('BoardShell', () => {
   it('names the part and the system, and says Live for a live board', () => {
     const wrapper = mountWithSite(BoardShell, { props: { part: 'LB-01', name: 'Support Copilot', state: 'live' } })
-    expect(wrapper.text()).toContain('LB-01')
-    expect(wrapper.text()).toContain('Support Copilot')
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.get('section').attributes('aria-label')).toBe('LB-01 Support Copilot, Evaluation board')
+    expect(wrapper.get('section').attributes('aria-label')).toBe('LB-01 Support Copilot, the demo')
   })
 
   it('says Replay, in words, for a replay', () => {
@@ -31,7 +29,7 @@ describe('BoardShell', () => {
   it('speaks Czech', () => {
     const wrapper = mountWithSite(BoardShell, { locale: 'cs', props: { part: 'LB-01', name: 'x', state: 'replay' } })
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Přehrání')
-    expect(wrapper.text()).toContain('Vývojová deska')
+    expect(wrapper.get('section').attributes('aria-label')).toBe('LB-01 x, demo')
   })
 
   it('gives the Scope the whole width under both columns, and draws nothing there when it has none', () => {

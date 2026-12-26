@@ -30,7 +30,7 @@ describe('LbLogo', () => {
     const img = mount(LbLogo, { props: { height: 40 } }).get('img')
     expect(img.attributes('height')).toBe('40')
     expect(img.attributes('width')).toBe('49.8')
-    expect(img.attributes('alt')).toBe('LB, Landry Bodjona')
+    expect(img.attributes('alt')).toBe('LB, Tchiwa Kibolou Bodjona')
   })
 
   it('can be decorative when a wordmark sits beside it', () => {

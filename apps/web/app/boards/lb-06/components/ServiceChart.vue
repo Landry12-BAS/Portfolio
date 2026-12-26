@@ -192,7 +192,7 @@ const alt = computed(() => {
   align-items: baseline;
 }
 .name {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .health {

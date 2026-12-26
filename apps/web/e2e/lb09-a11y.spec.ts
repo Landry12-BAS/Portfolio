@@ -4,10 +4,8 @@
 // exports, and a meeting the worker failed, listed with the visitor's meetings), in both languages
 // and both themes. Every test also fails on a CSP violation or a console
 // error (e2e/fixtures.ts).
-import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
-
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 
 /** The mock back end's address, where its test controls live. */
 const MOCK = `http://127.0.0.1:${process.env.E2E_MOCK_PORT ?? 8121}`
@@ -19,14 +17,6 @@ const languages = [
 
 // The class the theme script puts on <html>, matched as a whole word.
 const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const
-
-/** Checks the page with axe against WCAG 2.2 AA and names each violation by rule and element. */
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([])
-}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const language of languages) {

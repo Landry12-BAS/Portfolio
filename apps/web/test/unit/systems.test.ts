@@ -4,7 +4,7 @@ import { iconNames } from '@lb/icons'
 import { describe, expect, it } from 'vitest'
 
 import { TECHNIQUES } from '#shared/catalog'
-import { findSystemIn, LOCALES, systemsIn } from '#shared/data/datasheets'
+import { everySystemIn, findSystemIn, LOCALES } from '#shared/data/datasheets'
 import { systems } from '#shared/data/systems'
 import { LB03_SITE_FILE_BYTES } from '#shared/lb03-limits'
 import { SystemSchema } from '#shared/schema/system'
@@ -14,9 +14,9 @@ describe('the English datasheets', () => {
     expect(() => SystemSchema.parse(system)).not.toThrow()
   })
 
-  it('lists LB-01 to LB-10 in order, each with its own slug', () => {
+  it('lists LB-01 to LB-16 in order, each with its own slug', () => {
     expect(systems.map(system => system.part)).toEqual(
-      Array.from({ length: 10 }, (_, i) => `LB-${String(i + 1).padStart(2, '0')}`),
+      Array.from({ length: 16 }, (_, i) => `LB-${String(i + 1).padStart(2, '0')}`),
     )
     expect(systems.every(system => system.slug === system.part.toLowerCase())).toBe(true)
   })
@@ -42,7 +42,7 @@ describe('the English datasheets', () => {
 })
 
 describe('the Czech datasheets', () => {
-  const czech = systemsIn('cs')
+  const czech = everySystemIn('cs')
 
   it.each(czech.map(system => [system.part, system]))('%s matches the datasheet schema', (_, system) => {
     expect(() => SystemSchema.parse(system)).not.toThrow()
@@ -67,7 +67,7 @@ describe('the Czech datasheets', () => {
   it('is actually translated: no prose field is left in English', () => {
     for (const [i, english] of systems.entries()) {
       const translated = czech[i]!
-      for (const field of ['function', 'visitorAction', 'problem', 'tryIt', 'proves'] as const) {
+      for (const field of ['function', 'visitorAction', 'problem', 'tryIt'] as const) {
         expect(translated[field], `${english.part} ${field}`).not.toBe(english[field])
       }
       expect(translated.highlights.some((line, j) => line === english.highlights[j])).toBe(false)

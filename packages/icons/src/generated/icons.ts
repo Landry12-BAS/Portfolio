@@ -101,8 +101,18 @@ export const icons = {
     { d: 'M3.25 17A8.75 8.75 0 0 1 20.75 17', accent: false, fill: false },
     { d: 'M12 17L17.75 12.25', accent: true, fill: false },
   ],
+  'feedback': [
+    { d: 'M3 4H10V13H3Z', accent: false, fill: false },
+    { d: 'M14 11H21V20H14Z', accent: false, fill: false },
+    { d: 'M14 7.5H18.5', accent: true, fill: false },
+  ],
   'filter': [
     { d: 'M3.5 5H20.5L14 12.5V20L10 18V12.5Z', accent: false, fill: false },
+  ],
+  'forecast': [
+    { d: 'M4 3V20H21', accent: false, fill: false },
+    { d: 'M7.5 15L11 11L14 13.5', accent: false, fill: false },
+    { d: 'M16.5 10.5L20 6.5', accent: true, fill: false },
   ],
   'gateway': [
     { d: 'M2.5 12H8.5L13.5 5.5H21.5', accent: false, fill: false },
@@ -127,6 +137,10 @@ export const icons = {
     { d: 'M8.5 7.75H15.5', accent: false, fill: false },
     { d: 'M8.5 16.25H13', accent: false, fill: false },
     { d: 'M3.5 12H20.5', accent: true, fill: false },
+  ],
+  'label': [
+    { d: 'M3.5 4H13L20.5 12L13 20H3.5Z', accent: false, fill: false },
+    { d: 'M7.5 12H13.5', accent: true, fill: false },
   ],
   'live': [
     { d: 'M13.5 2.5L5.5 13.5H11.5L10.5 21.5L18.5 10.5H12.5Z', accent: true, fill: false },
@@ -160,9 +174,20 @@ export const icons = {
     { d: 'M3 8.75H21', accent: false, fill: false },
     { d: 'M8.5 14.25L10.75 16.5L15.5 11.75', accent: true, fill: false },
   ],
+  'redact': [
+    { d: 'M4 5H20', accent: false, fill: false },
+    { d: 'M4 19H14', accent: false, fill: false },
+    { d: 'M4 12H8', accent: false, fill: false },
+    { d: 'M12 10.5H20', accent: true, fill: false },
+    { d: 'M12 13.5H20', accent: true, fill: false },
+  ],
   'replay': [
     { d: 'M6.4 8.4A7.25 7.25 0 1 1 5.1 14.2', accent: false, fill: false },
     { d: 'M4.5 3.5V9.25H10.25', accent: true, fill: false },
+  ],
+  'route': [
+    { d: 'M5 20V9H13V4H19', accent: false, fill: false },
+    { d: 'M19 4V15H12V20', accent: true, fill: false },
   ],
   'search': [
     { d: 'M16.75 10.5A6.25 6.25 0 1 1 4.25 10.5A6.25 6.25 0 1 1 16.75 10.5Z', accent: false, fill: false },
@@ -171,6 +196,11 @@ export const icons = {
   'shield': [
     { d: 'M12 2.75L19.75 5.75V11.5C19.75 16 16.75 19.5 12 21.25C7.25 19.5 4.25 16 4.25 11.5V5.75Z', accent: false, fill: false },
     { d: 'M8.75 11.75L11 14L15.5 9.5', accent: true, fill: false },
+  ],
+  'sketch': [
+    { d: 'M4 20H20', accent: false, fill: false },
+    { d: 'M15.5 4L20 8.5', accent: false, fill: false },
+    { d: 'M5 15.5C8 9 10 17 13.5 10.5L17.5 6.5', accent: true, fill: false },
   ],
   'success': [
     { d: 'M20.75 12A8.75 8.75 0 1 1 3.25 12A8.75 8.75 0 1 1 20.75 12Z', accent: false, fill: false },

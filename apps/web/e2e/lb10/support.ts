@@ -50,7 +50,7 @@ export async function setPrompt(page: Page, text: string): Promise<void> {
   await page.getByTestId('prompt-input').fill(text)
 }
 
-/** Picks one of the five prompts to measure. */
+/** Picks one of the prompts the board offers. */
 export async function chooseTarget(page: Page, pack: string): Promise<void> {
   await page.getByTestId(`target-${pack}`).locator('input').check()
 }

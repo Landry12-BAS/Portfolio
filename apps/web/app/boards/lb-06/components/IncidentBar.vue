@@ -184,10 +184,7 @@ const feedNote = computed(() => {
   margin: 0;
 }
 .facts dt {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 .facts dd {

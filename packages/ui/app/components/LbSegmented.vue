@@ -47,7 +47,7 @@ const model = defineModel<V>({ required: true })
   display: inline-flex;
   flex: none;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -57,9 +57,9 @@ const model = defineModel<V>({ required: true })
   justify-content: center;
   gap: 6px;
   min-width: 36px;
-  min-height: 32px;
+  min-height: 36px;
   padding: 0 12px;
-  font: 600 12px/1 var(--lb-font-sans);
+  font: 600 13.5px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   background: transparent;
   border: 0;

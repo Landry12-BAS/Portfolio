@@ -55,50 +55,52 @@ defineProps<{
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: 15.5px;
+  line-height: 1.4;
 }
 
 caption {
-  caption-side: top;
-  padding-bottom: 6px;
+  padding-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
   text-align: left;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  caption-side: top;
   color: var(--lb-graphite);
 }
 
 thead th {
-  padding: 7px 8px;
+  padding: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
   text-align: left;
   vertical-align: bottom;
-  font-family: var(--lb-font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--lb-shade);
-  border-bottom: 1.5px solid var(--lb-ink);
+  color: var(--lb-graphite);
+  border-bottom: 2px solid var(--lb-ink);
 }
 
 tbody th,
 tbody td {
-  padding: 7px 8px;
-  vertical-align: top;
+  padding: 11px 0;
+  vertical-align: baseline;
   border-bottom: 1px solid var(--lb-rule);
 }
 
 tbody th {
+  padding-right: 16px;
   font-weight: 400;
   text-align: left;
 }
 
 .lb-spec__value {
-  text-align: right;
-  font-family: var(--lb-font-mono);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  text-align: right;
+}
+
+/* A short value stays on one line; a long one wraps rather than pushing the table wider than a phone. */
+@media (min-width: 640px) {
+  .lb-spec__value {
+    white-space: nowrap;
+  }
 }
 </style>

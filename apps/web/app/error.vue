@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The error page, in the visitor's language: "Part not found" for an unknown part
-// number (a real 404), and a generic message with a way back for anything else.
+// The error page, in the visitor's language: one message for an address with nothing behind it (a real 404), another
+// for anything else. The way back is a plain link and not a script, so it works even when the scripts are what failed.
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
@@ -10,33 +10,29 @@ const localePath = useLocalePath()
 const notFound = computed(() => props.error.statusCode === 404)
 
 useSeoMeta({ title: () => (notFound.value ? t('error.notFound') : t('error.generic')) })
-
-/** Clears the error and returns to the catalog, in the visitor's language. */
-function backToCatalog() {
-  clearError({ redirect: localePath('/') })
-}
 </script>
 
 <template>
   <NuxtLayout>
-    <section class="error">
-      <p class="lb-label">
+    <section class="error lb-wrap">
+      <p>
         {{ t('error.code', { code: error.statusCode }) }}
       </p>
-      <h1>{{ notFound ? t('error.notFound') : t('error.generic') }}</h1>
+      <h1 class="lb-display">
+        {{ notFound ? t('error.notFound') : t('error.generic') }}
+      </h1>
       <p v-if="notFound">
         {{ t('error.notFoundText') }}
       </p>
       <p v-else>
         {{ t('error.genericText') }}
       </p>
-      <button
-        type="button"
-        class="back"
-        @click="backToCatalog"
+      <a
+        class="lb-button"
+        :href="localePath('/')"
       >
         {{ t('error.back') }}
-      </button>
+      </a>
     </section>
   </NuxtLayout>
 </template>
@@ -44,34 +40,18 @@ function backToCatalog() {
 <style scoped>
 .error {
   display: grid;
-  gap: 14px;
+  gap: 22px;
   justify-items: start;
-  padding-top: 18px;
-  border-top: 3px solid var(--lb-ink);
+  padding-block: clamp(48px, 9vw, 140px);
 }
 
 h1 {
-  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
-  font-weight: 800;
-  font-stretch: 115%;
-  line-height: 1.05;
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
 }
 
 p {
-  max-width: 60ch;
-}
-
-.back {
-  padding: 10px 14px;
-  font: 600 13px/1 var(--lb-font-sans);
-  color: var(--lb-sheet);
-  background: var(--lb-ink);
-  border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.back:hover {
-  background: var(--lb-ink-hover);
+  max-width: 56ch;
+  font-size: 1.15rem;
 }
 </style>

@@ -3,7 +3,14 @@
 // while an older read of it was out. So every read is numbered, and the board takes a view only when it is of the run
 // on the board, is not older than the newest view it has taken, and does not turn a run that has ended back into one
 // that is still going (the service never does that, so such a view can only be a stale one).
+import { isOnSite } from '#shared/data/shelf'
+
 import type { Lb10Run } from './schemas'
+
+/** Tells whether the board offers a pack: only the prompts of projects that are on the site, though the service still measures the others. */
+export function isOffered(pack: string): boolean {
+  return isOnSite(pack.replace(/^lb(\d{2})-.*$/, 'lb-$1'))
+}
 
 /** Tells whether a run has ended. */
 export function isOver(state: Lb10Run['state']): boolean {

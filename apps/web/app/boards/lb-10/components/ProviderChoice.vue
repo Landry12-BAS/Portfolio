@@ -179,7 +179,7 @@ function start(): void {
   cursor: pointer;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-rule);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .choice:has(input:checked) {
   border-color: var(--lb-ink);
