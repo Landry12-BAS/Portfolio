@@ -1,0 +1,240 @@
+/* The look the demos that run in the browser share: a sheet of paper with a main column and a tinted side, headings,
+   fields, sliders, large figures, tables and notes. Every colour is a token with a light and a dark value. The class
+   names start with bench- so they cannot meet anything else on the page. */
+.bench {
+  display: grid;
+  gap: clamp(28px, 3.4vw, 48px);
+  padding: clamp(18px, 2.4vw, 34px);
+  background: var(--lb-sheet);
+}
+
+.bench-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(270px, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+.bench-halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+.bench-part {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.bench-side {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+  padding: 20px;
+  background: var(--p-tint);
+}
+
+.bench-part + .bench-part.bench-ruled,
+.bench-ruled {
+  padding-top: clamp(24px, 2.8vw, 38px);
+  border-top: 1px solid var(--lb-rule);
+}
+
+.bench h2 {
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-stretch: 80%;
+  line-height: 1.2;
+}
+
+.bench h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-stretch: 90%;
+  line-height: 1.25;
+}
+
+.bench p {
+  max-width: 66ch;
+}
+
+.bench-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bench-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-picks button {
+  min-height: 40px;
+  padding: 0 14px;
+  font: 550 15px/1.2 var(--lb-font-sans);
+  color: var(--lb-ink);
+  cursor: pointer;
+  background: var(--p-tint);
+  border: 0;
+  border-radius: 3px;
+}
+
+.bench-picks button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bench-picks button[aria-pressed="true"] {
+  color: var(--lb-sheet);
+  background: var(--lb-ink);
+}
+
+.bench-hint {
+  font-size: 14.5px;
+  color: var(--lb-graphite);
+}
+
+/* A figure worth reading from across the room, with its name above it. */
+.bench-figure span {
+  display: block;
+  font-size: 15px;
+}
+
+.bench-figure strong {
+  display: block;
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.bench-field {
+  display: grid;
+  gap: 6px;
+}
+
+.bench-field label,
+.bench-field .bench-name {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.bench-field output {
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-field input[type="range"] {
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--lb-ink);
+}
+
+.bench-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  font: 500 16px/1.5 var(--lb-font-sans);
+  color: var(--lb-ink);
+  background: var(--lb-sheet);
+  border: 2px solid var(--lb-ink);
+  border-radius: 3px;
+}
+
+textarea.bench-input {
+  resize: vertical;
+}
+
+.bench-input::placeholder {
+  color: var(--lb-graphite);
+  opacity: 1;
+}
+
+.bench-table {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.35;
+  border-collapse: collapse;
+}
+
+.bench-table th,
+.bench-table td {
+  padding: 9px 10px 9px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--lb-rule);
+}
+
+.bench-table thead td {
+  border-bottom: 2px solid var(--lb-ink);
+}
+
+.bench-table thead th {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lb-graphite);
+  border-bottom: 2px solid var(--lb-ink);
+}
+
+.bench-table .bench-number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* A long table scrolls inside its own frame, which can be reached with the keyboard. */
+.bench-scroll {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+/* A verdict or a warning: a bar in the project's colour, and always words. */
+.bench-note {
+  padding: 12px 16px;
+  background: var(--p-tint);
+  border-left: 6px solid var(--p-mark);
+}
+
+.bench-side .bench-note {
+  background: var(--lb-sheet);
+}
+
+.bench .lb-button[aria-pressed="true"] {
+  color: var(--lb-sheet);
+  background: var(--lb-ink);
+}
+
+.bench .lb-button:disabled {
+  color: var(--lb-graphite);
+  background: transparent;
+  border-color: var(--lb-rule);
+  cursor: not-allowed;
+}
+
+.bench .bench-stays {
+  max-width: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14.5px;
+}
+
+@media (max-width: 900px) {
+  .bench-split,
+  .bench-halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

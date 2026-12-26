@@ -21,6 +21,12 @@ const BOARDS: Readonly<Record<string, BoardLoader>> = {
   'lb-07': async () => (await import('./lb-07/Lb07Board.vue')).default,
   'lb-09': async () => (await import('./lb-09/Lb09Board.vue')).default,
   'lb-10': async () => (await import('./lb-10/Lb10Board.vue')).default,
+  'lb-11': async () => (await import('./lb-11/Lb11Board.vue')).default,
+  'lb-12': async () => (await import('./lb-12/Lb12Board.vue')).default,
+  'lb-13': async () => (await import('./lb-13/Lb13Board.vue')).default,
+  'lb-14': async () => (await import('./lb-14/Lb14Board.vue')).default,
+  'lb-15': async () => (await import('./lb-15/Lb15Board.vue')).default,
+  'lb-16': async () => (await import('./lb-16/Lb16Board.vue')).default,
 }
 
 // What a board adds to the head of its page, by the system's slug and the language: today the web app

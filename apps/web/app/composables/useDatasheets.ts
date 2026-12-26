@@ -1,4 +1,7 @@
 // Datasheets in the visitor's language, as reactive values for pages and components.
+import { computed } from 'vue'
+import type { ComputedRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { isLocaleCode, systemsIn } from '#shared/data/datasheets'
 import type { LocaleCode } from '#shared/data/datasheets'
 import type { System } from '#shared/schema/system'

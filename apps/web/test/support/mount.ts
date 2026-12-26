@@ -21,6 +21,12 @@ import BoardSamplePicker from '../../app/components/board/SamplePicker.vue'
 import BoardScopePanel from '../../app/components/board/ScopePanel.vue'
 import BoardShell from '../../app/components/board/Shell.vue'
 import BoardTurnstileGate from '../../app/components/board/TurnstileGate.vue'
+import LabBench from '../../app/components/lab/Bench.vue'
+import LabForecastChart from '../../app/components/lab/ForecastChart.vue'
+import LabLossCurve from '../../app/components/lab/LossCurve.vue'
+import LabRouteMap from '../../app/components/lab/RouteMap.vue'
+import LabShareBars from '../../app/components/lab/ShareBars.vue'
+import LabSketchPad from '../../app/components/lab/SketchPad.vue'
 import ReadingModeSwitch from '../../app/components/ReadingModeSwitch.vue'
 import cs from '../../i18n/locales/cs'
 import en from '../../i18n/locales/en'
@@ -46,6 +52,12 @@ const GLOBAL_COMPONENTS: Record<string, Component> = {
   BoardScopePanel,
   BoardShell,
   BoardTurnstileGate,
+  LabBench,
+  LabForecastChart,
+  LabLossCurve,
+  LabRouteMap,
+  LabShareBars,
+  LabSketchPad,
   ReadingModeSwitch,
   NuxtLink: LinkStandIn,
   NuxtLinkLocale: LinkStandIn,
