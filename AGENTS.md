@@ -165,7 +165,7 @@ Add each new command to the Commands section in the change that introduces it.
 ## Commands
 
 Everything runs through the root `justfile`, which wraps the pnpm scripts and uv (Node
-22.18 or later, pnpm 10, uv 0.12 with Python 3.13; `.mise.toml` pins the versions CI uses).
+22.22.3 or later, pnpm 10, uv 0.12 with Python 3.13; `.mise.toml` pins the versions CI uses).
 
 | Command | What it does |
 |---|---|

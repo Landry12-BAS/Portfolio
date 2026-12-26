@@ -35,7 +35,7 @@ Its section, with its threat model, is the last of this file.
 | Worker | A separate process (`src/worker.ts`): BullMQ on Redis, one job per workflow step (LB-08), one per contract under review (LB-04) and one per incident for its whole life (LB-06), plus a repeating sweep for each |
 | Data | PostgreSQL 17: one schema per system (`lb08`, `lb04`, `lb06`), Drizzle ORM and drizzle-kit migrations |
 | Model calls | Through the gateway only. LB-08: alias `lb-tools`, at most 2 a description. LB-04: `lb-guard`, `lb-long`, `lb-reason` and `lb-fast`, 2 to 5 a review and one a redline (at most 8 in all), every call labelled with the one run that contract is. LB-06: `lb-guard`, `lb-reason` and `lb-tools`, 9 or 10 an incident on a clean run and 15 at the step cap |
-| Runtime | Node 22.18 or later (CI runs 24) with type stripping: TypeScript runs as written, so only erasable syntax is allowed |
+| Runtime | Node 22.22.3 or later (CI runs 24) with type stripping: TypeScript runs as written, so only erasable syntax is allowed |
 | Shared code | [`@lb/contracts`](../../packages/contracts/README.md) (the schemas), [`@lb/common`](../../packages/common/README.md) (gateway client, tokens, tracer) |
 
 ## LB-08: from a description to a replay

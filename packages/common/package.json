@@ -5,7 +5,7 @@
   "description": "Shared TypeScript for the LB Node systems: service tokens, the run context and tracer, the visitor-token check and the AI gateway client. The twin of python/lb-common.",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.22.3"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -27,8 +27,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@testcontainers/redis": "^12.1.0",
+    "@testcontainers/redis": "^12.2.3",
     "@types/node": "^24.19.0",
-    "vitest": "^5.0.2"
+    "vitest": "^5.1.2"
   }
 }
