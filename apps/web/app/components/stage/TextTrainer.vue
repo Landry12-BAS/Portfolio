@@ -89,7 +89,7 @@ const missed = computed(() => {
 }
 
 .score {
-  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  font-size: clamp(1.4rem, 1.9vw, 1.8rem);
 }
 
 /* The space the card takes is kept while the model trains, so nothing moves when it arrives. */

@@ -417,6 +417,6 @@ summary {
 
 .when {
   margin-bottom: 10px;
-  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
 }
 </style>

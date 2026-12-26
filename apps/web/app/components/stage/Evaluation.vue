@@ -77,8 +77,7 @@ del {
 .row strong {
   margin-right: 0.6em;
   font-size: 1.25rem;
-  font-weight: 750;
-  font-stretch: 80%;
+  font-weight: 650;
 }
 
 .cases {

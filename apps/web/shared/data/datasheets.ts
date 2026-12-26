@@ -14,7 +14,7 @@ export const LOCALES = ['en', 'cs'] as const
 export type LocaleCode = (typeof LOCALES)[number]
 
 /** The datasheet fields that change with the language. */
-export type SystemText = Pick<System, 'name' | 'function' | 'visitorAction' | 'problem' | 'tryIt' | 'proves' | 'tags' | 'chain' | 'stack' | 'highlights' | 'limits'>
+export type SystemText = Pick<System, 'name' | 'function' | 'visitorAction' | 'problem' | 'tryIt' | 'tags' | 'chain' | 'stack' | 'highlights' | 'limits'>
 /** A system's slug, such as `lb-01`. */
 export type SystemSlug = SystemRecord['slug']
 

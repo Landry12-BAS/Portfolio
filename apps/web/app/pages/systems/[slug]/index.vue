@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A project's page (/systems/lb-01, /cs/systems/lb-01): on a sheet of its colour, its name, what it does and the
 // project at work; under it the problem, what a visitor can try, how one run goes, the decisions behind it and its
-// limits, with what its recordings measured where there are any; and at the foot the next project, in its own colour.
+// limits, with what its recordings measured where there are any; and at the foot the way to the next project.
 // An unknown address answers a real 404.
 import { LbIcon } from '@lb/icons'
 
@@ -191,17 +191,13 @@ const next = findSystemIn(ON_SITE[(place + 1) % ON_SITE.length]!, locale.value)!
               <dt>{{ t('datasheet.stack') }}</dt>
               <dd>{{ project.stack.join(', ') }}</dd>
             </div>
-            <div>
-              <dt>{{ t('datasheet.proves') }}</dt>
-              <dd>{{ project.proves }}</dd>
-            </div>
           </dl>
         </div>
       </section>
     </div>
 
     <nav
-      class="next lb-stock"
+      class="next"
       data-sheet=""
       :data-project="next.slug"
       :aria-label="t('datasheet.next')"
@@ -231,11 +227,11 @@ const next = findSystemIn(ON_SITE[(place + 1) % ON_SITE.length]!, locale.value)!
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(28px, 4vw, 60px) clamp(32px, 5vw, 84px);
   align-items: end;
-  padding-block: clamp(36px, 5vw, 72px) clamp(40px, 5vw, 76px);
+  padding-block: clamp(32px, 4vw, 60px) clamp(36px, 4.4vw, 64px);
 }
 
 h1 {
-  font-size: clamp(3.9rem, 11vw, 11.5rem);
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
 }
 
 .lead {
@@ -244,9 +240,9 @@ h1 {
 }
 
 .does {
-  max-width: 34ch;
-  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
-  line-height: 1.35;
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
+  line-height: 1.45;
 }
 
 .ways {
@@ -283,20 +279,18 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(2rem, 2.9vw, 2.9rem);
+  font-size: clamp(1.35rem, 1.7vw, 1.6rem);
 }
 
 .story > p {
   max-width: 62ch;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .story > .big {
-  max-width: 44ch;
-  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
-  font-weight: 550;
-  font-stretch: 88%;
-  line-height: 1.3;
+  max-width: 52ch;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
 }
 
 /* The steps of a run, numbered because their order is the point, joined by a line in the project's colour. */
@@ -376,7 +370,8 @@ h2 {
   gap: 24px 48px;
   align-items: end;
   justify-content: space-between;
-  padding-block: clamp(44px, 6vw, 96px);
+  padding-block: clamp(32px, 4vw, 60px);
+  border-top: 1px solid var(--lb-rule);
 }
 
 .on {
@@ -387,18 +382,18 @@ h2 {
 }
 
 .on span {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 15px;
+  color: var(--lb-graphite);
 }
 
 .on strong {
-  font-size: clamp(3.4rem, 9vw, 9.5rem);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
 }
 
 .on:hover strong {
   text-decoration: underline;
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.1em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* The line that joins the steps draws itself as the reader comes to them. */

@@ -96,8 +96,7 @@ function permalinkFor(runId: string): string {
 </template>
 
 <style scoped>
-/* On a demo's page the board kit takes the project's colours: a pale wash of it beside the work, and ink for marks
-   that must be told from it. */
+/* On a demo's page the board kit draws in ink on a neutral panel; the project's colour stays in the head. */
 .demo {
   --lb-board: var(--lb-ink);
   --lb-board-mark: var(--lb-ink);
@@ -127,13 +126,13 @@ function permalinkFor(runId: string): string {
 
 h1 {
   grid-column: 1 / -1;
-  font-size: clamp(3.1rem, 6.6vw, 6.6rem);
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
 }
 
 .fn {
-  max-width: 56ch;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  line-height: 1.45;
 }
 
 /* The board overlaps the sheet of colour, like a worksheet laid on it. */

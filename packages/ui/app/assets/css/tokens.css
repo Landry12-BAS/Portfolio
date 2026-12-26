@@ -1,19 +1,19 @@
 /* LB design tokens. Every colour has a light and a dark value; components use only
    these variables. The dark values apply when @nuxtjs/color-mode puts `dark` on <html>. */
 :root {
-  --lb-desk: #f1f4f9;
+  --lb-desk: #f6f6f3;
   --lb-sheet: #ffffff;
   --lb-ink: #0d1220;
   --lb-ink-hover: #2a3247;
-  --lb-graphite: #46536a;
-  --lb-rule: #ccd4e1;
-  --lb-shade: #e8edf5;
+  --lb-graphite: #55585f;
+  --lb-rule: #d5d5cf;
+  --lb-shade: #ebebe7;
   /* Signal blue is the logo's ribbon: links, focus, icon accents, and the one line that marks a match. */
   --lb-signal: #0a4dff;
   /* The live demo's own marks. Its frame takes the project's colour (projects.css). */
   --lb-board: #1b3fae;
   --lb-board-deep: #0d1220;
-  --lb-board-tint: #e8edf5;
+  --lb-board-tint: #ebebe7;
   /* A mark in the board's colour that says something on its own: a meter's fill, the chosen or current
      item, a running step. The deep shade on the light theme; the ribbon itself on the dark theme, where
      the deep shade would vanish into the dark tint and sheet (WCAG 1.4.11 asks 3:1 of both). */
@@ -68,17 +68,17 @@
 }
 
 html.dark {
-  --lb-desk: #0c1018;
-  --lb-sheet: #141a26;
-  --lb-ink: #eef2f9;
-  --lb-ink-hover: #cbd5e6;
-  --lb-graphite: #a2afc3;
-  --lb-rule: #2c3649;
-  --lb-shade: #1c2433;
+  --lb-desk: #121315;
+  --lb-sheet: #17191d;
+  --lb-ink: #f0f0ec;
+  --lb-ink-hover: #d2d3d0;
+  --lb-graphite: #a9adb3;
+  --lb-rule: #34373c;
+  --lb-shade: #222529;
   --lb-signal: #7ea6ff;
   --lb-board: #1b2a5c;
   --lb-board-deep: #070a11;
-  --lb-board-tint: #1c2433;
+  --lb-board-tint: #222529;
   --lb-board-mark: var(--lb-signal);
   --lb-silk: #eef2f9;
   --lb-marker: #5a4e12;

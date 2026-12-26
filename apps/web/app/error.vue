@@ -46,8 +46,8 @@ useSeoMeta({ title: () => (notFound.value ? t('error.notFound') : t('error.gener
 }
 
 h1 {
-  max-width: 14ch;
-  font-size: clamp(3.4rem, 10vw, 9rem);
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
 }
 
 p {

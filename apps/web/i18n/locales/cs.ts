@@ -51,8 +51,8 @@ const cs = {
   },
   home: {
     title: 'Full-stack a AI vývojář',
-    heading: 'Deset funkčních systémů, které si můžete otevřít, spustit a zkusit rozbít.',
-    lede: 'Jmenuji se Tchiwa Kibolou Bodjona a jsem full-stack a AI vývojář. Všech deset jsem navrhl a postavil. Každý běží přímo tady a nepotřebujete žádný účet.',
+    heading: 'Jsem Tchiwa Kibolou Bodjona, full-stack a AI vývojář. Postavil jsem těchto deset projektů a všechny si tu můžete vyzkoušet.',
+    lede: 'Nepotřebujete žádný účet a klidně je zkuste rozbít.',
     shelf: 'Deset projektů',
     finder: {
       label: 'Co potřebujete vyřešit?',
@@ -75,22 +75,22 @@ const cs = {
     },
     chapters: {
       agents: {
-        title: 'Agenti, kteří odvedou práci',
-        text: 'Čtyři systémy s vlastním backendem, živými modely a záznamem každého kroku. Ukázky níže jsou zaznamenané ze skutečného běhu.',
+        title: 'Systémy s AI',
+        text: 'Čtyři projekty, za kterými běží server. Ukázky jsou zaznamenané ze skutečných běhů.',
       },
       everyday: {
-        title: 'Běžné problémy, vyřešené v prohlížeči',
-        text: 'Tři nástroje, za kterými není žádný server. Co napíšete, zůstane na této stránce.',
+        title: 'Nástroje na každý den',
+        text: 'Tři projekty bez serveru. Co napíšete, zůstane ve vašem prohlížeči.',
       },
       training: {
-        title: 'Natrénujte si vlastní AI',
-        text: 'Tři malé modely, které se učí před vašima očima: data, chyby i okamžik, kdy to začne fungovat.',
+        title: 'Trénování modelů',
+        text: 'Tři malé modely, které se učí před vašima očima, i s chybami.',
       },
     },
     about: {
-      title: 'Postavím celý produkt.',
-      text: 'Navrhuji produkty, které se dobře používají, a starám se i o to, co je za obrazovkou: architekturu, backendové procesy, testování, sledování provozu a zážitek toho, kdo před ní sedí.',
-      stack: 'Z čeho je těchto deset postavených',
+      title: 'O mně',
+      text: 'Dělám na celém produktu: na rozhraní, na API za ním, na databázi, na testech i na serveru, kde to všechno běží. Stejně vznikl i tento web a jeho kód je veřejný.',
+      stack: 'Co jsem tu použil',
       front: 'Frontend',
       frontValue: 'Nuxt a Vue, Pinia, TypeScript v přísném režimu',
       back: 'Backend',
@@ -104,7 +104,7 @@ const cs = {
       github: 'Přečíst si kód na GitHubu',
     },
     contact: {
-      title: 'Potřebujete něco postavit?',
+      title: 'Kontakt',
       text: 'Beru projekty na dálku i technickou spolupráci. Nejlépe mě zastihnete na GitHubu.',
       action: 'Najdete mě na GitHubu',
     },
@@ -220,7 +220,6 @@ const cs = {
     brief: 'Stručný',
     problem: 'Problém',
     tryIt: 'Co si můžete vyzkoušet',
-    proves: 'Co ukazuje',
     chain: 'Jak probíhá jeden běh',
     highlights: 'Rozhodnutí, která stojí za zmínku',
     limits: 'Limity',

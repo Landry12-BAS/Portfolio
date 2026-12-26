@@ -54,6 +54,6 @@ test.describe('project page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('There is nothing at this address')
     await page.getByRole('link', { name: 'Back to the home page' }).click()
     await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ten working systems you can open, run and break.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Tchiwa Kibolou Bodjona, a full-stack and AI engineer. I built these ten projects, and you can use all of them here.')
   })
 })

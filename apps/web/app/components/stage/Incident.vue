@@ -168,8 +168,7 @@ svg {
 .minute {
   display: block;
   font-size: 1.35rem;
-  font-weight: 750;
-  font-stretch: 75%;
+  font-weight: 650;
 }
 
 .cause {

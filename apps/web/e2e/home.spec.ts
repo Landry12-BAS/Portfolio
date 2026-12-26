@@ -12,7 +12,7 @@ test.describe('home page', () => {
   test('shows the ten projects, first to last, on the shelf and as bands', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveTitle('Full-stack and AI engineer · Tchiwa Kibolou Bodjona')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ten working systems you can open, run and break.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Tchiwa Kibolou Bodjona, a full-stack and AI engineer. I built these ten projects, and you can use all of them here.')
 
     const shelf = page.getByRole('navigation', { name: 'The ten projects' })
     await expect(shelf.getByRole('link')).toHaveCount(10)

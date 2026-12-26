@@ -83,10 +83,9 @@ mark {
 
 /* A label that heads a section of a demo is a heading, and looks like one. */
 :is(h2, h3).lb-label {
-  font-size: 1.2rem;
-  font-weight: 750;
-  font-stretch: 85%;
-  line-height: 1.25;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.3;
   color: var(--lb-ink);
 }
 
@@ -96,14 +95,12 @@ mark {
   margin-inline: auto;
 }
 
-/* Display type: Archivo at its narrowest and heaviest, set tight, in sentence case. One face does all the work of
-   the site, and its width axis is what tells a headline from a paragraph. */
+/* Headings and names: the text's own face at its own width, a step heavier and set a little closer. Size and the
+   space around it tell a heading from a paragraph; nothing on the site is set to shout. */
 .lb-display {
-  font-weight: 800;
-  font-stretch: 62%;
-  /* Tight, but a g never touches the l of the line under it. */
-  line-height: 0.98;
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
   text-wrap: balance;
 }
 
@@ -123,9 +120,10 @@ mark {
   border: 2px solid var(--b-ink, var(--lb-ink));
   border-radius: 3px;
   cursor: pointer;
-  transition: background-color var(--lb-motion-fast) var(--lb-ease), color var(--lb-motion-fast) var(--lb-ease);
 }
 
+/* It changes at once. Its two colours swap places, so a gradual change would pass through a moment when the words are
+   the colour of the button. */
 .lb-button:hover {
   color: var(--b-ink, var(--lb-ink));
   background: transparent;

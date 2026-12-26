@@ -55,7 +55,7 @@ test.describe('languages', () => {
     await page.goto('/cs')
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
     await expect(page).toHaveTitle('Full-stack a AI vývojář · Tchiwa Kibolou Bodjona')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deset funkčních systémů, které si můžete otevřít, spustit a zkusit rozbít.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jsem Tchiwa Kibolou Bodjona, full-stack a AI vývojář. Postavil jsem těchto deset projektů a všechny si tu můžete vyzkoušet.')
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Tchiwa Kibolou Bodjona/)
 
     // Each page links to its twin in the other language, and to a default for everyone else.

@@ -45,16 +45,14 @@
 }
 
 .bench h2 {
-  font-size: 1.5rem;
-  font-weight: 750;
-  font-stretch: 80%;
+  font-size: 1.25rem;
+  font-weight: 650;
   line-height: 1.2;
 }
 
 .bench h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-stretch: 90%;
+  font-size: 1.05rem;
+  font-weight: 650;
   line-height: 1.25;
 }
 
@@ -111,9 +109,9 @@
 
 .bench-figure strong {
   display: block;
-  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
-  font-weight: 800;
-  font-stretch: 62%;
+  font-size: clamp(1.9rem, 2.9vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.024em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }

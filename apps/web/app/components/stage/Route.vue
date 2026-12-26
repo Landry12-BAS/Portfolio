@@ -70,7 +70,7 @@ figcaption {
 .figure strong {
   display: block;
   min-width: 3.6em;
-  font-size: clamp(3rem, 5vw, 4.6rem);
+  font-size: clamp(2rem, 3vw, 2.8rem);
   font-variant-numeric: tabular-nums;
 }
 

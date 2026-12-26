@@ -45,7 +45,7 @@ const links = computed(() => locales.value.map(item => ({
 .langs {
   display: inline-flex;
   flex: none;
-  border: 1.5px solid var(--lb-ink);
+  border: 1px solid var(--lb-rule);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -69,7 +69,7 @@ const links = computed(() => locales.value.map(item => ({
 }
 
 .lang + .lang {
-  border-left: 1.5px solid var(--lb-ink);
+  border-left: 1px solid var(--lb-rule);
 }
 
 .lang:hover {
@@ -77,8 +77,8 @@ const links = computed(() => locales.value.map(item => ({
 }
 
 .lang[aria-current="true"] {
-  color: var(--lb-sheet);
-  background: var(--lb-ink);
+  background: var(--lb-shade);
+  box-shadow: inset 0 -2px var(--lb-ink);
 }
 
 .lang:focus-visible {

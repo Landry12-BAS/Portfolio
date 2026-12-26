@@ -67,7 +67,7 @@ describe('the Czech datasheets', () => {
   it('is actually translated: no prose field is left in English', () => {
     for (const [i, english] of systems.entries()) {
       const translated = czech[i]!
-      for (const field of ['function', 'visitorAction', 'problem', 'tryIt', 'proves'] as const) {
+      for (const field of ['function', 'visitorAction', 'problem', 'tryIt'] as const) {
         expect(translated[field], `${english.part} ${field}`).not.toBe(english[field])
       }
       expect(translated.highlights.some((line, j) => line === english.highlights[j])).toBe(false)

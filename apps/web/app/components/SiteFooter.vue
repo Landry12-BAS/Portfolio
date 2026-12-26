@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// <SiteFooter>: the ten projects as one strip of their colours, each a link to its page, and a line that says what
-// the demos run on and where the code is.
+// <SiteFooter>: links to the ten projects, and a line that says what the demos run on and where the code is.
 import { LbIcon } from '@lb/icons'
 
 import { OWNER, REPOSITORY } from '#shared/owner'
@@ -11,13 +10,14 @@ const projects = useDatasheets()
 
 <template>
   <footer class="foot">
-    <nav :aria-label="t('footer.projects')">
-      <ul class="strip">
+    <nav
+      class="lb-wrap"
+      :aria-label="t('footer.projects')"
+    >
+      <ul class="projects">
         <li
           v-for="project in projects"
           :key="project.slug"
-          class="lb-stock"
-          :data-project="project.slug"
         >
           <NuxtLinkLocale :to="`/systems/${project.slug}`">
             {{ project.name }}
@@ -45,35 +45,30 @@ const projects = useDatasheets()
 </template>
 
 <style scoped>
-.strip {
+.foot {
+  border-top: 1px solid var(--lb-rule);
+}
+
+.projects {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  padding: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px 24px;
+  padding: 26px 0 0;
   list-style: none;
 }
 
-.strip a {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-  min-height: 76px;
-  padding: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  font-stretch: 75%;
-  line-height: 1.1;
-  color: inherit;
-  text-decoration: none;
-  hyphens: auto;
+.projects a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 15.5px;
+  color: var(--lb-ink);
+  text-decoration: underline transparent;
+  text-underline-offset: 5px;
 }
 
-.strip a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.strip a:focus-visible {
-  outline-offset: -4px;
+.projects a:hover {
+  text-decoration-color: currentColor;
 }
 
 .line {
@@ -82,7 +77,7 @@ const projects = useDatasheets()
   gap: 12px 40px;
   align-items: baseline;
   justify-content: space-between;
-  padding-block: 26px 40px;
+  padding-block: 22px 40px;
   font-size: 14.5px;
   color: var(--lb-graphite);
 }
@@ -104,18 +99,8 @@ const projects = useDatasheets()
 }
 
 @media (max-width: 1080px) {
-  .strip {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .strip {
+  .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .strip a {
-    min-height: 60px;
   }
 }
 </style>

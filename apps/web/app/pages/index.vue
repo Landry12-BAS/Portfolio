@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The home page: the shelf of ten projects with the field that finds the right one, then every project from the first to
-// the last, in three chapters, each on a sheet of its own colour with the project at work on it; then who built them and
-// how to get in touch.
+// the last, in three chapters, with the project at work beside its name; then who built them and how to get in touch.
+// The first project of a chapter stands on a sheet of its colour, the others on the plain page.
 import { LbIcon } from '@lb/icons'
 
 import { CHAPTERS } from '#shared/data/shelf'
@@ -65,6 +65,7 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
           :key="slug"
           :project="project"
           :size="HALVES.has(slug) ? 'half' : 'wide'"
+          :lead="slug === chapter.bands[0]?.slug"
           :floor="ON_THE_FLOOR.has(slug)"
         />
       </div>
@@ -143,23 +144,22 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
 <style scoped>
 .chapter header {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: 16px clamp(32px, 5vw, 84px);
-  align-items: end;
-  padding-block: clamp(64px, 9vw, 132px) clamp(32px, 4vw, 56px);
+  gap: 8px;
+  padding-block: clamp(52px, 6vw, 88px) clamp(24px, 2.6vw, 36px);
 }
 
 .chapter header h2 {
-  font-size: clamp(2.9rem, 5.6vw, 5.6rem);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
 }
 
 .chapter header p {
-  max-width: 44ch;
-  font-size: 1.15rem;
+  max-width: 60ch;
+  font-size: 1.1rem;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
-/* Sheets of colour laid edge to edge: a wide one fills a row, two halves share one. */
+/* Bands laid edge to edge: a wide one fills a row, two halves share one. */
 .bands {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,31 +173,31 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 48px clamp(32px, 6vw, 110px);
-  padding-block: clamp(72px, 10vw, 150px);
+  padding-block: clamp(64px, 8vw, 116px);
 }
 
-.about h2 {
-  font-size: clamp(3.1rem, 6.2vw, 6.4rem);
+.about h2,
+.contact h2 {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
 }
 
 .who {
   display: grid;
-  gap: 24px;
+  gap: 16px;
   align-content: start;
   justify-items: start;
 }
 
 .who p {
-  max-width: 48ch;
-  font-size: 1.2rem;
-  line-height: 1.5;
+  max-width: 52ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
 .made h3 {
   padding-bottom: 14px;
-  font-size: 1.35rem;
-  font-weight: 750;
-  font-stretch: 85%;
+  font-size: 1.1rem;
+  font-weight: 650;
 }
 
 .made dl > div {
@@ -216,39 +216,21 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
   margin: 0;
 }
 
-/* The last word is set on the ink itself: the one dark sheet of the page. */
-.contact {
-  --b-ink: var(--lb-desk);
-  --b-ground: var(--lb-ink);
-
-  padding-block: clamp(64px, 9vw, 130px);
-  color: var(--lb-desk);
-  background: var(--lb-ink);
-}
-
-.contact :focus-visible {
-  outline-color: var(--lb-desk);
-}
-
 .contact .lb-wrap {
   display: grid;
-  gap: 24px;
+  gap: 16px;
   justify-items: start;
-}
-
-.contact h2 {
-  max-width: 16ch;
-  font-size: clamp(3.4rem, 9.6vw, 10rem);
+  padding-block: clamp(48px, 5vw, 76px) clamp(64px, 8vw, 116px);
+  border-top: 1px solid var(--lb-rule);
 }
 
 .contact p {
-  max-width: 48ch;
-  font-size: 1.2rem;
-  line-height: 1.5;
+  max-width: 52ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
 @media (max-width: 1000px) {
-  .chapter header,
   .about {
     grid-template-columns: minmax(0, 1fr);
   }

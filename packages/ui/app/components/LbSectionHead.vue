@@ -44,9 +44,8 @@ withDefaults(defineProps<{
 }
 
 .lb-sec__title {
-  font-size: 1.35rem;
-  font-weight: 750;
-  font-stretch: 85%;
+  font-size: 1.2rem;
+  font-weight: 650;
   line-height: 1.15;
 }
 </style>

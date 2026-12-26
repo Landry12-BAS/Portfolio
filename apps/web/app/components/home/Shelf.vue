@@ -1,8 +1,9 @@
 <script setup lang="ts">
-// <HomeShelf>: the first screen. The ten projects stand side by side like the spines of ten sheets of paper, each in
-// its own colour and a link to its page. Pointing at one, or reaching it with the keyboard, opens it. Saying what you
-// need done sets them moving: a small model, trained in this browser a moment ago, gives each project its share, and
-// the spines widen by it. Without scripts the page is ten links. On a narrow screen the spines lie down as rows.
+// <HomeShelf>: the first screen: who this is, and the ten projects side by side like folders on a shelf, each a link to
+// its page. They are plain, and only the open one shows its colour: the one under the pointer or the focus, or the one
+// that fits. Saying what you need done sets them moving: a small model, trained in this browser a moment ago, gives each
+// project its share, and the spines widen by it. Without scripts the page is ten links. On a narrow screen the spines
+// lie down as rows.
 import { LbIcon } from '@lb/icons'
 
 import { useFinder } from '~/composables/useFinder'
@@ -10,6 +11,8 @@ import { useFinder } from '~/composables/useFinder'
 /** The width of a spine at rest, and of the open one, as shares of the row. */
 const REST = 1
 const OPEN = 5.2
+/** The project that stands open until the visitor picks one: the one the field's own example describes. */
+const AT_REST = 'lb-11'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -17,14 +20,14 @@ const projects = useDatasheets()
 const { finder, start, sharesFor, bestOf } = useFinder()
 
 const said = ref('')
-// The spine under the pointer or the focus; the first one stands open until the visitor picks another.
+// The spine under the pointer or the focus.
 const pointed = ref<number>()
 const examples = computed(() => (['refund', 'van', 'stock', 'drawing'] as const).map(key => t(`home.finder.example.${key}`)))
 
 const shares = computed(() => sharesFor(said.value))
 const best = computed(() => (shares.value ? bestOf(shares.value) : undefined))
 const bestName = computed(() => (best.value ? projects.value[best.value.row]?.name : undefined))
-const open = computed(() => pointed.value ?? best.value?.row ?? (shares.value ? undefined : 0))
+const open = computed(() => pointed.value ?? best.value?.row ?? (shares.value ? undefined : projects.value.findIndex(project => project.slug === AT_REST)))
 
 const numbers = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }))
 
@@ -137,7 +140,7 @@ onMounted(start)
         <li
           v-for="(project, index) in projects"
           :key="project.slug"
-          class="spine lb-stock"
+          class="spine"
           :class="{ open: open === index }"
           :data-project="project.slug"
           data-sheet=""
@@ -159,10 +162,6 @@ onMounted(start)
               class="foot"
               aria-hidden="true"
             >
-              <LbIcon
-                :name="project.icon"
-                :size="30"
-              />
               <span
                 v-if="shares"
                 class="share"
@@ -171,7 +170,8 @@ onMounted(start)
                 v-if="open === index"
                 class="go-in"
                 name="arrow-right"
-                :size="30"
+                :size="24"
+                tone="mono"
               />
             </span>
           </NuxtLinkLocale>
@@ -203,14 +203,15 @@ onMounted(start)
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 24px clamp(32px, 5vw, 88px);
-  align-items: end;
-  padding-block: clamp(28px, 4.5vh, 56px) clamp(24px, 3.5vh, 40px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px clamp(40px, 7vw, 120px);
+  align-items: start;
+  padding-block: clamp(32px, 6vh, 72px) clamp(28px, 5vh, 56px);
 }
 
 h1 {
-  font-size: clamp(3.3rem, 6.9vw, 7.4rem);
+  max-width: 22ch;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
 }
 
 .ask {
@@ -231,17 +232,16 @@ h1 {
 }
 
 .finder label {
-  font-size: 1.3rem;
-  font-weight: 750;
-  font-stretch: 80%;
-  line-height: 1.2;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 
 .field {
   position: relative;
   display: flex;
   background: var(--lb-sheet);
-  border: 2px solid var(--lb-ink);
+  border: 1.5px solid var(--lb-ink);
   border-radius: 3px;
 }
 
@@ -331,6 +331,7 @@ h1 {
   height: 100%;
   padding: 0;
   list-style: none;
+  border-block: 1px solid var(--lb-rule);
 }
 
 .spine {
@@ -338,8 +339,18 @@ h1 {
   flex: var(--grow, 1) 1 0;
   min-width: 0;
   overflow: hidden;
+  color: var(--lb-ink);
   transition: flex-grow 520ms cubic-bezier(0.22, 0.8, 0.2, 1);
   container-type: size;
+}
+
+.spine + .spine {
+  border-left: 1px solid var(--lb-rule);
+}
+
+.spine.open {
+  color: var(--p-ink);
+  background: var(--p-ground);
 }
 
 .spine a {
@@ -351,7 +362,7 @@ h1 {
 }
 
 .spine a:focus-visible {
-  outline: 3px solid var(--p-ink);
+  outline: 3px solid currentColor;
   outline-offset: -7px;
 }
 
@@ -359,10 +370,10 @@ h1 {
   position: absolute;
   top: 20px;
   left: 50%;
-  font-size: min(52px, calc((100cqh - 100px) / (var(--letters) * 0.43)));
-  font-weight: 800;
-  font-stretch: 62%;
+  font-size: min(25px, calc((100cqh - 84px) / (var(--letters) * 0.56)));
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   writing-mode: vertical-rl;
   transform: translateX(-50%);
@@ -383,11 +394,12 @@ h1 {
 }
 
 .name {
-  font-size: clamp(2.4rem, 4.2vw, 4.1rem);
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
 }
 
 .does {
-  font-size: 18px;
+  max-width: 30ch;
+  font-size: 17.5px;
   line-height: 1.4;
 }
 
@@ -402,9 +414,8 @@ h1 {
 }
 
 .share {
-  font-size: 22px;
-  font-weight: 750;
-  font-stretch: 75%;
+  font-size: 18px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -432,13 +443,6 @@ h1 {
   margin-left: auto;
 }
 
-/* A narrow spine has room for the icon or the share, not both. */
-@container (max-width: 90px) {
-  .foot:has(.share) :deep(svg) {
-    display: none;
-  }
-}
-
 .trained {
   padding-block: 14px;
   font-size: 14.5px;
@@ -457,7 +461,7 @@ h1 {
   }
 
   h1 {
-    font-size: clamp(3.1rem, 14.5vw, 6rem);
+    font-size: clamp(1.95rem, 7.6vw, 3.2rem);
   }
 
   .shelf {
@@ -470,13 +474,19 @@ h1 {
     overflow: visible;
   }
 
+  .spine + .spine {
+    border-top: 1px solid var(--lb-rule);
+    border-left: 0;
+  }
+
   .spine a {
     position: relative;
     display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2px 14px;
     align-items: center;
-    padding: 12px var(--lb-gutter);
+    min-height: 52px;
+    padding: 10px var(--lb-gutter);
   }
 
   .upright {
@@ -490,14 +500,14 @@ h1 {
   }
 
   .name {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
-    font-size: 1.75rem;
+    font-size: 1.2rem;
   }
 
   /* What it does shows under the project that fits, once the visitor has said what they need. */
   .does {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
     grid-row: 2;
     display: none;
     font-size: 16px;
@@ -513,17 +523,12 @@ h1 {
     display: contents;
   }
 
-  .foot :deep(svg) {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
   .foot :deep(.go-in) {
     display: none;
   }
 
   .share {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
   }
 }

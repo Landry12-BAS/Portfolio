@@ -184,9 +184,10 @@ tbody th {
   white-space: nowrap;
 }
 
-/* One line per sample: on a narrow screen the table scrolls sideways rather than growing tall. */
+/* The outcome may take two lines, so the table never runs past its column on a wide screen; on a narrow one it scrolls
+   sideways rather than growing tall. */
 .outcome {
-  white-space: nowrap;
+  min-width: 11rem;
 }
 
 /* The one run a person had to take over is the row to notice: its outcome is set in bold. */

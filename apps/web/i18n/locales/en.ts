@@ -49,8 +49,8 @@ const en = {
   },
   home: {
     title: 'Full-stack and AI engineer',
-    heading: 'Ten working systems you can open, run and break.',
-    lede: 'I’m Tchiwa Kibolou Bodjona, a full-stack and AI engineer. I designed and built all ten. Each one runs right here, and you need no account.',
+    heading: 'I’m Tchiwa Kibolou Bodjona, a full-stack and AI engineer. I\u00a0built these ten projects, and you can use all of them here.',
+    lede: 'You don’t need an account, and you are welcome to try to break them.',
     shelf: 'The ten projects',
     finder: {
       label: 'What do you need done?',
@@ -73,22 +73,22 @@ const en = {
     },
     chapters: {
       agents: {
-        title: 'Agents that do the work',
-        text: 'Four systems with a back end, live models and a trace of every step. What you see below was recorded on the real thing.',
+        title: 'AI systems',
+        text: 'Four projects with a server behind them. What you see here was recorded from real runs.',
       },
       everyday: {
-        title: 'Everyday problems, solved in your browser',
-        text: 'Three tools with no server behind them. What you type stays on this page.',
+        title: 'Everyday tools',
+        text: 'Three projects with no server. What you type stays in your browser.',
       },
       training: {
-        title: 'Train an AI yourself',
-        text: 'Three small models that learn in front of you: the data, the mistakes, and the moment it starts to work.',
+        title: 'Training a model',
+        text: 'Three small models that learn while you watch, mistakes included.',
       },
     },
     about: {
-      title: 'I build the whole thing.',
-      text: 'I design products people can use and look after what sits behind the screen: architecture, back-end workflows, testing, monitoring, and the experience of whoever is in front of it.',
-      stack: 'What these ten are made of',
+      title: 'About me',
+      text: 'I work on the whole product: the interface, the API behind it, the database, the tests and the server it all runs on. This site was made the same way, and its code is public.',
+      stack: 'What I used here',
       front: 'Front end',
       frontValue: 'Nuxt and Vue, Pinia, TypeScript in strict mode',
       back: 'Back end',
@@ -102,8 +102,8 @@ const en = {
       github: 'Read the code on GitHub',
     },
     contact: {
-      title: 'Have something that needs building?',
-      text: 'I take on remote engineering projects and technical collaborations. GitHub is the best place to reach me.',
+      title: 'Contact',
+      text: 'I take on remote projects and technical collaborations. The best way to reach me is on GitHub.',
       action: 'Find me on GitHub',
     },
   },
@@ -218,7 +218,6 @@ const en = {
     brief: 'Brief',
     problem: 'The problem',
     tryIt: 'What you can try',
-    proves: 'What it shows',
     chain: 'How a run goes',
     highlights: 'Decisions worth knowing',
     limits: 'Limits',

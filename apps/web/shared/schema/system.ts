@@ -27,7 +27,6 @@ export const SystemSchema = z.object({
   size: z.enum(['S', 'M', 'L', 'XL']),
   problem: sentence,
   tryIt: sentence,
-  proves: sentence,
   tags: z.array(z.string().min(1)).min(1).readonly(),
   chain: z.array(z.string().min(1)).min(3).readonly(),
   stack: z.array(z.string().min(1)).min(3).readonly(),

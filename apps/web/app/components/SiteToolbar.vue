@@ -207,10 +207,9 @@ onUnmounted(() => {
 }
 
 .name {
-  font-size: 21px;
-  font-weight: 750;
-  font-stretch: 75%;
-  letter-spacing: -0.005em;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -244,10 +243,26 @@ onUnmounted(() => {
   align-items: center;
 }
 
+/* The same quiet frame as the language switch beside it; in the demos the switch stays solid. */
+.settings :deep(.lb-seg),
+.panel-settings :deep(.lb-seg) {
+  border: 1px solid var(--lb-rule);
+}
+
+:is(.settings, .panel-settings) :deep(.lb-seg__btn + .lb-seg__btn) {
+  border-left: 1px solid var(--lb-rule);
+}
+
+:is(.settings, .panel-settings) :deep(.lb-seg__btn[aria-pressed="true"]) {
+  color: var(--lb-ink);
+  background: var(--lb-shade);
+  box-shadow: inset 0 -2px var(--lb-ink);
+}
+
 .toggle-slot {
   display: inline-block;
   width: 138px;
-  height: 39px;
+  height: 38px;
 }
 
 .trigger,
@@ -287,7 +302,7 @@ onUnmounted(() => {
     padding: 20px var(--lb-gutter) 28px;
     overflow-y: auto;
     background: var(--lb-desk);
-    border-bottom: 2px solid var(--lb-ink);
+    border-bottom: 1px solid var(--lb-rule);
   }
 
   .panel-sections {
@@ -297,8 +312,8 @@ onUnmounted(() => {
   .panel-sections a {
     display: flex;
     align-items: center;
-    min-height: 60px;
-    font-size: 2.6rem;
+    min-height: 52px;
+    font-size: 1.5rem;
     color: var(--lb-ink);
     text-decoration: none;
   }
@@ -318,7 +333,7 @@ onUnmounted(() => {
 
 @media (max-width: 400px) {
   .name {
-    font-size: 19px;
+    font-size: 16px;
   }
 }
 </style>

@@ -314,7 +314,7 @@ const tenths = computed(() => new Intl.NumberFormat(locale.value, { minimumFract
 }
 
 .score {
-  font-size: clamp(2.3rem, 3.4vw, 3.4rem);
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
   font-variant-numeric: tabular-nums;
 }
 

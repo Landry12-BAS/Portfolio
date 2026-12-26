@@ -164,12 +164,13 @@ Add each new command to the Commands section in the change that introduces it.
 [`docs/DESIGN.md`](docs/DESIGN.md) is the whole of it. What a change must keep:
 
 - Light theme by default; a dark theme follows the visitor's system setting, with a toggle.
-- Each project has one colour of paper, set by `data-project` and defined in `packages/ui`'s `projects.css`: ground,
-  ink, second-rank ink, mark and wash, light and dark. A test computes their contrast. A project's colour appears only
-  on that project.
+- Each project has one colour, set by `data-project` and defined in `packages/ui`'s `projects.css`: ground, ink,
+  second-rank ink and mark, light and dark. A test computes their contrast. A screen shows one of them at a time: the
+  open spine and the first project of a chapter on the home page, the head of the project's own page and demo.
+  Everything else is the plain page.
 - Everything else comes from the tokens in `packages/ui`, and every token has a light and a dark value. No hard-coded
   colors, and no gradients outside the LB mark. Signal blue is for focus.
-- Type: Archivo across its width axis (condensed and heavy for names, normal for text); Martian Mono only for code,
+- Type: Archivo at its normal width, 600 for headings and names, at moderate sizes; Martian Mono only for code,
   prompts and traces.
 - A scene shows the project working: a recorded run for one with a back end, the engine itself for one in the browser.
 - Nothing fades: text moves or is there. A page change grows the pressed sheet into the next page's head.
