@@ -192,12 +192,12 @@ function start(): void {
 }
 
 .shows {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .expect {
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 blockquote {
@@ -210,7 +210,7 @@ blockquote {
 
 .hint {
   max-width: 70ch;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -221,13 +221,14 @@ blockquote {
 }
 
 .button {
-  padding: 9px 18px;
-  font: 600 13.5px/1 var(--lb-font-sans);
+  min-height: 44px;
+  padding: 0 18px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover:not(:disabled) {

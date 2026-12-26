@@ -39,9 +39,16 @@ function outcomeOf(row: MeasuredRun): string {
 
 <template>
   <div class="measured">
-    <div class="sheet">
+    <div
+      class="sheet"
+      role="region"
+      tabindex="0"
+      :aria-label="t('datasheet.measured.title')"
+    >
       <table>
-        <caption>{{ t('datasheet.measured.title') }}</caption>
+        <caption class="lb-sr-only">
+          {{ t('datasheet.measured.title') }}
+        </caption>
         <thead>
           <tr>
             <th scope="col">
@@ -131,59 +138,47 @@ function outcomeOf(row: MeasuredRun): string {
 
 table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.35;
-}
-
-caption {
-  padding-bottom: 6px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: left;
-  text-transform: uppercase;
-  caption-side: top;
-  color: var(--lb-graphite);
+  border-collapse: collapse;
 }
 
 thead th {
-  padding: 7px 8px;
-  font-family: var(--lb-font-mono);
-  font-size: 9.5px;
+  padding: 8px 10px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  color: var(--lb-graphite);
   text-align: left;
-  text-transform: uppercase;
   vertical-align: bottom;
-  background: var(--lb-shade);
-  border-bottom: 1.5px solid var(--lb-ink);
+  border-bottom: 2px solid var(--lb-ink);
 }
 
 tbody th,
 tbody td {
-  padding: 7px 8px;
+  padding: 11px 10px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--lb-rule);
 }
 
+:is(thead, tbody) :is(th, td):first-child {
+  padding-left: 0;
+}
+
 tbody th {
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
 }
 
 .when {
   display: block;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--lb-graphite);
 }
 
-.num {
-  font-family: var(--lb-font-mono);
+/* Beats the column heads' own alignment, so a number stands under its name. */
+:is(thead, tbody) .num {
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
@@ -194,14 +189,14 @@ tbody th {
   white-space: nowrap;
 }
 
-/* The one run a person had to take over is the row to notice: its outcome is set in ink and bold. */
+/* The one run a person had to take over is the row to notice: its outcome is set in bold. */
 tr[data-outcome="escalated"] .outcome {
   font-weight: 700;
 }
 
 .note {
-  max-width: 72ch;
-  font-size: 12.5px;
+  max-width: 62ch;
+  font-size: 15px;
   color: var(--lb-graphite);
 }
 </style>

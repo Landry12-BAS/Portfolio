@@ -220,7 +220,7 @@ const rows = computed(() => props.comparisons.map((comparison) => {
   align-items: center;
 }
 .line-label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 .track-box {
@@ -250,7 +250,7 @@ const rows = computed(() => props.comparisons.map((comparison) => {
   stroke-width: 1.5;
 }
 .line-value {
-  font-size: 12.5px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 .axis {
@@ -262,7 +262,7 @@ const rows = computed(() => props.comparisons.map((comparison) => {
   position: absolute;
   top: 0;
   font-family: var(--lb-font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--lb-graphite);
   white-space: nowrap;
   transform: translateX(-50%);
@@ -296,7 +296,7 @@ const rows = computed(() => props.comparisons.map((comparison) => {
   gap: 6px;
   align-items: flex-start;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 .unanswered > :first-child {

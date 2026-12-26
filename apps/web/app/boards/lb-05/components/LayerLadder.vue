@@ -109,7 +109,7 @@ function iconFor(state: LayerState): 'success' | 'shield' | 'filter' | 'close' {
 }
 
 .no-query {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -150,7 +150,7 @@ function iconFor(state: LayerState): 'success' | 'shield' | 'filter' | 'close' {
 }
 
 .what {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -160,19 +160,16 @@ function iconFor(state: LayerState): 'success' | 'shield' | 'filter' | 'close' {
   gap: 4px 8px;
   align-items: center;
   grid-column: 2;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .state {
-  font-family: var(--lb-font-mono);
-  font-size: 10.5px;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .rule {
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .layer[data-state="stopped"],

@@ -167,7 +167,7 @@ describe('LB-04\'s board', () => {
       const { wrapper } = await openBoard()
 
       expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-      expect(wrapper.text()).toContain('LB-04')
+      expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-04')
       expect(wrapper.text()).toContain('Not legal advice')
       expect(wrapper.get('[data-testid="quota"]').text()).toContain('3 of 3')
       expect(wrapper.findAll('input[type="radio"]')).toHaveLength(6)

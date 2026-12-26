@@ -56,7 +56,7 @@ describe('LB-01\'s board', () => {
   it('opens on the datasheet\'s part, as a live board, with its limits and nothing run yet', async () => {
     const { wrapper } = await openBoard()
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.text()).toContain('LB-01')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-01')
     expect(wrapper.get('[data-testid="quota"]').text()).toContain('20 of 20')
     expect(wrapper.findAll('[data-testid="pipeline-step"]')).toHaveLength(9)
     expect(wrapper.findAll('[data-testid="pipeline-step"]').every(step => step.attributes('data-state') === 'waiting')).toBe(true)
@@ -263,7 +263,7 @@ describe('LB-01\'s board: other deployments, readings and languages', () => {
   it('works in Czech from the picker to the draft, with the datasheet\'s Czech step names', async () => {
     const { wrapper } = await openBoard({ locale: 'cs', recordings: [recordLb01Sample({ origin: 'live', sample: 'stale-decaf' })] })
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Živě')
-    expect(wrapper.text()).toContain('Agent zákaznické podpory')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('Agent zákaznické podpory')
     expect(wrapper.findAll('[data-testid="pipeline-step"] .label')[0]?.text()).toBe('skrytí osobních údajů')
     await wrapper.findAll('.card input')[5]?.setValue(true)
     await wrapper.get('[data-testid="start-sample"]').trigger('click')

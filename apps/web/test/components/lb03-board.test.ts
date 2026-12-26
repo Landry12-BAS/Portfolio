@@ -80,8 +80,8 @@ describe('LB-03\'s board', () => {
   it('opens on the datasheet\'s part, as a live board, with its limits and nothing read yet', async () => {
     const { wrapper } = await openBoard()
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.text()).toContain('LB-03')
-    expect(wrapper.text()).toContain('Invoice Reader')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-03')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('Invoice Reader')
     expect(wrapper.get('[data-testid="quota"]').text()).toContain('10 of 10')
     expect(wrapper.findAll('[data-testid="sample-picker"] input[type="radio"]')).toHaveLength(6)
     expect(wrapper.get('[data-testid="counters"]').text()).toContain('appear here once you read one')

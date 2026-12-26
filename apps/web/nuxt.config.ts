@@ -4,6 +4,8 @@
 import { fileURLToPath } from 'node:url'
 
 import { isTestBuild } from './shared/build-mode.ts'
+import { OFF_SITE } from './shared/data/shelf.ts'
+import { OWNER } from './shared/owner.ts'
 import { SERVER_ROUTES } from './server/api-routes'
 
 /** Resolves a path inside this app. */
@@ -23,6 +25,18 @@ const BOARD_POLICY = {
   'trusted-types': ['vue', 'lb-turnstile'],
 }
 
+// The systems that were taken off the site (shared/data/shelf.ts): every address of theirs leads to the home page, in
+// its language. A temporary redirect (302), because the owner can put one back. The test build keeps their pages, so
+// that the journeys which prove their demos still run; no other build does.
+const OFF_SITE_RULES = Object.fromEntries(testBuild
+  ? []
+  : OFF_SITE.flatMap(slug => [
+      [`/systems/${slug}`, { redirect: { to: '/', statusCode: 302 } }],
+      [`/systems/${slug}/**`, { redirect: { to: '/', statusCode: 302 } }],
+      [`/cs/systems/${slug}`, { redirect: { to: '/cs', statusCode: 302 } }],
+      [`/cs/systems/${slug}/**`, { redirect: { to: '/cs', statusCode: 302 } }],
+    ]))
+
 export default defineNuxtConfig({
   extends: ['@lb/ui'],
   modules: ['@pinia/nuxt', '@nuxtjs/i18n', 'nuxt-security'],
@@ -36,10 +50,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       // The page language and the description come from app.vue, per language.
-      titleTemplate: '%s · Landry Bodjona',
+      titleTemplate: `%s · ${OWNER}`,
       meta: [
-        { name: 'theme-color', content: '#eceff2', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#08090b', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#f1f4f9', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0c1018', media: '(prefers-color-scheme: dark)' },
       ],
     },
   },
@@ -79,7 +93,10 @@ export default defineNuxtConfig({
     // policy changes: the script is trusted by the nonce of the page's own code (strict-dynamic).
     '/systems/*/board': { security: { headers: { contentSecurityPolicy: BOARD_POLICY } } },
     '/cs/systems/*/board': { security: { headers: { contentSecurityPolicy: BOARD_POLICY } } },
+    ...OFF_SITE_RULES,
   },
+  // The coloured sheet of a project grows into the head of its page (packages/ui, base.css).
+  experimental: { viewTransition: true },
   compatibilityDate: '2026-09-28',
   nitro: {
     // Every handler of the site's API, from the one list in server/api-routes.ts.

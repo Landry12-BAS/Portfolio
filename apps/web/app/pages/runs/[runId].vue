@@ -45,22 +45,24 @@ onBeforeUnmount(() => scope.clear())
 </script>
 
 <template>
-  <article class="run">
+  <article class="run lb-wrap">
     <header class="head">
-      <h1>{{ t('runs.heading') }}</h1>
+      <h1 class="lb-display">
+        {{ t('runs.heading') }}
+      </h1>
       <p class="lede">
         {{ t('runs.lede') }}
       </p>
       <dl class="facts">
-        <div>
+        <div v-if="spans.length > 0">
           <dt>{{ t('runs.system') }}</dt>
           <dd v-if="system">
             <NuxtLinkLocale :to="`/systems/${system.slug}`">
-              {{ system.part }} {{ system.name }}
+              {{ system.name }}
             </NuxtLinkLocale>
           </dd>
           <dd v-else>
-            {{ spans.length > 0 ? spans[0]?.system.toUpperCase() : '' }}
+            {{ spans[0]?.system.toUpperCase() }}
           </dd>
         </div>
         <div>
@@ -82,7 +84,7 @@ onBeforeUnmount(() => scope.clear())
     >
       <LbIcon
         name="arrow-left"
-        :size="16"
+        :size="20"
       />
       {{ t('runs.back') }}
     </NuxtLinkLocale>
@@ -93,32 +95,29 @@ onBeforeUnmount(() => scope.clear())
 .run {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 32px;
+  padding-block: clamp(36px, 5vw, 72px);
 }
 
 .head {
   display: grid;
-  gap: 8px;
-  padding-top: 18px;
-  border-top: 3px solid var(--lb-ink);
+  gap: 18px;
 }
 
 h1 {
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.1;
+  font-size: clamp(3rem, 7vw, 6rem);
 }
 
 .lede {
-  max-width: 64ch;
+  max-width: 60ch;
+  font-size: 1.15rem;
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 28px;
-  margin: 4px 0 0;
+  gap: 12px 40px;
+  margin: 0;
 }
 
 .facts div {
@@ -127,34 +126,29 @@ h1 {
 }
 
 .facts dt {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 15px;
   color: var(--lb-graphite);
 }
 
 .facts dd {
   margin: 0;
+  font-weight: 650;
 }
 
 .mono {
-  font-family: var(--lb-font-mono);
-  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
 .trace {
-  padding: 16px;
+  padding: clamp(16px, 2.4vw, 32px);
   background: var(--lb-sheet);
-  border: 1px solid var(--lb-rule);
 }
 
 .back {
   display: inline-flex;
+  gap: 8px;
   align-items: center;
-  gap: 6px;
   justify-self: start;
-  font-size: 14px;
+  font-weight: 650;
 }
 </style>

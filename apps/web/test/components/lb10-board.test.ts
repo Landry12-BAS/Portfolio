@@ -125,7 +125,9 @@ describe('LB-10\'s board', () => {
 
   it('opens on LB-01\'s drafter, its production prompt in the editor, Groq chosen, the day\'s run and an honest empty nightly', async () => {
     const { wrapper } = await openBoard()
-    expect(wrapper.findAll('[data-testid^="target-lb"] input')).toHaveLength(5)
+    expect(wrapper.findAll('[data-testid^="target-lb"] input')).toHaveLength(3)
+    // Only the prompts of projects on the site: the concierge's and the studio's left with their projects.
+    expect(wrapper.findAll('[data-testid^="target-lb"]').map(item => item.attributes('data-testid'))).toEqual(['target-lb01-classifier', 'target-lb01-drafter', 'target-lb05-sql-writer'])
     expect(wrapper.get('[data-testid="target-details"]').attributes('data-pack')).toBe('lb01-drafter')
     expect(textOf(wrapper, '[data-testid="target-grades"]')).toContain('cites the policy passages')
     expect(textOf(wrapper, '[data-testid="target-cannot"]')).toContain('numbers a reply must mention')
@@ -220,7 +222,6 @@ describe('LB-10\'s board', () => {
 
   it('checks the prompt as the visitor types, keeps the run back until it can run, and puts production\'s prompt back', async () => {
     const { site, wrapper } = await openBoard()
-    await chooseTarget(wrapper, 'lb02-planner')
     const production = prompt(wrapper)
     await type(wrapper, `${production.replace('{{language}}', 'English')} {{tomorrow}}\u0007`)
     const checks = wrapper.findAll('[data-testid="prompt-checks"] li').map(item => item.attributes('data-code'))
@@ -400,7 +401,7 @@ describe('LB-10\'s board', () => {
     })
     site.lb10.control('baselines', { baselines: [{ pack: 'lb01-drafter', pack_version: '0123456789abcdef', alias: 'lb-eval-groq-120b', score: 0.8, low: 0.6, high: 1, cases: 20, measured_on: '2026-10-01', source: 'live' }] })
     const { wrapper } = await openBoard({ site })
-    expect(textOf(wrapper, '[data-testid="nightly-results"]')).toContain('LB-01 reply drafter')
+    expect(textOf(wrapper, '[data-testid="nightly-results"]')).toContain('Reply drafter, support desk')
     expect(textOf(wrapper, '[data-testid="nightly-results"]')).toContain('80%')
     expect(wrapper.get('[data-testid="judge-row"]').attributes('data-counts')).toBe('false')
     expect(textOf(wrapper, '[data-testid="nightly-judge"]')).toContain('Does not count')

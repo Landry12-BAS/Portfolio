@@ -91,8 +91,8 @@ describe('LB-06\'s board', () => {
   it('opens on the datasheet\'s part, as a live board, with its limits and the four incidents to choose from and nothing started', async () => {
     const { wrapper } = await openBoard()
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.text()).toContain('LB-06')
-    expect(wrapper.text()).toContain('Incident Commander')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-06')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('Incident Commander')
     expect(wrapper.get('[data-testid="quota"]').text()).toContain('1 of 1')
     expect(wrapper.findAll('input[type="radio"][name="lb06-sample"]')).toHaveLength(LB06_SAMPLES.length)
     expect(wrapper.find('[data-testid="incident-bar"]').exists()).toBe(false)

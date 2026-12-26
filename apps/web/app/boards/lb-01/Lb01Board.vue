@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
 }
 
 .pending {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 </style>

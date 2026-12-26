@@ -116,7 +116,7 @@ describe('LB-02\'s board', () => {
   it('opens on the datasheet\'s part, as a live board, with its limits, the five samples and the calendar, and nothing started', async () => {
     const { wrapper, site } = await openBoard()
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.text()).toContain('LB-02')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-02')
     expect(wrapper.get('[data-testid="quota"]').text()).toContain('10 of 10')
     expect(wrapper.findAll('input[name="sample"]')).toHaveLength(5)
     expect(wrapper.findAll('input[type="radio"][data-testid^="day-"]')).toHaveLength(14)

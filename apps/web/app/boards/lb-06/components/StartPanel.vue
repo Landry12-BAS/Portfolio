@@ -256,10 +256,7 @@ function startOwn(): void {
 }
 .faults legend {
   margin-bottom: 6px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 .fault {
@@ -270,7 +267,7 @@ function startOwn(): void {
   cursor: pointer;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-rule);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .fault:has(input:checked) {
   border-color: var(--lb-ink);

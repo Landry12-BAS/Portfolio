@@ -61,7 +61,6 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
         :data-kind="row.kind"
         :style="{ '--i': index }"
       >
-        <span class="n">{{ String(index + 1).padStart(2, '0') }}</span>
         <span class="name">{{ row.name }}</span>
         <span
           class="track"
@@ -85,7 +84,7 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
         :key="kind"
         :data-kind="kind"
       >
-        {{ t(`home.hero.scope.legend.${kind}`) }}
+        {{ t(`datasheet.figure.kinds.${kind}`) }}
       </li>
     </ul>
   </figure>
@@ -94,26 +93,22 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
 <style scoped>
 .fig {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   margin: 0;
 }
 
 .cap {
   display: grid;
-  gap: 3px;
+  gap: 2px;
 }
 
 .cap-title {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lb-graphite);
+  font-weight: 700;
 }
 
 .cap-text {
-  font-size: 13px;
+  max-width: 62ch;
+  font-size: 15px;
   color: var(--lb-graphite);
 }
 
@@ -122,58 +117,53 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
   padding: 0;
   margin: 0;
   list-style: none;
-  border-top: 1px solid var(--lb-rule);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 2ch minmax(0, 11rem) minmax(0, 1fr) 6.5ch;
-  gap: 10px;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 6.2rem;
+  gap: 14px;
   align-items: center;
-  min-height: 30px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--lb-rule);
+  min-height: 42px;
 }
 
-.n,
 .time {
-  font-family: var(--lb-font-mono);
-  font-size: 10.5px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
-  color: var(--lb-graphite);
-}
-
-.time {
   text-align: right;
   white-space: nowrap;
 }
 
 .name {
   overflow: hidden;
-  font-size: 13.5px;
+  font-weight: 550;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.name::first-letter {
+  text-transform: uppercase;
 }
 
 .track {
   position: relative;
   display: block;
-  height: 14px;
+  height: 22px;
 }
 
 .bar {
   position: absolute;
   inset: 0 auto 0 0;
-  min-width: 2px;
+  min-width: 3px;
   background: var(--lb-ink);
-  border-radius: 1px;
+  border-radius: 0 3px 3px 0;
   transform-origin: left center;
   animation: grow var(--lb-motion-enter) var(--lb-ease) both;
   animation-delay: calc(80ms + var(--i, 0) * 40ms);
 }
 
 .bar.instant {
-  width: 2px;
+  width: 3px;
   background: var(--lb-graphite);
 }
 
@@ -181,6 +171,21 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
 .row[data-kind="tool"] .bar { background: var(--lb-ch2); }
 .row[data-kind="retrieval"] .bar { background: var(--lb-ch3); }
 .row[data-kind="guard"] .bar { background: var(--lb-ch4); }
+
+/* Where the browser can, the bars grow as the reader scrolls to them, and not before anyone sees them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      view-timeline: --row;
+    }
+
+    .bar {
+      animation: grow linear both;
+      animation-timeline: --row;
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
 
 @keyframes grow {
   from { transform: scaleX(0); }
@@ -190,28 +195,23 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 20px;
   padding: 0;
   margin: 0;
+  font-size: 15px;
   list-style: none;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lb-graphite);
 }
 
 .legend li {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
 .legend li::before {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   content: "";
-  border-radius: 1px;
 }
 
 .legend [data-kind="model"]::before { background: var(--lb-ch1); }
@@ -219,18 +219,18 @@ const kinds = ['model', 'tool', 'retrieval', 'guard'] as const
 .legend [data-kind="retrieval"]::before { background: var(--lb-ch3); }
 .legend [data-kind="guard"]::before { background: var(--lb-ch4); }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .row {
-    grid-template-columns: 2ch minmax(0, 1fr) 6.5ch;
     grid-template-areas:
-      "n name time"
-      "n track track";
+      "name time"
+      "track track";
+    grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 4px;
+    padding-block: 7px;
   }
 
-  .n { grid-area: n; }
   .name { grid-area: name; }
-  .track { grid-area: track; height: 8px; }
+  .track { grid-area: track; height: 12px; }
   .time { grid-area: time; }
 }
 </style>

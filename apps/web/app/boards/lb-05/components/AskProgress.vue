@@ -134,7 +134,7 @@ const headline = computed(() => {
 
 .elapsed {
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -155,13 +155,14 @@ const headline = computed(() => {
 }
 
 .button {
-  padding: 6px 12px;
-  font: 600 13px/1 var(--lb-font-sans);
+  min-height: 40px;
+  padding: 0 16px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover {

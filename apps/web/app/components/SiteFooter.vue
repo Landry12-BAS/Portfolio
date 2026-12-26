@@ -1,57 +1,121 @@
 <script setup lang="ts">
-// <SiteFooter>: the product folder (a link to every part's datasheet) and the signature line:
-// who built the platform, the reference business it ships with, and that the demos run on demo data.
+// <SiteFooter>: the ten projects as one strip of their colours, each a link to its page, and a line that says what
+// the demos run on and where the code is.
+import { LbIcon } from '@lb/icons'
+
+import { OWNER, REPOSITORY } from '#shared/owner'
+
 const { t } = useI18n()
-const datasheets = useDatasheets()
+const projects = useDatasheets()
 </script>
 
 <template>
   <footer class="foot">
-    <nav
-      class="folder"
-      :aria-label="t('footer.allParts')"
-    >
-      <span class="lb-label">{{ t('footer.folder') }}</span>
-      <NuxtLinkLocale
-        v-for="system in datasheets"
-        :key="system.part"
-        :to="`/systems/${system.slug}`"
-      >
-        {{ system.part }}
-      </NuxtLinkLocale>
+    <nav :aria-label="t('footer.projects')">
+      <ul class="strip">
+        <li
+          v-for="project in projects"
+          :key="project.slug"
+          class="lb-stock"
+          :data-project="project.slug"
+        >
+          <NuxtLinkLocale :to="`/systems/${project.slug}`">
+            {{ project.name }}
+          </NuxtLinkLocale>
+        </li>
+      </ul>
     </nav>
-    <p>{{ t('footer.note') }}</p>
+    <div class="line lb-wrap">
+      <p>
+        <strong>{{ OWNER }}</strong>
+        {{ t('footer.note') }}
+      </p>
+      <a
+        :href="REPOSITORY"
+        rel="noopener"
+      >
+        {{ t('footer.github') }}
+        <LbIcon
+          name="arrow-up-right"
+          :size="16"
+        />
+      </a>
+    </div>
   </footer>
 </template>
 
 <style scoped>
-.foot {
+.strip {
   display: grid;
-  gap: 10px;
-  max-width: 1180px;
-  margin: 28px auto 0;
-  padding-top: 14px;
-  font-size: 13px;
-  color: var(--lb-graphite);
-  border-top: 3px solid var(--lb-ink);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
 }
 
-.folder {
+.strip a {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 76px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+  hyphens: auto;
+}
+
+.strip a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.strip a:focus-visible {
+  outline-offset: -4px;
+}
+
+.line {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px 40px;
   align-items: baseline;
-  gap: 6px 14px;
+  justify-content: space-between;
+  padding-block: 26px 40px;
+  font-size: 14.5px;
+  color: var(--lb-graphite);
 }
 
-/* Each link is at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8): the part numbers are small, and where
-   the folder wraps onto a second line, as it does on a phone, the links are too close to count as apart. */
-.folder a {
+.line p {
+  max-width: 68ch;
+}
+
+.line strong {
+  color: var(--lb-ink);
+}
+
+.line a {
   display: inline-flex;
+  gap: 6px;
   align-items: center;
-  min-width: 24px;
-  min-height: 24px;
-  font-family: var(--lb-font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .strip a {
+    min-height: 60px;
+  }
 }
 </style>

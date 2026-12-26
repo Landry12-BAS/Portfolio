@@ -142,17 +142,12 @@ function recordingState(id: string): 'yes' | 'no' | 'unknown' {
 }
 
 .lang {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .state {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13.5px;
 }
 
 .state[data-recording="no"] {

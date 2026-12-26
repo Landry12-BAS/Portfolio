@@ -106,7 +106,7 @@ const { hypotheses } = storeToRefs(useLb06Store())
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .sure meter {
   width: 120px;

@@ -309,14 +309,14 @@ onBeforeUnmount(() => {
 }
 
 .summary {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .note {
   display: grid;
   gap: 4px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -330,13 +330,14 @@ onBeforeUnmount(() => {
 }
 
 .button {
-  padding: 7px 14px;
-  font: 600 13px/1 var(--lb-font-sans);
+  min-height: 40px;
+  padding: 0 16px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover {
@@ -352,7 +353,7 @@ onBeforeUnmount(() => {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 th,

@@ -122,7 +122,7 @@ describe('LB-08\'s board', () => {
     const { wrapper } = await openBoard({ recordings: [liveRecording('low-stock-reorder')] })
 
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Live')
-    expect(wrapper.text()).toContain('LB-08')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-08')
     expect(wrapper.get('[data-testid="quota"]').text()).toContain('10 of 10')
     expect(wrapper.get('[data-testid="generations"]').text()).toContain('10 of 10')
     expect(wrapper.findAll('input[type="radio"][name="sample"]')).toHaveLength(LB08_SAMPLES.length)
@@ -478,7 +478,7 @@ describe('LB-08\'s board in Czech', () => {
     const { wrapper } = await openBoard({ locale: 'cs' })
 
     expect(wrapper.get('[data-testid="board-state"]').text()).toBe('Živě')
-    expect(wrapper.text()).toContain('LB-08')
+    expect(wrapper.get('.board').attributes('aria-label')).toContain('LB-08')
     expect(wrapper.get('[data-testid="quota"]').text()).toMatch(/10\sz\s10/)
     expect(wrapper.text()).toContain('Zbývající běhy workflow dnes')
 

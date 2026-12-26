@@ -280,7 +280,7 @@ function tokens(row: TimelineRow): string {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .empty {
@@ -302,17 +302,14 @@ function tokens(row: TimelineRow): string {
 }
 
 .summary dt {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
 .summary dd {
   margin: 0;
   font-family: var(--lb-font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -330,18 +327,15 @@ table {
   width: max-content;
   min-width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 
 thead th {
   padding: 6px 8px;
   text-align: left;
-  font-family: var(--lb-font-mono);
-  font-size: 9.5px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   background: var(--lb-shade);
   border-bottom: 1.5px solid var(--lb-ink);
 }
@@ -377,7 +371,7 @@ tbody td {
 
 .name {
   font-family: var(--lb-font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .problem {
@@ -387,7 +381,7 @@ tbody td {
 
 .mono {
   font-family: var(--lb-font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -462,7 +456,7 @@ tbody td {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 16px;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 /* The side column is tinted, and the signal blue of an ordinary link falls just short of 4.5:1 on that
@@ -484,7 +478,7 @@ tbody td {
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .copy:hover {

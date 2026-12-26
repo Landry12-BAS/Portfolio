@@ -299,10 +299,7 @@ watch(() => props.ticket?.decision, () => {
 }
 
 .facts dt {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -313,7 +310,7 @@ watch(() => props.ticket?.decision, () => {
 
 .mono {
   font-family: var(--lb-font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .wrote {
@@ -363,7 +360,7 @@ blockquote {
 }
 
 .note {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -385,7 +382,7 @@ blockquote {
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover:not(:disabled) {
@@ -412,7 +409,7 @@ blockquote {
 }
 
 .editor-label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -424,6 +421,6 @@ blockquote {
   resize: vertical;
   background: var(--lb-sheet);
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 </style>

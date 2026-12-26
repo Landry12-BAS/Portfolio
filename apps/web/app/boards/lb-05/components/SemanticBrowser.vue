@@ -390,15 +390,12 @@ summary {
 
 .code {
   font-family: var(--lb-font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .kind {
   margin-left: auto;
-  font-family: var(--lb-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13.5px;
   color: var(--lb-graphite);
 }
 
@@ -413,13 +410,12 @@ summary {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .small-label {
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   color: var(--lb-graphite);
 }
 
@@ -431,7 +427,7 @@ summary {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 th,
@@ -449,7 +445,7 @@ thead th {
 .values {
   display: block;
   font-family: var(--lb-font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--lb-graphite);
 }
 
@@ -462,13 +458,14 @@ thead th {
 }
 
 .button {
-  padding: 6px 12px;
-  font: 600 13px/1 var(--lb-font-sans);
+  min-height: 40px;
+  padding: 0 16px;
+  font: 600 15px/1 var(--lb-font-sans);
   color: var(--lb-ink);
   cursor: pointer;
   background: transparent;
   border: 1.5px solid var(--lb-ink);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .button:hover {
