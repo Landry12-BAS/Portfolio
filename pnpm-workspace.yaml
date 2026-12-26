@@ -31,7 +31,7 @@ onlyBuiltDependencies:
 # to a patched release keeps `pnpm audit` clean.
 overrides:
   # Patched transitive build tools and HTTP clients required by the security audit.
-  vite: ^8.3.3
+  vite: ^8.3.7
   launch-editor: ^2.14.2
   'undici@^7.0.0': ^7.30.1
   'undici@^8.0.0': ^8.12.2
@@ -52,13 +52,22 @@ overrides:
   # `{ comment }` token, so a quoted command can run a second one. Its one user here is
   # nuxt > @nuxt/devtools > launch-editor, which the site keeps off (see simple-git above).
   shell-quote: ^1.11.0
+  # node-tar before 8.0.2: 22 advisories about unpacking a hostile archive, fixed only in tar 8. Its one user here is
+  # nuxt > nitropack > @vercel/nft > @mapbox/node-pre-gyp, which loads tar in its install and package commands. The
+  # build never runs those: @vercel/nft only asks it where a native module's file lies.
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
+  # GHSA-rfgr-cjwv-66j6: semver before 7.8.6. BullMQ 6.3 pins 7.8.5 exactly. BullMQ 6.9 takes the fix, but its
+  # queue scripts send ten Redis commands that the box's rule for the Node systems refuses (infra/redis/users.acl.tmpl;
+  # redis-acl.test.ts fails). Remove this entry with the change that raises BullMQ and widens that rule together.
+  'bullmq>semver': ^7.8.6
+  # GHSA-qxr8-q827-836c: glob 13.0.5 to 14.0.5. Its one user in this range is @vue/test-utils > js-beautify, a test
+  # tool, whose command line (never run here) is all that loads glob.
+  'js-beautify>glob': ^14.0.6
+  # GHSA-c859-jr93-m5j4 and GHSA-g3hv-75wg-m249: minimatch 7 to 11.0.7 takes very long on a crafted pattern. Two tools
+  # still ask for 10: js-beautify's command line (as above), and nuxt > nitropack > archiver, which only packs a site
+  # for hosts that want a zip file. No pattern in either comes from a visitor.
+  'minimatch@^10.0.0': ^11.0.8
 
-# GHSA-86w9-cpqp-85rv: node-forge (up to 1.4.0, the newest release) accepts a forged RSA PKCS#1 v1.5
-# signature. It has no patched release yet, so no pin can fix it. The only way in is
-# nuxt > @nuxt/cli > listhen, the development server's helper that makes a self-signed certificate
-# for `nuxt dev --https`; nothing verifies a signature with it, and the production build does not
-# contain node-forge (`grep -r node-forge apps/web/.output` finds nothing). Remove this entry, and
-# run `pnpm audit`, when node-forge or listhen publishes a fix.
 # GHSA-vfj7-8cjw-p6xm: braces (up to 3.0.3, the newest release) can exhaust the stack on a deeply
 # nested brace pattern. It has no patched release yet, so no pin can fix it. The only way in is
 # @nuxtjs/i18n > @intlify/unplugin-vue-i18n > fast-glob, which expands the locale-file globs this
@@ -66,5 +75,4 @@ overrides:
 # Remove this entry, and run `pnpm audit`, when braces publishes a fix.
 auditConfig:
   ignoreGhsas:
-    - GHSA-86w9-cpqp-85rv
     - GHSA-vfj7-8cjw-p6xm

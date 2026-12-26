@@ -5,6 +5,10 @@
 
 [tool.uv]
 required-version = ">=0.12.19"
+# Everything here runs on CPython: the images, CI and development. Without this line uv solves for PyPy too, and
+# finds no answer: Autobahn 26.10 (through Daphne) pins a cbor2 of its own there, and CTranslate2 (through
+# faster-whisper) has no PyPy build.
+environments = ["platform_python_implementation == 'CPython'"]
 # The box is an Ampere (aarch64) machine and development is on x86_64: a dependency with no wheel for
 # either one fails `uv lock`, instead of failing a deploy.
 required-environments = [

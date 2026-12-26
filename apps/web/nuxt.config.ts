@@ -3,6 +3,7 @@
 // the back ends (section 2): the session, Turnstile, the proxy and the Scope's route.
 import { fileURLToPath } from 'node:url'
 
+import { BOARD_POLICY } from './shared/board-policy.ts'
 import { isTestBuild } from './shared/build-mode.ts'
 import { SERVER_ROUTES } from './server/api-routes'
 
@@ -15,13 +16,6 @@ const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 // where VERCEL is set, which is the production site's, refuses to be the test build (shared/build-mode.ts):
 // CI cannot see a build made there, so the build itself must stop.
 const testBuild = isTestBuild(process.env)
-
-// What a board page adds to the site's Content Security Policy: the Turnstile widget's frame and
-// the one Trusted Types policy that makes its script's address.
-const BOARD_POLICY = {
-  'frame-src': ['https://challenges.cloudflare.com'],
-  'trusted-types': ['vue', 'lb-turnstile'],
-}
 
 export default defineNuxtConfig({
   extends: ['@lb/ui'],

@@ -16,10 +16,10 @@
 // in it replaces the less specific one's, so each array here is written out in full.
 import type { NuxtSecurityRouteRules } from 'nuxt-security'
 
+import { BOARD_POLICY } from '../../shared/board-policy.ts'
 import { BOARD_PAGE_ROUTES, SERVICE_WORKER_POLICY } from '../../shared/lb02-app.ts'
 
-// The route rules that already give the boards, and every page, their policy (nuxt.config.ts).
-const ANY_BOARD_ROUTE = '/systems/*/board'
+// The route rule that already gives every page its policy (nuxt.config.ts).
 const EVERY_ROUTE = '/**'
 
 /** The route rules by route, as nuxt-security keeps them. */
@@ -42,7 +42,7 @@ function sourcesOf(rule: NuxtSecurityRouteRules | undefined, directive: string):
 
 /** Adds LB-02's additions to the rules for its two pages. Without an API address the board connects nowhere, so `connect-src` stays as it is. */
 export function addLb02Policy(rules: SecurityRules, api: URL | undefined): void {
-  const trustedTypes = [...new Set([...sourcesOf(rules[ANY_BOARD_ROUTE], 'trusted-types'), SERVICE_WORKER_POLICY])]
+  const trustedTypes = [...BOARD_POLICY['trusted-types'], SERVICE_WORKER_POLICY]
   const connect = api ? [...new Set([...sourcesOf(rules[EVERY_ROUTE], 'connect-src'), socketSource(api)])] : undefined
   for (const route of BOARD_PAGE_ROUTES) {
     const existing = rules[route]

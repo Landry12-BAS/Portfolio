@@ -13,7 +13,15 @@ from typing import Any
 
 import pytest
 from lb09 import decode_child
-from lb09.audio import AudioRefusedError, Container, check_upload, decode_recording, measure, sniff_container
+from lb09.audio import (
+    AudioRefusedError,
+    Container,
+    check_upload,
+    child_environment,
+    decode_recording,
+    measure,
+    sniff_container,
+)
 from lb09.limits import MAX_RECORDING_SECONDS, MAX_UPLOAD_BYTES
 from lb09.tts import audio_dir, read_manifest
 
@@ -45,6 +53,19 @@ def wav_of_silence(seconds: float, rate: int = 16_000) -> bytes:
         len(pcm),
     )
     return header + pcm
+
+
+def wide_wav_of_silence(seconds: float) -> bytes:
+    """Make a WAV that is heavy to decode: eight channels of 32-bit samples at 192 kHz, about 6 MB a second."""
+    rate, channels, sample_bytes = 192_000, 8, 4
+    block = channels * sample_bytes
+    pcm = bytes(int(seconds * rate) * block)
+    fields = (16, 1, channels, rate, rate * block, block, sample_bytes * 8)
+    return (
+        struct.pack("<4sI4s4sIHHIIHH", b"RIFF", 36 + len(pcm), b"WAVE", b"fmt ", *fields)
+        + struct.pack("<4sI", b"data", len(pcm))
+        + pcm
+    )
 
 
 @pytest.mark.parametrize(
@@ -248,14 +269,35 @@ def test_a_decoder_that_runs_past_its_deadline_is_killed(tmp_path: Path) -> None
 def test_a_decoder_that_needs_more_memory_than_allowed_is_stopped(tmp_path: Path) -> None:
     """The memory bound: a child capped below what the decoder needs cannot decode, and the recording is refused.
 
-    The kernel's refusal shows up either as a child that dies, or as an allocation the decoder reports as an
-    error of its own; both refuse the file, and neither decodes it.
+    The cap refuses new memory and takes none back, and a second of plain mono fits in what a started Python
+    already holds. So the recording is a wide one, whose decoder asks for tens of megabytes; under the normal cap
+    the same file decodes, which shows that the memory is what stopped it. The kernel's refusal shows up either as
+    a child that dies, or as an allocation the decoder reports as an error of its own; both refuse the file.
     """
-    path = tmp_path / "small.wav"
-    path.write_bytes(wav_of_silence(1.0))
+    path = tmp_path / "wide.wav"
+    path.write_bytes(wide_wav_of_silence(2.0))
+    assert decode_recording(path).seconds == pytest.approx(2.0, abs=0.05)
     with pytest.raises(AudioRefusedError) as refused:
         decode_recording(path, memory_bytes=16 * 1024 * 1024)
     assert refused.value.reason in ("decode_limit", "undecodable")
+
+
+def test_the_kernel_refuses_a_capped_child_any_memory_past_its_cap() -> None:
+    """The cap itself, without a decoder: 64 MB more is given to a child as it starts, and refused once it is capped."""
+    ask = "bytearray(64 * 1024 * 1024)"
+    script = f"""
+from lb09.decode_child import limit_resources
+{ask}
+limit_resources(10, 16 * 1024 * 1024)
+try:
+    {ask}
+except MemoryError:
+    print("refused")
+"""
+    result = subprocess.run(  # noqa: S603 - our own interpreter, running the lines above
+        [sys.executable, "-c", script], capture_output=True, text=True, timeout=30, check=False, env=child_environment()
+    )
+    assert (result.returncode, result.stdout.strip()) == (0, "refused"), result.stderr
 
 
 def test_measure_holds_decoded_audio_to_the_datasheets_minute() -> None:
