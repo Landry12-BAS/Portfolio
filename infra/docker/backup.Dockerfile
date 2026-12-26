@@ -5,14 +5,17 @@
 # The Postgres client is the same major version as the server (17): pg_dump refuses to
 # dump a newer server. Base images are pinned by digest: `just pin-images` refreshes them.
 
-FROM alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 LABEL org.opencontainers.image.title="lb-backup" \
       org.opencontainers.image.description="Nightly encrypted Postgres backup: pg_dump, age, rclone." \
       org.opencontainers.image.source="https://github.com/Landry12-BAS/Portfolio"
 # Alpine packages are not pinned by version: a release branch only receives fixes, and a
-# pinned point release disappears from the mirror the next time Alpine rebuilds it.
-# hadolint ignore=DL3018
-RUN apk add --no-cache bash age postgresql17-client rclone \
+# pinned point release disappears from the mirror the next time Alpine rebuilds it. The upgrade
+# comes first because Alpine ships fixes to its packages before it builds a new base image, and
+# the scan in images.yml stops a release that lacks one.
+# hadolint ignore=DL3017,DL3018
+RUN apk upgrade --no-cache \
+ && apk add --no-cache bash age postgresql17-client rclone \
  && addgroup -S -g 10002 lbbackup \
  && adduser -S -u 10002 -G lbbackup -H -h /nonexistent -s /sbin/nologin lbbackup \
  && mkdir -m 0555 /usr/local/share/lb-backup

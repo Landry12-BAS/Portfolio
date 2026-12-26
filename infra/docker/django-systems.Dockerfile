@@ -18,7 +18,7 @@
 # data/seed under /app), because the settings find the synthetic seed data relative to it.
 # Base images are pinned by digest: `just pin-images` refreshes them.
 
-FROM python:3.13.15-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b AS build
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS build
 # The uv release the repository pins (.mise.toml), as an image so no installer script runs.
 COPY --from=ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424 /uv /usr/local/bin/uv
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
@@ -43,20 +43,10 @@ RUN uv sync --frozen --no-editable --package django-systems \
 # Systran/faster-whisper-base repository). int8 is applied when the model is loaded.
 RUN /app/.venv/bin/python -c "from faster_whisper.utils import download_model; download_model('base', output_dir='/repo/whisper/base')"
 
-FROM python:3.13.15-slim-trixie@sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b AS runtime
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS runtime
 LABEL org.opencontainers.image.title="lb-django-systems" \
       org.opencontainers.image.description="The Django systems (LB-01, LB-02 and LB-09): API, Celery worker and release step." \
       org.opencontainers.image.source="https://github.com/Landry12-BAS/Portfolio"
-# Debian's security fixes that this base image does not have yet: pcre2 and OpenSSL were fixed
-# after python:3.13.15-slim-trixie was last built (CVE-2026-103111, CVE-2026-84782), and the
-# scan in images.yml stops a release that ships a HIGH finding with a fix. Only these four
-# packages are upgraded, to the versions Debian 13 has at build time: pinning them would break
-# the build at the next fix. Take this step out once `just pin-images` moves the base to a
-# build that has them, when it would upgrade nothing.
-# hadolint ignore=DL3008
-RUN apt-get update \
- && apt-get install -y --no-install-recommends --only-upgrade libpcre2-8-0 libssl3t64 openssl openssl-provider-legacy \
- && rm -rf /var/lib/apt/lists/*
 # An unprivileged user with no home and no shell. The numeric id is what docker-compose.yml
 # gives the tmpfs mounts, so the two must agree.
 RUN groupadd --system --gid 10001 lb \

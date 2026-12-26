@@ -9,7 +9,7 @@
 # image with no shell and no package manager, running as its non-root user. Base images are
 # pinned by digest: `just pin-images` refreshes them.
 
-FROM node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66 AS deps
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS deps
 WORKDIR /repo
 # corepack reads `packageManager` from package.json, so the image installs with the same
 # pnpm as CI and local runs.
@@ -23,7 +23,7 @@ COPY packages/contracts/package.json packages/contracts/
 COPY services/node-systems/package.json services/node-systems/
 RUN pnpm install --frozen-lockfile --prod --filter "@lb/node-systems..."
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:9eeb7f5887d0e239e78264b06f7f11d2e14be534050481803a9e4728fcdd278e AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
 LABEL org.opencontainers.image.title="lb-node-systems" \
       org.opencontainers.image.description="The Node systems (LB-08 Automation Studio, LB-04 Contract Radar, LB-06 Incident Commander, LB-07 QA Engineer): API, BullMQ worker, migration and seed." \
       org.opencontainers.image.source="https://github.com/Landry12-BAS/Portfolio"
