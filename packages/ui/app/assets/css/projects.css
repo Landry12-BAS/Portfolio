@@ -1,0 +1,44 @@
+/* The project colours, like a book of paper stocks: each project keeps its own from the home page to its case
+   study to its live demo. An element with data-project="lb-01" (or lb-05 and so on) gets five variables, and
+   components use only those:
+
+     --p-ground   the project's sheet of colour, a whole panel at a time
+     --p-ink      text and solid shapes on the ground
+     --p-soft     second-rank text on the ground
+     --p-mark     the vivid form of the colour, for a bar, a dot or a rule
+     --p-tint     a pale wash of it, for a panel beside plain page
+
+   Computed in OKLCH so the ten read as one set, and checked against WCAG in both themes: ink is at least 6.8:1
+   on every ground, soft at least 4.8:1 (packages/ui/test/projects.test.ts measures every pair). A project that
+   is not on the site's shelf (apps/web/shared/data/shelf.ts) gets the neutral stock of the first rule. */
+[data-project] {
+  --p-ink: #0d1220;
+  --p-soft: #2a3040;
+  --p-ground: #ccd4e1;
+  --p-mark: #46536a;
+  --p-tint: #e8edf5;
+}
+
+[data-project="lb-01"] { --p-ground: #ffc53a; --p-mark: #ffc53a; --p-tint: #fcf1dc; }
+[data-project="lb-05"] { --p-ground: #86dcae; --p-mark: #86dcae; --p-tint: #e5f8ec; }
+[data-project="lb-06"] { --p-ground: #ff7250; --p-mark: #ff7250; --p-tint: #ffeeea; }
+[data-project="lb-10"] { --p-ground: #9fd8d3; --p-mark: #9fd8d3; --p-tint: #e8f6f4; }
+[data-project="lb-11"] { --p-ground: #cfe35a; --p-mark: #cfe35a; --p-tint: #f1f6df; }
+[data-project="lb-12"] { --p-ground: #93cdfb; --p-mark: #93cdfb; --p-tint: #e8f4ff; }
+[data-project="lb-13"] { --p-ground: #ffb3cd; --p-mark: #ffb3cd; --p-tint: #ffedf2; }
+[data-project="lb-14"] { --p-ground: #c8b6ff; --p-mark: #c8b6ff; --p-tint: #f3f0ff; }
+[data-project="lb-15"] { --p-ground: #ff9175; --p-mark: #ff9175; --p-tint: #ffeeea; }
+[data-project="lb-16"] { --p-ground: #dcd0b4; --p-mark: #dcd0b4; --p-tint: #f5f2eb; }
+
+/* The dark theme: the same ten hues as deep sheets, with light text and the vivid form for marks. */
+html.dark [data-project] { --p-ground: #1c2433; --p-ink: #eef2f9; --p-soft: #cbd5e6; --p-mark: #a2afc3; --p-tint: #1c2433; }
+html.dark [data-project="lb-01"] { --p-ground: #412e00; --p-ink: #f6ecd7; --p-soft: #d5c6a7; --p-mark: #f8c142; --p-tint: #1e190d; }
+html.dark [data-project="lb-05"] { --p-ground: #083c25; --p-ink: #ddf3e6; --p-soft: #afd1bd; --p-mark: #8adbaf; --p-tint: #101d16; }
+html.dark [data-project="lb-06"] { --p-ground: #581a0b; --p-ink: #ffe7e1; --p-soft: #e3beb4; --p-mark: #fb7352; --p-tint: #231613; }
+html.dark [data-project="lb-10"] { --p-ground: #193835; --p-ink: #d7f4f1; --p-soft: #a7d1cd; --p-mark: #a1d7d2; --p-tint: #0d1d1c; }
+html.dark [data-project="lb-11"] { --p-ground: #2f3600; --p-ink: #ebf0d9; --p-soft: #c5ccab; --p-mark: #c4d757; --p-tint: #191b0f; }
+html.dark [data-project="lb-12"] { --p-ground: #16344b; --p-ink: #ddf0ff; --p-soft: #afcbe3; --p-mark: #96cdf8; --p-tint: #101b23; }
+html.dark [data-project="lb-13"] { --p-ground: #492432; --p-ink: #ffe5ed; --p-soft: #e1bcc8; --p-mark: #fbb3cb; --p-tint: #22151a; }
+html.dark [data-project="lb-14"] { --p-ground: #342a4e; --p-ink: #eee9ff; --p-soft: #c9c2e2; --p-mark: #c8b7fc; --p-tint: #1a1723; }
+html.dark [data-project="lb-15"] { --p-ground: #551d0f; --p-ink: #ffe7e1; --p-soft: #e3beb4; --p-mark: #fc9378; --p-tint: #231613; }
+html.dark [data-project="lb-16"] { --p-ground: #383120; --p-ink: #f5ecd7; --p-soft: #d4c6a7; --p-mark: #d5caaf; --p-tint: #1e190d; }

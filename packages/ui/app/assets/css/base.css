@@ -6,9 +6,9 @@
 
 /* The toolbar sticks to the top of every page, so what scrolls into view because it took the focus (moving up with
    Shift+Tab, or a player after a result) or because a link names it must stop below the toolbar, not under it
-   (WCAG 2.2, 2.4.11 Focus Not Obscured). The boards' own `scroll-margin-top` of 72px is the same measure. */
+   (WCAG 2.2, 2.4.11 Focus Not Obscured). */
 html {
-  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--lb-bar) + 12px + env(safe-area-inset-top, 0px));
 }
 
 body {
@@ -16,7 +16,7 @@ body {
   background: var(--lb-desk);
   color: var(--lb-ink);
   font-family: var(--lb-font-sans);
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -73,38 +73,160 @@ mark {
   border: 0;
 }
 
+/* A quiet name over a value or a group: small, in the text face, never shouted in capitals. */
 .lb-label {
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--lb-graphite);
 }
 
-/* A part of a page that comes in as the visitor scrolls to it (apps/web, useRevealOnScroll): set back
-   a little once the page is on screen and scripted, then brought in with its own delay among its
-   siblings. It moves and never fades, so its text keeps full contrast at every moment and an
-   accessibility check sees every part of the page. Without a script nothing is set back, so the page
-   is whole either way. */
-.lb-reveal {
-  transform: translateY(16px);
+/* A label that heads a section of a demo is a heading, and looks like one. */
+:is(h2, h3).lb-label {
+  font-size: 1.2rem;
+  font-weight: 750;
+  font-stretch: 85%;
+  line-height: 1.25;
+  color: var(--lb-ink);
 }
 
-.lb-reveal-in {
-  transform: none;
-  transition: transform var(--lb-motion-slow) var(--lb-ease) var(--lb-reveal-delay, 0ms);
+/* The page's column: every section that is not a full sheet of colour sits in it. */
+.lb-wrap {
+  width: min(100% - 2 * var(--lb-gutter), var(--lb-page));
+  margin-inline: auto;
 }
 
-/* One page gives way to the next: the new page comes in with a four-pixel rise (apps/web, app.vue). The old
-   one leaves at once, and nothing fades, for the same reason the reveals do not: a visitor who reaches the
-   next page by a link within the site would read its text at partial opacity, and so does an accessibility
-   check that runs the moment the page is there. */
-.page-enter-active {
-  transition: transform var(--lb-motion-fast) var(--lb-ease);
+/* Display type: Archivo at its narrowest and heaviest, set tight, in sentence case. One face does all the work of
+   the site, and its width axis is what tells a headline from a paragraph. */
+.lb-display {
+  font-weight: 800;
+  font-stretch: 62%;
+  /* Tight, but a g never touches the l of the line under it. */
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
-.page-enter-from {
-  transform: translateY(4px);
+/* The two buttons of the site, on a link or a button: solid for the one thing a page wants done, and plain for
+   the other. On a project's sheet of colour they take its ink. */
+.lb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  font: 650 16px/1.1 var(--lb-font-sans);
+  color: var(--b-ground, var(--lb-sheet));
+  text-decoration: none;
+  background: var(--b-ink, var(--lb-ink));
+  border: 2px solid var(--b-ink, var(--lb-ink));
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color var(--lb-motion-fast) var(--lb-ease), color var(--lb-motion-fast) var(--lb-ease);
+}
+
+.lb-button:hover {
+  color: var(--b-ink, var(--lb-ink));
+  background: transparent;
+}
+
+.lb-button--plain {
+  color: var(--b-ink, var(--lb-ink));
+  background: transparent;
+}
+
+.lb-button--plain:hover {
+  color: var(--b-ground, var(--lb-sheet));
+  background: var(--b-ink, var(--lb-ink));
+}
+
+.lb-button:disabled {
+  color: var(--lb-graphite);
+  background: transparent;
+  border-color: var(--lb-rule);
+  cursor: not-allowed;
+}
+
+/* A whole sheet of a project's colour, from one edge of the window to the other. */
+.lb-stock {
+  --b-ink: var(--p-ink);
+  --b-ground: var(--p-ground);
+  --lb-icon-accent: currentColor;
+
+  color: var(--p-ink);
+  background: var(--p-ground);
+}
+
+.lb-stock :focus-visible {
+  outline-color: var(--p-ink);
+}
+
+/* A sheet of plain paper lying on a project's colour: the ticket, the answer, the map. Sharp corners, no shadow. */
+/* A label standing straight on the colour takes its ink; one on a sheet of paper lying there keeps its own. */
+.lb-stock .lb-label {
+  color: inherit;
+}
+
+.lb-paper .lb-label {
+  color: var(--lb-graphite);
+}
+
+.lb-paper {
+  --b-ink: var(--lb-ink);
+  --b-ground: var(--lb-sheet);
+  --lb-icon-accent: var(--lb-signal);
+
+  padding: clamp(16px, 2vw, 26px);
+  color: var(--lb-ink);
+  background: var(--lb-sheet);
+}
+
+.lb-paper :focus-visible {
+  outline-color: var(--lb-signal);
+}
+
+/* Opening a project: its coloured sheet grows from where the visitor pressed it (a spine of the shelf, a band, the
+   way to the next project) into the head of the page it leads to. The sheets are marked with data-sheet, and
+   apps/web/app/plugins/sheets.client.ts names the one that was pressed. Only the box moves: the new page is drawn at
+   its own size under it from the first frame, so no text is ever stretched or half faded. A browser without view
+   transitions, and a visitor who asked for less motion, get the next page at once. */
+[data-sheet="open"] {
+  view-transition-name: sheet;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The demos load as documents of their own, for their security headers, and get the same transition. */
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(toolbar),
+::view-transition-new(toolbar) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(toolbar),
+::view-transition-old(sheet) {
+  display: none;
+}
+
+::view-transition-group(sheet) {
+  overflow: clip;
+  animation-duration: var(--lb-motion-slow);
+  animation-timing-function: var(--lb-ease);
+}
+
+::view-transition-new(sheet) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

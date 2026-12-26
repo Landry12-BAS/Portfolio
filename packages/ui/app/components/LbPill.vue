@@ -18,13 +18,10 @@ withDefaults(defineProps<{
 <style scoped>
 .lb-pill {
   display: inline-block;
-  padding: 4px 9px;
-  font-family: var(--lb-font-mono);
-  font-size: 10px;
-  font-weight: 700;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 650;
   line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
   border: 1.5px solid var(--lb-ink);
   border-radius: 999px;

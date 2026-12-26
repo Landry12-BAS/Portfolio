@@ -1,24 +1,24 @@
 /* LB design tokens. Every colour has a light and a dark value; components use only
    these variables. The dark values apply when @nuxtjs/color-mode puts `dark` on <html>. */
 :root {
-  --lb-desk: #eceff2;
+  --lb-desk: #f1f4f9;
   --lb-sheet: #ffffff;
-  --lb-ink: #111214;
-  --lb-ink-hover: #2a2d33;
-  --lb-graphite: #4f5b67;
-  --lb-rule: #d5dbe1;
-  --lb-shade: #f4f6f8;
-  /* Signal blue is the logo's ribbon: links, focus, icon accents. */
-  --lb-signal: #045efe;
-  /* The evaluation board, a deep shade of the ribbon, marks live demos only. */
-  --lb-board: #0a2a6e;
-  --lb-board-deep: #061b4a;
-  --lb-board-tint: #e8eeff;
+  --lb-ink: #0d1220;
+  --lb-ink-hover: #2a3247;
+  --lb-graphite: #46536a;
+  --lb-rule: #ccd4e1;
+  --lb-shade: #e8edf5;
+  /* Signal blue is the logo's ribbon: links, focus, icon accents, and the one line that marks a match. */
+  --lb-signal: #0a4dff;
+  /* The live demo's own marks. Its frame takes the project's colour (projects.css). */
+  --lb-board: #1b3fae;
+  --lb-board-deep: #0d1220;
+  --lb-board-tint: #e8edf5;
   /* A mark in the board's colour that says something on its own: a meter's fill, the chosen or current
      item, a running step. The deep shade on the light theme; the ribbon itself on the dark theme, where
      the deep shade would vanish into the dark tint and sheet (WCAG 1.4.11 asks 3:1 of both). */
   --lb-board-mark: var(--lb-board);
-  --lb-silk: #f2f5ff;
+  --lb-silk: #f1f4f9;
   --lb-gold: #c9a43b;
   --lb-marker: #ffe45c;
   /* The page of a document shown as a picture, such as a PDF: white in both themes, because a document is
@@ -47,7 +47,11 @@
   --lb-show-dark: none;
   --lb-font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --lb-font-mono: "Martian Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --lb-gutter: 16px;
+  /* The margin at the sides of every page, and the widest a page's content gets. */
+  --lb-gutter: clamp(16px, 4vw, 60px);
+  --lb-page: 1400px;
+  /* The height of the bar at the top of every page, which sticks: what scrolls into view stops below it. */
+  --lb-bar: 64px;
   /* Motion, one pace for the whole site: fast for a control that answers, slow for a part that arrives
      as the page is scrolled, enter for a page's first screen. One easing, quick to start and soft to
      land. base.css ends every animation and transition for a visitor who asked for less motion. */
@@ -64,24 +68,24 @@
 }
 
 html.dark {
-  --lb-desk: #08090b;
-  --lb-sheet: #101216;
-  --lb-ink: #f2f2f4;
-  --lb-ink-hover: #d5d7de;
-  --lb-graphite: #9ba4af;
-  --lb-rule: #2a2f37;
-  --lb-shade: #171a20;
-  --lb-signal: #1389fd;
-  --lb-board: #0b2463;
-  --lb-board-deep: #040f2e;
-  --lb-board-tint: #0e1d45;
+  --lb-desk: #0c1018;
+  --lb-sheet: #141a26;
+  --lb-ink: #eef2f9;
+  --lb-ink-hover: #cbd5e6;
+  --lb-graphite: #a2afc3;
+  --lb-rule: #2c3649;
+  --lb-shade: #1c2433;
+  --lb-signal: #7ea6ff;
+  --lb-board: #1b2a5c;
+  --lb-board-deep: #070a11;
+  --lb-board-tint: #1c2433;
   --lb-board-mark: var(--lb-signal);
-  --lb-silk: #e3eaff;
+  --lb-silk: #eef2f9;
   --lb-marker: #5a4e12;
   --lb-paper: #ffffff;
   --lb-ch1: #d6a915;
   --lb-ch2: #27b3d6;
-  --lb-ch3: #db4fb0;
+  --lb-ch3: #ee7ccb;
   --lb-ch4: #6d95ff;
   /* The chart series for the dark sheet: the same eight hues, stepped to the dark lightness band and
      checked as a set. The first follows signal blue. */
