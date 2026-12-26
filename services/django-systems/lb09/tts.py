@@ -187,8 +187,8 @@ def encode_mp3(pcm: bytes) -> bytes:
     buffer = io.BytesIO()
     with av.open(buffer, mode="w", format="mp3") as container:
         stream = container.add_stream("libmp3lame", rate=SAMPLE_RATE)
-        stream.layout = "mono"
-        stream.bit_rate = MP3_BITRATE
+        stream.codec_context.layout = "mono"
+        stream.codec_context.bit_rate = MP3_BITRATE
         frame = av.AudioFrame(format="s16", layout="mono", samples=len(pcm) // BYTES_PER_SAMPLE, align=1)
         frame.sample_rate = SAMPLE_RATE
         frame.planes[0].update(pcm)
