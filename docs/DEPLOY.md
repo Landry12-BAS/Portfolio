@@ -1225,9 +1225,9 @@ LB-09 (the Django systems) needs two things no other system does, both in the fi
 Base images and the third-party images are pinned by digest. To take a newer release of
 one, change its tag in the Compose file or Dockerfile, run `just pin-images`, read the
 diff, and open a pull request: CI builds it for both architectures. To take the current
-build of a tag you already use (a security patch), run `just pin-images` alone. CI's scan
-fails a release whose image has a fixable high or critical vulnerability, which is the
-prompt to do this. `sops`, `cosign`, `hadolint` and `actionlint` are pinned in
+build of a tag you already use (a security patch), run `just pin-images` alone. CI scans
+every image, on a pull request and again before a release is signed, and fails when one has
+a fixable high or critical vulnerability, which is the prompt to do this. `sops`, `cosign`, `hadolint` and `actionlint` are pinned in
 `infra/scripts/install-tool.sh`, with their SHA-256; change a version and both checksums
 together, and keep cosign's version the same in `images.yml`. LB-07's Chromium follows
 playwright-core: after an upgrade of it in the lockfile, the sandbox image's build stops until
