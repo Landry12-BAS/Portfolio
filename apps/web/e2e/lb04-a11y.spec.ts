@@ -5,10 +5,10 @@
 // languages and both themes. The radar is an image with a title and a description and a table that says the
 // same in words; the viewer's canvas and its highlights are decoration for a reader who has the page's text.
 // Every test also fails on a CSP violation or a console error (e2e/fixtures.ts).
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 
 const languages = [
   { code: 'en', prefix: '', counted: '3 of 3', ownTab: 'Your own PDF', show: 'Show in the contract' },
@@ -17,14 +17,6 @@ const languages = [
 
 // The class the theme script puts on <html>, matched as a whole word.
 const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const
-
-/** Checks the page with axe against WCAG 2.2 AA and names each violation by rule and element. */
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([])
-}
 
 /** Chooses a sample by its ID. */
 async function choose(page: Page, id: string): Promise<void> {

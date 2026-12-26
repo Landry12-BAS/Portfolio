@@ -82,6 +82,17 @@ test.describe('home page', () => {
     }
   })
 
+  test('answers one press once, on a scene that was on the screen from the start', async ({ page }) => {
+    await page.goto('/systems/lb-13')
+    const scene = page.locator('.privacy')
+    await expect(async () => {
+      await scene.getByRole('button', { name: 'Show the original' }).click({ timeout: 1_000 })
+      await expect(scene.getByRole('button', { name: 'Hide it again' })).toBeVisible({ timeout: 1_000 })
+    }).toPass()
+    await scene.getByRole('button', { name: 'Hide it again' }).click()
+    await expect(scene.getByRole('button', { name: 'Show the original' })).toBeVisible()
+  })
+
   test('grows the next page from the sheet that was pressed, and only from that one', async ({ page }) => {
     await page.goto('/systems/lb-11')
     const link = page.getByRole('navigation', { name: 'Next project' }).getByRole('link', { name: 'Demand Forecaster' })

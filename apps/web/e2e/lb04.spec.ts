@@ -456,7 +456,7 @@ test.describe('the PDF viewer', () => {
     // The cited words are also text: the passage under the finding, and the page's own text with the same words marked.
     await page.getByTestId('viewer').locator('summary').click()
     const marked = (await page.getByTestId('page-text').locator('mark').allInnerTexts()).join(' ').replace(/\s+/g, ' ')
-    expect(marked).toContain((await first.getByTestId('passage').innerText()).replace(/\s+/g, ' ').replace('THE CONTRACT\'S OWN WORDS', '').trim().slice(0, 30).trim())
+    expect(marked).toContain((await first.getByTestId('passage').innerText()).replace(/\s+/g, ' ').replace(/the contract['’]s own words/i, '').trim().slice(0, 30).trim())
   })
 
   test('goes to another finding\'s page when its button is pressed', async ({ page }) => {

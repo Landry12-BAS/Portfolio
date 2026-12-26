@@ -3,10 +3,10 @@
 // canvas with a step picked, the outline with a problem in it, a run waiting for its approval, a run
 // with a dead letter and its replay, a described process the checks refused), in both languages and
 // both themes. Every test also fails on a CSP violation or a console error (e2e/fixtures.ts).
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 
 const languages = [
   { code: 'en', prefix: '', counted: '10 of 10', refund: /^Refund approval/, lowStock: /^Low stock reorder/, wholesale: /^Wholesale order over €500 EN/, outline: 'Outline', own: 'Your own description', describe: 'What the process should do', brief: 'Brief' },
@@ -15,14 +15,6 @@ const languages = [
 
 // The class the theme script puts on <html>, matched as a whole word.
 const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const
-
-/** Checks the page with axe against WCAG 2.2 AA and names each violation by rule and element. */
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([])
-}
 
 /** Opens a sample as a live workflow and waits for the canvas to be drawn. */
 async function openLive(page: Page, sample: RegExp): Promise<void> {

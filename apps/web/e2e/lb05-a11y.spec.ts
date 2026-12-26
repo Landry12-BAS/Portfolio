@@ -4,10 +4,8 @@
 // question still waiting, a thousand-row result, a notice), in both languages and both themes. The
 // chart is drawn for real, on a canvas, so its text alternative and its data table are what axe sees.
 // Every test also fails on a CSP violation or a console error (e2e/fixtures.ts).
-import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
-
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 
 const languages = [
   { code: 'en', prefix: '', counted: '25 of 25', ownQuestion: 'Your own question', question: 'Your question', attackTab: 'Try to break it', product: /Revenue by product/, attack: /Drop a table/, dump: /Dump every order/, ownAttack: 'Your own attack', tryIt: 'Try it', cutText: 'cut at 1,000 rows' },
@@ -16,14 +14,6 @@ const languages = [
 
 // The class the theme script puts on <html>, matched as a whole word.
 const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const
-
-/** Checks the page with axe against WCAG 2.2 AA and names each violation by rule and element. */
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([])
-}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const language of languages) {

@@ -1,10 +1,10 @@
 // End-to-end tests of the six demos that run in the browser (LB-11 to LB-16), against the production build, where the
 // content security policy is the real one. The component tests cover what each demo does; these prove that it does it in
 // a real browser, that nothing a visitor enters leaves the page, and that axe finds nothing in the states they reach.
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 
 /** The six demos, their names, and what brings each to its most crowded state. */
 const DEMOS: Record<string, { en: string, cs: string, use: (page: Page) => Promise<void> }> = {
@@ -74,9 +74,18 @@ const DEMOS: Record<string, { en: string, cs: string, use: (page: Page) => Promi
   },
 }
 
+/** Opens a page and waits until its scripts have taken it over: a press before that has nothing to answer it. */
+async function open(page: Page, path: string): Promise<void> {
+  await page.goto(path)
+  await page.waitForFunction(() => {
+    const root = document.querySelector<HTMLElement & { __vue_app__?: { $nuxt?: { isHydrating?: boolean } } }>('#__nuxt')
+    return root?.__vue_app__?.$nuxt?.isHydrating === false
+  })
+}
+
 for (const [slug, demo] of Object.entries(DEMOS)) {
   test(`${demo.en} works in the browser and sends nothing`, async ({ page }) => {
-    await page.goto(`/systems/${slug}/board`)
+    await open(page, `/systems/${slug}/board`)
     await expect(page).toHaveTitle(`${demo.en}, demo · Tchiwa Kibolou Bodjona`)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(demo.en)
     await page.waitForLoadState('networkidle')
@@ -103,19 +112,17 @@ for (const [slug, demo] of Object.entries(DEMOS)) {
   for (const [prefix, colorScheme] of [['', 'light'], ['/cs', 'dark']] as const) {
     test(`${prefix}/systems/${slug}/board meets WCAG 2.2 AA in the ${colorScheme} theme, before and after it is used`, async ({ page }) => {
       await page.emulateMedia({ colorScheme })
-      await page.goto(`${prefix}/systems/${slug}/board`)
+      await open(page, `${prefix}/systems/${slug}/board`)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(prefix ? demo.cs : demo.en)
       await expect(page.locator('html')).toContainClass(colorScheme)
       await demo.use(page)
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
-
-      expect(violations.map(found => `${found.id}: ${found.nodes.map(node => node.target.join(' ')).join(', ')}`)).toEqual([])
+      await expectNoViolations(page)
     })
   }
 
   test(`${demo.en} fits a phone, with nothing off to the side`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
-    await page.goto(`/cs/systems/${slug}/board`)
+    await open(page, `/cs/systems/${slug}/board`)
     await demo.use(page)
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
@@ -124,7 +131,7 @@ for (const [slug, demo] of Object.entries(DEMOS)) {
 
 test('the Privacy Filter copies the safe text', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('/systems/lb-13/board')
+  await open(page, '/systems/lb-13/board')
   await page.getByRole('button', { name: 'Copy the safe text' }).click()
   await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
 

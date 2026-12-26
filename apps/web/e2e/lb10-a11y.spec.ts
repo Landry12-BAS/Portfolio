@@ -7,10 +7,10 @@
 //
 // The live states are scripted in the test's own page (e2e/lb10/support.ts, scriptRun), so these checks never start a
 // run on the mock and never meet the mock's controls, which e2e/lb10.spec.ts sets for its own runs one after another.
-import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 import { expect, test } from './fixtures'
+import { expectNoViolations } from './support/accessibility'
 import { answerStartWith, changeReads, chooseSample, chooseTarget, expectReport, expectState, LANGUAGES, openBoard, promptOf, scriptedView, scriptRun, setPrompt } from './lb10/support'
 
 // The class the theme script puts on <html>, matched as a whole word.
@@ -18,14 +18,6 @@ const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const
 
 // A report holds every case of the sample with both replies, so axe reads a large page, several times a test.
 test.describe.configure({ timeout: 90_000 })
-
-/** Checks the page with axe against WCAG 2.2 AA and names each violation by rule and element. */
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([])
-}
 
 /** Replays a prepared edit's recording and waits for its report. */
 async function replay(page: Page, sample: 'drafter-word-limit' | 'classifier-without-json'): Promise<void> {
@@ -44,11 +36,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       })
 
       test('meets WCAG 2.2 AA on opening, with the editor\'s own checks, and with the service\'s refusal beside the editor', async ({ page, problems }) => {
-        await chooseSample(page, 'generator-without-example')
+        await chooseSample(page, 'sql-writer-unchanged')
         await expect(page.getByTestId('no-recording')).toBeVisible()
         await expectNoViolations(page)
 
-        await chooseTarget(page, 'lb02-planner')
+        await chooseTarget(page, 'lb01-drafter')
         await setPrompt(page, `${(await promptOf(page)).replace('{{language}}', 'English')} {{tomorrow}}`)
         await expect(page.getByTestId('prompt-checks')).toBeVisible()
         await expectNoViolations(page)

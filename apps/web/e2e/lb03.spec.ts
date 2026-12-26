@@ -337,7 +337,9 @@ test.describe('a document read live', () => {
     await expect(page).toHaveURL(/\/runs\/run-[\da-f]{20}$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trace of a run')
     await expect(page.getByTestId('scope-row').first()).toContainText('invoice reading')
-    await expect(page.locator('.facts a[href="/systems/lb-03"]')).toContainText('LB-03')
+    // Off the site since 2026-12-26: its part number stands there with no page to link to.
+    await expect(page.locator('.facts')).toContainText('LB-03')
+    await expect(page.locator('.facts a')).toHaveCount(0)
   })
 
   test('works in Czech, from the visitor\'s own file to a corrected field', async ({ page }) => {
