@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { TEST_BUILD_ON_VERCEL } from '../../shared/build-mode.ts'
+import { OFF_SITE, ON_SITE } from '../../shared/data/shelf.ts'
 
 // The file under test. It is imported by a path held in a variable so that the type check does not follow it:
 // the file uses `defineNuxtConfig`, which Nuxt provides as a global and these tests stand in for.
@@ -17,6 +18,7 @@ interface ConfigParts {
   nitro: { replace: Record<string, string>, serverAssets: { dir: string }[] }
   vite: { define: Record<string, string> }
   $production: { nitro: { output?: { dir: string } } }
+  routeRules: Record<string, { redirect?: { to: string, statusCode: number } }>
 }
 
 /** Reads nuxt.config.ts afresh, with exactly these environment variables set, as a build would. */
@@ -52,6 +54,26 @@ describe('the production build', () => {
 
       expect(config.nitro.replace.__LB_TEST_BUILD__).toBe('false')
     }
+  })
+})
+
+describe('the addresses of the projects that were taken off the site', () => {
+  it('lead to the home page of their language, for now and not for good', async () => {
+    const { routeRules } = await readConfig({})
+
+    for (const slug of OFF_SITE) {
+      for (const page of [`/systems/${slug}`, `/systems/${slug}/**`]) {
+        expect(routeRules[page]?.redirect).toEqual({ to: '/', statusCode: 302 })
+        expect(routeRules[`/cs${page}`]?.redirect).toEqual({ to: '/cs', statusCode: 302 })
+      }
+    }
+  })
+
+  it('are left alone for the ten on the site, and in the test build, which still proves the six demos', async () => {
+    const [production, test] = [await readConfig({}), await readConfig({ LB_TEST_BUILD: '1' })]
+
+    for (const slug of ON_SITE) expect(production.routeRules[`/systems/${slug}`]?.redirect).toBeUndefined()
+    expect(Object.values(test.routeRules).some(rule => rule.redirect)).toBe(false)
   })
 })
 

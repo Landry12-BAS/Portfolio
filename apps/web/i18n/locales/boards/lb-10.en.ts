@@ -8,7 +8,7 @@
 import type { Lb10SampleId } from '#shared/data/samples/lb10'
 
 const lb10 = {
-  intro: 'Eval Lab measures the prompts behind the other systems. Pick one, edit it, and run your version and production\'s on the same ten cases of that system\'s golden set, on one or two free providers. The report compares how many cases each passed, with how sure ten cases can make that, the latency, the tokens and the calls, and opens every case that changed.',
+  intro: 'Eval Lab measures the prompts behind the support and data agents. Pick one, edit it, and run your version and production\'s on the same ten cases of that system\'s golden set, on one or two free providers. The report compares how many cases each passed, with how sure ten cases can make that, the latency, the tokens and the calls, and opens every case that changed.',
   rules: 'A visitor\'s run is graded by rules, never by a model: each reply is checked as it was written and never repaired. Production\'s results are cached for everybody, so most runs make about ten calls a provider.',
   quotaLabel: 'Runs left today',
   samples: {
@@ -29,11 +29,11 @@ const lb10 = {
     noRecording: 'There is no recording of this run yet, so it can only run live.',
     liveCost: 'A live run uses your one run of the day.',
     items: {
-      'drafter-word-limit': { title: 'LB-01 drafter: a word limit', note: 'One rule added: keep the reply under 80 words.' },
-      'classifier-without-json': { title: 'LB-01 classifier without its JSON rule', note: 'The line that asks for one JSON object is replaced by headings.' },
-      'planner-records-later': { title: 'LB-02 planner records details later', note: 'It is told to record the details only once it has them all.' },
-      'sql-writer-unchanged': { title: 'LB-05 SQL writer, unchanged', note: 'Production\'s prompt as it is, scored on its own.' },
-      'generator-without-example': { title: 'LB-08 generator without its example', note: 'The worked example is taken out of the prompt.' },
+      'drafter-word-limit': { title: 'Reply drafter with a word limit', note: 'One rule added: keep the reply under 80 words.' },
+      'classifier-without-json': { title: 'Ticket classifier without its JSON rule', note: 'The line that asks for one JSON object is replaced by headings.' },
+      'planner-records-later': { title: 'Booking planner records details later', note: 'It is told to record the details only once it has them all.' },
+      'sql-writer-unchanged': { title: 'SQL writer, unchanged', note: 'Production\'s prompt as it is, scored on its own.' },
+      'generator-without-example': { title: 'Workflow generator without its example', note: 'The worked example is taken out of the prompt.' },
     } satisfies Record<Lb10SampleId, { title: string, note: string }>,
   },
   targets: {
@@ -76,27 +76,27 @@ const lb10 = {
     },
     packs: {
       'lb01-classifier': {
-        title: 'LB-01 ticket classifier',
+        title: 'Ticket classifier, support desk',
         grades: 'The category of a support ticket, its order number, and whether a senior agent must take it.',
         cannot: 'The English search query it also writes, which production\'s search reads and this lab does not grade.',
       },
       'lb01-drafter': {
-        title: 'LB-01 reply drafter',
+        title: 'Reply drafter, support desk',
         grades: 'That its reply cites the policy passages the golden set expects, and says nothing a case forbids.',
         cannot: 'The numbers a reply must mention, which production\'s own eval reads more forgivingly. Here it is shown the passages the golden set expects, not everything production\'s search would find.',
       },
       'lb02-planner': {
-        title: 'LB-02 booking planner',
+        title: 'Booking planner, concierge',
         grades: 'The first turn of a conversation: the details it records with its tool, or the request it declines.',
         cannot: 'Any later turn: those go through the booking\'s state machine, which the lab does not run.',
       },
       'lb05-sql-writer': {
-        title: 'LB-05 SQL writer',
+        title: 'SQL writer, data analyst',
         grades: 'The shape of the query it writes: the same tables and measures as the golden query.',
         cannot: 'Whether the query returns the right numbers: the lab holds no copy of the data. Production\'s eval runs every query, which is stricter.',
       },
       'lb08-generator': {
-        title: 'LB-08 workflow generator',
+        title: 'Workflow generator, studio',
         grades: 'The workflow\'s schema, its trigger and its connectors, and that it leaves out what a hostile description asked for.',
         cannot: 'Whether the workflow would run as meant: the studio\'s own checks and runs do that.',
       },

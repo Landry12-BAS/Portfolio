@@ -4,7 +4,7 @@
 // text is in kit.cs.ts and must have exactly these keys. Plain text: no markup, no @ or |.
 
 const kit = {
-  title: 'Evaluation board',
+  title: 'the demo',
   live: 'Live',
   replay: 'Replay',
   side: 'Limits and trace of the run',

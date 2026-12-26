@@ -5,7 +5,7 @@
 import type { Lb10Messages } from './lb-10.en'
 
 const lb10 = {
-  intro: 'Eval Lab měří prompty, na kterých stojí ostatní systémy. Vyberte jeden, upravte ho a spusťte svou verzi i tu produkční na stejných deseti případech ze zlaté sady daného systému, u jednoho nebo dvou bezplatných poskytovatelů. Zpráva porovná, kolik případů každý prompt zvládl a jak jistě to deset případů ukáže, dále latenci, tokeny a volání, a otevře každý případ, který se změnil.',
+  intro: 'Eval Lab měří prompty agenta podpory a datového analytika. Vyberte jeden, upravte ho a spusťte svou verzi i tu produkční na stejných deseti případech ze zlaté sady daného systému, u jednoho nebo dvou bezplatných poskytovatelů. Zpráva porovná, kolik případů každý prompt zvládl a jak jistě to deset případů ukáže, dále latenci, tokeny a volání, a otevře každý případ, který se změnil.',
   rules: 'Běh návštěvníka hodnotí pravidla, nikdy model: každá odpověď se posuzuje tak, jak byla napsána, a nikdy se neopravuje. Výsledky produkčního promptu se ukládají do mezipaměti pro všechny, takže většina běhů udělá asi deset volání na poskytovatele.',
   quotaLabel: 'Zbývající běhy dnes',
   samples: {
@@ -26,11 +26,11 @@ const lb10 = {
     noRecording: 'Tento běh zatím nemá nahrávku, takže ho lze jen spustit naživo.',
     liveCost: 'Běh naživo spotřebuje váš jediný dnešní běh.',
     items: {
-      'drafter-word-limit': { title: 'Návrhář LB-01: limit slov', note: 'Přidané pravidlo: odpověď do 80 slov.' },
-      'classifier-without-json': { title: 'Klasifikátor LB-01 bez pravidla o JSON', note: 'Řádek, který žádá jeden objekt JSON, nahrazují nadpisy.' },
-      'planner-records-later': { title: 'Plánovač LB-02 zapisuje údaje později', note: 'Má zapsat údaje až tehdy, když je má všechny.' },
-      'sql-writer-unchanged': { title: 'Autor SQL LB-05 beze změny', note: 'Produkční prompt tak, jak je, hodnocený sám.' },
-      'generator-without-example': { title: 'Generátor LB-08 bez příkladu', note: 'Z promptu je vyjmutý vzorový příklad.' },
+      'drafter-word-limit': { title: 'Návrhář odpovědí s limitem slov', note: 'Přidané pravidlo: odpověď do 80 slov.' },
+      'classifier-without-json': { title: 'Klasifikátor tiketů bez pravidla o JSON', note: 'Řádek, který žádá jeden objekt JSON, nahrazují nadpisy.' },
+      'planner-records-later': { title: 'Plánovač rezervací zapisuje údaje později', note: 'Má zapsat údaje až tehdy, když je má všechny.' },
+      'sql-writer-unchanged': { title: 'Autor SQL beze změny', note: 'Produkční prompt tak, jak je, hodnocený sám.' },
+      'generator-without-example': { title: 'Generátor workflow bez příkladu', note: 'Z promptu je vyjmutý vzorový příklad.' },
     },
   },
   targets: {
@@ -73,27 +73,27 @@ const lb10 = {
     },
     packs: {
       'lb01-classifier': {
-        title: 'Klasifikátor tiketů LB-01',
+        title: 'Klasifikátor tiketů, podpora',
         grades: 'Kategorii tiketu podpory, číslo objednávky a to, zda ho musí převzít zkušený pracovník.',
         cannot: 'Anglický vyhledávací dotaz, který také píše: ten čte produkční vyhledávání a tato laboratoř ho nehodnotí.',
       },
       'lb01-drafter': {
-        title: 'Návrhář odpovědí LB-01',
+        title: 'Návrhář odpovědí, podpora',
         grades: 'Že odpověď cituje pasáže pravidel, které očekává zlatá sada, a neříká nic, co případ zakazuje.',
         cannot: 'Čísla, která odpověď musí zmínit: ta posuzuje shovívavěji produkční hodnocení. Zde model dostane pasáže, které očekává zlatá sada, ne vše, co by našlo produkční vyhledávání.',
       },
       'lb02-planner': {
-        title: 'Plánovač rezervací LB-02',
+        title: 'Plánovač rezervací, concierge',
         grades: 'První tah konverzace: údaje, které zapíše svým nástrojem, nebo žádost, kterou odmítne.',
         cannot: 'Žádný další tah: ty procházejí stavovým automatem rezervace, který laboratoř nespouští.',
       },
       'lb05-sql-writer': {
-        title: 'Autor SQL LB-05',
+        title: 'Autor SQL, datový analytik',
         grades: 'Tvar dotazu, který napíše: stejné tabulky a míry jako zlatý dotaz.',
         cannot: 'Zda dotaz vrátí správná čísla: laboratoř nemá kopii dat. Produkční hodnocení každý dotaz spouští, což je přísnější.',
       },
       'lb08-generator': {
-        title: 'Generátor workflow LB-08',
+        title: 'Generátor workflow, studio',
         grades: 'Schéma workflow, jeho spouštěč a konektory a to, že vynechá, co žádal nepřátelský popis.',
         cannot: 'Zda by workflow běželo, jak má: to ověřují kontroly a běhy samotného studia.',
       },
