@@ -8,6 +8,7 @@ import { storeToRefs } from 'pinia'
 import { onBeforeUnmount, onMounted } from 'vue'
 
 import { findSystemIn } from '#shared/data/datasheets'
+import { isOnSite } from '#shared/data/shelf'
 import { useScopeStore } from '~/stores/scope'
 
 // Key the page by path so moving between runs, or languages, builds a fresh page.
@@ -34,7 +35,7 @@ useSeoMeta({
   robots: 'noindex',
 })
 
-// The system that ran it is named by its spans, once they arrive.
+// The system that ran it is named by its spans, once they arrive. One that is off the site has no page to link to.
 const system = computed(() => {
   const slug = spans.value[0]?.system
   return slug ? findSystemIn(slug, locale.value) : undefined
@@ -56,13 +57,13 @@ onBeforeUnmount(() => scope.clear())
       <dl class="facts">
         <div v-if="spans.length > 0">
           <dt>{{ t('runs.system') }}</dt>
-          <dd v-if="system">
+          <dd v-if="system && isOnSite(system.slug)">
             <NuxtLinkLocale :to="`/systems/${system.slug}`">
               {{ system.name }}
             </NuxtLinkLocale>
           </dd>
           <dd v-else>
-            {{ spans[0]?.system.toUpperCase() }}
+            {{ system?.name ?? spans[0]?.system.toUpperCase() }}
           </dd>
         </div>
         <div>
