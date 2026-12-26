@@ -119,14 +119,31 @@ function recordingState(id: string): 'yes' | 'no' | 'unknown' {
   cursor: pointer;
 }
 
+/* The dot is 16 pixels wide and the target 24, so it stays easy to hit at the edge of the toolbar. */
 .radio {
   position: absolute;
-  top: 10px;
-  left: 11px;
+  top: 6px;
+  left: 7px;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.radio::before {
+  box-sizing: border-box;
   width: 16px;
   height: 16px;
-  margin: 0;
-  accent-color: var(--lb-board-mark);
+  content: "";
+  border: 1.5px solid var(--lb-graphite);
+  border-radius: 50%;
+}
+
+.radio:checked::before {
+  border: 5px solid var(--lb-board-mark);
 }
 
 .head {

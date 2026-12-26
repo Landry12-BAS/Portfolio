@@ -29,6 +29,8 @@ afterEach(() => {
 
 describe('the Route Planner', () => {
   const km = (wrapper: VueWrapper) => wrapper.get('[data-testid="route-km"] strong').text()
+  /** Waits for the search, which works in slices between frames, to hand over its plan. */
+  const planned = (wrapper: VueWrapper) => vi.waitFor(() => button(wrapper, 'Plan again'), { timeout: 15_000, interval: 20 })
 
   it('opens on the list as written down, and plans it to well under half when asked', async () => {
     const wrapper = mountWithSite(Lb11Board)
@@ -36,7 +38,9 @@ describe('the Route Planner', () => {
     expect(wrapper.text()).toContain('not planned yet')
 
     await button(wrapper, 'Plan the rounds').trigger('click')
-    await flushPromises()
+    // Less motion: nothing half done is shown while it works.
+    expect(km(wrapper)).toBe('496 km')
+    await planned(wrapper)
 
     expect(km(wrapper)).toBe('198 km')
     expect(wrapper.text()).toMatch(/The plan is \d+\.\d km shorter than a driver who always goes to the nearest place\./)
@@ -44,7 +48,7 @@ describe('the Route Planner', () => {
     expect(km(wrapper)).toBe('496 km')
   })
 
-  it('takes a delivery away and adds one, from the list and from the map, and plans again by itself', async () => {
+  it('takes a delivery away and adds one, from the list and from the map, and plans again by itself', { timeout: 30_000 }, async () => {
     const wrapper = mountWithSite(Lb11Board)
     const rows = () => wrapper.findAll('tbody tr')
     expect(rows()).toHaveLength(18)
@@ -52,7 +56,7 @@ describe('the Route Planner', () => {
 
     await button(wrapper, 'Plan the rounds').trigger('click')
     await wrapper.get(`button[aria-label="Remove ${first}"]`).trigger('click')
-    await flushPromises()
+    await planned(wrapper)
     expect(rows()).toHaveLength(17)
     expect(km(wrapper)).not.toBe('496 km')
     // Every stop left is on somebody's round.
