@@ -50,10 +50,14 @@ and the site refuses to start, naming the variable and never its value.
 ```
 app/
   pages/index.vue                  the home page            /
+  pages/projects.vue               all ten projects         /projects
   pages/systems/[slug]/index.vue   a project's page         /systems/lb-01
   pages/systems/[slug]/board.vue   its demo                 /systems/lb-01/board
   pages/runs/[runId].vue           a run's trace            /runs/<id>
-  components/home/                 the shelf and the bands of the home page
+  components/home/                 the home page's featured project, its recorded run, and the Engineering Lab
+  components/projects/             the shelf and the bands of the page of all projects
+  components/ProjectFinder.vue     the field that finds a project from a sentence, on both pages
+  assets/home/                     the four pictures of the home page (docs/DESIGN.md)
   components/stage/                the ten scenes, one per project
   components/lab/                  the bench of the browser demos, and their charts, map and drawing pad
   components/board/                the evaluation-board kit (components)

@@ -1,15 +1,12 @@
 <script setup lang="ts">
-// The home page: the shelf of ten projects with the field that finds the right one, then every project from the first to
-// the last, in three chapters, with the project at work beside its name; then who built them and how to get in touch.
-// The first project of a chapter stands on a sheet of its colour, the others on the plain page.
+// The home page: who this is and what they do, in one line; the featured project on its panel, with its recorded run;
+// the Engineering Lab, with three more projects to try and the field that finds one; then who built it all and how to
+// get in touch. All ten projects are on a page of their own (projects.vue).
 import { LbIcon } from '@lb/icons'
 
-import { CHAPTERS } from '#shared/data/shelf'
-import type { OnSite } from '#shared/data/shelf'
 import { GITHUB_PROFILE, OWNER, REPOSITORY, SITE } from '#shared/owner'
 
 const { t } = useI18n()
-const projects = useDatasheets()
 const locale = useLocaleCode()
 const address = computed(() => (locale.value === 'cs' ? `${SITE}/cs` : `${SITE}/`))
 
@@ -24,52 +21,39 @@ useSeoMeta({
 })
 useHead(() => ({ link: [{ rel: 'canonical', href: address.value }] }))
 
-// The projects that share their row with the one beside them; every other takes the window's whole width.
-const HALVES: ReadonlySet<OnSite> = new Set<OnSite>(['lb-05', 'lb-06', 'lb-12', 'lb-13', 'lb-15', 'lb-16'])
-// The one whose scene is a set of columns that stand on the band's lower edge.
-const ON_THE_FLOOR: ReadonlySet<OnSite> = new Set<OnSite>(['lb-05'])
-// Where the menu's links lead: the first chapter starts the projects, the last is the training.
-const ANCHORS = { agents: 'projects', everyday: 'everyday', training: 'training' } as const
-
-const chapters = computed(() => CHAPTERS.map(chapter => ({
-  key: chapter.key,
-  anchor: ANCHORS[chapter.key],
-  bands: chapter.projects.map(slug => ({ slug, project: projects.value.find(item => item.slug === slug)! })),
-})))
 const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
 </script>
 
 <template>
-  <div class="home">
-    <HomeShelf />
-
-    <section
-      v-for="chapter in chapters"
-      :id="chapter.anchor"
-      :key="chapter.key"
-      class="chapter"
-      :aria-labelledby="`chapter-${chapter.key}`"
-    >
-      <header class="lb-wrap">
-        <h2
-          :id="`chapter-${chapter.key}`"
-          class="lb-display"
-        >
-          {{ t(`home.chapters.${chapter.key}.title`) }}
-        </h2>
-        <p>{{ t(`home.chapters.${chapter.key}.text`) }}</p>
-      </header>
-      <div class="bands">
-        <HomeBand
-          v-for="{ slug, project } in chapter.bands"
-          :key="slug"
-          :project="project"
-          :size="HALVES.has(slug) ? 'half' : 'wide'"
-          :lead="slug === chapter.bands[0]?.slug"
-          :floor="ON_THE_FLOOR.has(slug)"
-        />
+  <div>
+    <section class="opening lb-wrap">
+      <p class="role">
+        {{ t('home.title') }}
+      </p>
+      <h1 class="lb-display">
+        {{ t('home.heading') }}
+      </h1>
+      <div class="under">
+        <p>{{ t('home.lede') }}</p>
+        <NuxtLinkLocale :to="{ path: '/', hash: '#lab' }">
+          {{ t('home.toLab') }}
+          <LbIcon
+            name="arrow-right"
+            :size="18"
+            tone="mono"
+          />
+        </NuxtLinkLocale>
       </div>
     </section>
+
+    <div
+      id="work"
+      class="lb-wrap"
+    >
+      <HomeFeatured />
+    </div>
+
+    <HomeLab />
 
     <section
       id="about"
@@ -142,31 +126,53 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
 </template>
 
 <style scoped>
-.chapter header {
-  display: grid;
-  gap: 8px;
-  padding-block: clamp(52px, 6vw, 88px) clamp(24px, 2.6vw, 36px);
+.opening {
+  padding-block: clamp(48px, 6.6vw, 104px) clamp(36px, 3.8vw, 60px);
 }
 
-.chapter header h2 {
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-}
-
-.chapter header p {
-  max-width: 60ch;
+.role {
   font-size: 1.1rem;
-  line-height: 1.5;
+  font-weight: 600;
+  color: var(--lb-graphite);
+}
+
+h1 {
+  margin-top: 14px;
+  font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(18px, 2.2vw, 32px);
+}
+
+.under p {
+  max-width: 60ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-/* Bands laid edge to edge: a wide one fills a row, two halves share one. */
-.bands {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.under a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
-.bands > :deep(.wide) {
-  grid-column: 1 / -1;
+.under a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .about {
@@ -174,11 +180,12 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 48px clamp(32px, 6vw, 110px);
   padding-block: clamp(64px, 8vw, 116px);
+  border-top: 1px solid var(--lb-rule);
 }
 
 .about h2,
 .contact h2 {
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
 }
 
 .who {
@@ -232,10 +239,6 @@ const stack = ['front', 'back', 'ai', 'run', 'proof'] as const
 
 @media (max-width: 1000px) {
   .about {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .bands {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -212,7 +212,7 @@ const next = findSystemIn(ON_SITE[(place + 1) % ON_SITE.length]!, locale.value)!
         </NuxtLinkLocale>
         <NuxtLinkLocale
           class="lb-button lb-button--plain"
-          :to="{ path: '/', hash: '#projects' }"
+          to="/projects"
         >
           {{ t('datasheet.all') }}
         </NuxtLinkLocale>

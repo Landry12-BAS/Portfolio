@@ -1,112 +1,120 @@
-// End-to-end tests for the home page: the ten projects in order, the field that finds one, and the live scenes a
-// visitor can touch before opening anything.
+// End-to-end tests for the home page: the opening, the featured project with its recorded run, the Engineering Lab with
+// its three ways into a demo and the field that finds a project, and the bar's links to each part.
 import { expect, test } from './fixtures'
 
-const NAMES = [
-  'Support Desk Agent', 'Data Analyst', 'Incident Commander', 'Eval Lab',
-  'Route Planner', 'Demand Forecaster', 'Privacy Filter',
-  'Text Trainer', 'Feedback Trainer', 'Sketch Trainer',
-]
-
 test.describe('home page', () => {
-  test('shows the ten projects, first to last, on the shelf and as bands', async ({ page }) => {
+  test('says what its owner does, and leads to the lab', async ({ page }) => {
     await page.goto('/')
-    await expect(page).toHaveTitle('Full-stack and AI engineer · Tchiwa Kibolou Bodjona')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('I’m Tchiwa Kibolou Bodjona, a full-stack and AI engineer. I built these ten projects, and you can use all of them here.')
+    await expect(page).toHaveTitle('Full-stack & AI engineer · Tchiwa Kibolou Bodjona')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build the whole product.')
+    await expect(page.getByRole('main')).toContainText('From the interface and API to the AI features and deployment.')
 
-    const shelf = page.getByRole('navigation', { name: 'The ten projects' })
-    await expect(shelf.getByRole('link')).toHaveCount(10)
-    await expect(shelf.locator('.name')).toHaveText(NAMES)
-    await expect(page.getByRole('main').getByRole('heading', { level: 3 }).filter({ hasNot: page.locator('dl') })).toContainText(NAMES)
-    // The six that left are nowhere on the page.
-    await expect(page.getByRole('main')).not.toContainText(/Booking Concierge|Invoice Reader|Contract Radar|QA Engineer|Automation Studio|Meeting Recorder/)
+    await page.getByRole('link', { name: 'Explore the lab' }).click()
+    await expect(page).toHaveURL(/\/#lab$/)
+    await expect(page.getByRole('heading', { name: 'Engineering Lab' })).toBeInViewport()
   })
 
-  test('opens a project from the shelf, and its demo from its band', async ({ page }) => {
+  test('opens with Incident Commander: into its demo, or to how it works', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('navigation', { name: 'The ten projects' }).getByRole('link', { name: /Data Analyst/ }).click()
-    await expect(page).toHaveURL(/\/systems\/lb-05$/)
+    const featured = page.getByRole('article', { name: 'Incident Commander' })
+    await expect(featured).toContainText('AI agents diagnose a simulated outage and propose a fix for human approval.')
+    await featured.getByRole('link', { name: 'How it works' }).click()
+    await expect(page).toHaveURL(/\/systems\/lb-06$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Incident Commander')
+
+    await page.goto('/')
+    await featured.getByRole('link', { name: 'Run the demo' }).click()
+    await expect(page).toHaveURL(/\/systems\/lb-06\/board$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Incident Commander')
+  })
+
+  test('tells the recorded run as an ordered list a screen reader can follow', async ({ page }) => {
+    await page.goto('/')
+    const run = page.getByRole('region', { name: 'Simulation' })
+    await expect(run).toContainText('Recorded October 7, 2026')
+    await expect(run.getByRole('listitem')).toHaveText([
+      /min 30\s*The payment provider slows down/,
+      /min 32\s*An alert fires\s*6\.6 % of requests fail/,
+      /min 34\s*The agents name the likely cause\s*85 % sure/,
+      /min 60\s*A person approves the fix/,
+      /min 66\s*Back to normal\s*0\.\d % of requests fail/,
+    ])
+  })
+
+  test('leads from the lab straight into three demos, and to all ten projects', async ({ page }) => {
+    await page.goto('/')
+    const lab = page.getByRole('region', { name: 'Engineering Lab' })
+    for (const [name, slug] of [['Support Desk Agent', 'lb-01'], ['Data Analyst', 'lb-05'], ['Eval Lab', 'lb-10']] as const) {
+      await expect(lab.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/systems/${slug}/board`)
+    }
+    await lab.getByRole('link', { name: 'Data Analyst' }).click()
+    await expect(page).toHaveURL(/\/systems\/lb-05\/board$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Data Analyst')
 
     await page.goto('/')
-    await page.getByRole('link', { name: 'Open the demo of Route Planner' }).click()
-    await expect(page).toHaveURL(/\/systems\/lb-11\/board$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Route Planner')
+    await lab.getByRole('link', { name: 'See all ten projects' }).click()
+    await expect(page).toHaveURL(/\/projects$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('All ten projects')
   })
 
-  test('trains its small model in the browser, then finds the project a visitor describes', async ({ page }) => {
+  test('finds a project from the lab once the visitor turns to the field', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('.trained')).toContainText(/trained in your browser just now: \d+ sentences, [\d.]+ s, 63 of 80 unseen ones right/)
-
     const field = page.getByRole('textbox', { name: 'What do you need done?' })
     await field.fill('our van drives too far')
     await expect(page.locator('#finder-status')).toContainText(/^Best match: Route Planner, \d+ %\.$/)
-    await expect(page.locator('.spine.open')).toHaveAttribute('data-project', 'lb-11')
     await field.press('Enter')
     await expect(page).toHaveURL(/\/systems\/lb-11$/)
   })
 
-  test('says so when a sentence fits nothing, and takes a hint from the examples', async ({ page }) => {
+  test('keeps its pictures out of the way: decoration for a screen reader, and room kept for each', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('.trained')).toContainText('trained in your browser')
-    await page.getByRole('textbox', { name: 'What do you need done?' }).fill('qqq zzz')
-    await expect(page.locator('#finder-status')).toContainText('Nothing stands out for that.')
-    await expect(page.getByRole('button', { name: /^Open / })).toHaveCount(0)
-
-    const example = page.getByRole('button', { name: 'a customer wants a refund' })
-    await example.click()
-    await expect(example).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByRole('button', { name: 'Open Support Desk Agent' })).toBeVisible()
-  })
-
-  test('has scenes that work where they stand: the plan runs again, the personal data shows and hides', async ({ page }) => {
-    await page.goto('/')
-    const route = page.locator('.band[data-project="lb-11"]')
-    await route.scrollIntoViewIfNeeded()
-    await expect(route).toContainText('298 km shorter, for the same 18 deliveries', { timeout: 15_000 })
-    await route.getByRole('button', { name: 'Plan it again' }).click()
-    await expect(route).toContainText('298 km shorter, for the same 18 deliveries', { timeout: 15_000 })
-
-    const privacy = page.locator('.band[data-project="lb-13"]')
-    const show = privacy.getByRole('button', { name: 'Show the original' })
-    await show.click()
-    await privacy.getByRole('button', { name: 'Hide it again' }).click()
-    await expect(show).toBeVisible()
-  })
-
-  test('is complete before its scripts run: every project and its link is in the page the server sent', async ({ request }) => {
-    const html = await (await request.get('/')).text()
-    for (const name of NAMES) expect(html).toContain(name)
-    for (const slug of ['lb-01', 'lb-05', 'lb-06', 'lb-10', 'lb-11', 'lb-12', 'lb-13', 'lb-14', 'lb-15', 'lb-16']) {
-      expect(html).toContain(`href="/systems/${slug}"`)
+    const pictures = page.getByRole('main').locator('img')
+    await expect(pictures).toHaveCount(4)
+    for (const picture of await pictures.all()) {
+      await expect(picture).toHaveAttribute('alt', '')
+      await expect(picture).toHaveAttribute('width', /^\d+$/)
+      await expect(picture).toHaveAttribute('height', /^\d+$/)
+      await picture.scrollIntoViewIfNeeded()
+      await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
     }
   })
 
-  test('answers one press once, on a scene that was on the screen from the start', async ({ page }) => {
-    await page.goto('/systems/lb-13')
-    const scene = page.locator('.privacy')
-    await expect(async () => {
-      await scene.getByRole('button', { name: 'Show the original' }).click({ timeout: 1_000 })
-      await expect(scene.getByRole('button', { name: 'Hide it again' })).toBeVisible({ timeout: 1_000 })
-    }).toPass()
-    await scene.getByRole('button', { name: 'Hide it again' }).click()
-    await expect(scene.getByRole('button', { name: 'Show the original' })).toBeVisible()
+  test('puts the name and the way into the demo above the run on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const top = (name: 'name' | 'demo' | 'run') => ({
+      name: page.getByRole('heading', { name: 'Incident Commander' }),
+      demo: page.getByRole('link', { name: 'Run the demo' }),
+      run: page.getByRole('region', { name: 'Simulation' }),
+    })[name].evaluate(element => element.getBoundingClientRect().top)
+    const [name, demo, run] = [await top('name'), await top('demo'), await top('run')]
+    expect(name).toBeLessThan(demo)
+    expect(demo).toBeLessThan(run)
   })
 
-  test('grows the next page from the sheet that was pressed, and only from that one', async ({ page }) => {
-    await page.goto('/systems/lb-11')
-    const link = page.getByRole('navigation', { name: 'Next project' }).getByRole('link', { name: 'Demand Forecaster' })
-    await link.scrollIntoViewIfNeeded()
-    // Stops at the link, after the site has named the sheets and before the page changes.
-    const names = link.evaluate(element => new Promise<string[]>((resolve) => {
-      element.addEventListener('click', (event) => {
-        event.preventDefault()
-        event.stopImmediatePropagation()
-        resolve([...document.querySelectorAll('[data-sheet]')].map(sheet => getComputedStyle(sheet).viewTransitionName))
-      }, { capture: true, once: true })
-    }))
-    await link.click()
+  test('works from the keyboard: the bar, the featured project and the lab in reading order, each with a visible focus', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('group', { name: 'Theme' })).toBeVisible()
+    const reached: string[] = []
+    for (let press = 0; press < 40 && !reached.includes('See all ten projects'); press += 1) {
+      await page.keyboard.press('Tab')
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement
+        const drawn = [getComputedStyle(element), getComputedStyle(element, '::after'), getComputedStyle(element.closest('.field') ?? element)]
+        return { name: (element.getAttribute('aria-label') ?? element.textContent ?? '').trim(), seen: drawn.some(style => style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 2) }
+      })
+      expect(focused.seen, `the focus on "${focused.name}"`).toBe(true)
+      reached.push(focused.name)
+    }
+    const order = ['Skip to content', 'Landry Bodjona', 'Work', 'Lab', 'About', 'Contact', 'Explore the lab', 'Run the demo', 'How it works', 'Support Desk Agent', 'Data Analyst', 'Eval Lab', 'See all ten projects']
+    expect(reached.filter(name => order.includes(name))).toEqual(order)
+  })
 
-    expect(await names).toEqual(['none', 'sheet'])
+  test('is complete before its scripts run: every project has its link in the page the server sent', async ({ request }) => {
+    const html = await (await request.get('/')).text()
+    for (const slug of ['lb-01', 'lb-05', 'lb-06', 'lb-10', 'lb-11', 'lb-12', 'lb-13', 'lb-14', 'lb-15', 'lb-16']) {
+      expect(html).toContain(`href="/systems/${slug}"`)
+    }
+    expect(html).not.toMatch(/Booking Concierge|Invoice Reader|Contract Radar|QA Engineer|Automation Studio|Meeting Recorder/)
   })
 })

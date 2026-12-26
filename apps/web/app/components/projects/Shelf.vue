@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// <HomeShelf>: the first screen: who this is, and the ten projects side by side like folders on a shelf, each a link to
-// its page. They are plain, and only the open one shows its colour: the one under the pointer or the focus, or the one
-// that fits. Saying what you need done sets them moving: a small model, trained in this browser a moment ago, gives each
-// project its share, and the spines widen by it. Without scripts the page is ten links. On a narrow screen the spines
-// lie down as rows.
+// <ProjectsShelf>: the first screen of the page of all projects: the ten side by side like folders on a shelf, each a
+// link to its page. They are plain, and only the open one shows its colour: the one under the pointer or the focus, or
+// the one that fits. Saying what you need done sets them moving: a small model, trained in this browser a moment ago,
+// gives each project its share, and the spines widen by it. Without scripts the page is ten links. On a narrow screen
+// the spines lie down as rows.
 import { LbIcon } from '@lb/icons'
 
 import { useFinder } from '~/composables/useFinder'
@@ -15,18 +15,15 @@ const OPEN = 5.2
 const AT_REST = 'lb-11'
 
 const { t, locale } = useI18n()
-const localePath = useLocalePath()
 const projects = useDatasheets()
-const { finder, start, sharesFor, bestOf } = useFinder()
+const { finder, sharesFor, bestOf } = useFinder()
 
 const said = ref('')
 // The spine under the pointer or the focus.
 const pointed = ref<number>()
-const examples = computed(() => (['refund', 'van', 'stock', 'drawing'] as const).map(key => t(`home.finder.example.${key}`)))
 
 const shares = computed(() => sharesFor(said.value))
 const best = computed(() => (shares.value ? bestOf(shares.value) : undefined))
-const bestName = computed(() => (best.value ? projects.value[best.value.row]?.name : undefined))
 const open = computed(() => pointed.value ?? best.value?.row ?? (shares.value ? undefined : projects.value.findIndex(project => project.slug === AT_REST)))
 
 const numbers = computed(() => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }))
@@ -43,95 +40,32 @@ function widthOf(index: number): number {
   return open.value === index ? OPEN : REST
 }
 
-// One line under the field says where things stand: what the model is, that it is training, or what it found.
-const status = computed(() => {
-  if (!finder.value) return said.value ? t('home.finder.training') : t('home.finder.hint')
-  if (!shares.value) return t('home.finder.hint')
-  return best.value && bestName.value
-    ? t('home.finder.match', { name: bestName.value, share: percent(best.value.share) })
-    : t('home.finder.unsure')
+// New words move the shelf again, whatever the pointer rests on.
+watch(said, () => {
+  pointed.value = undefined
 })
-
-/** Opens the best match, if there is one: what pressing Enter in the field does. */
-async function openBest() {
-  if (best.value) await navigateTo(localePath(`/systems/${best.value.label}`))
-}
-
-onMounted(start)
 </script>
 
 <template>
   <section class="hero">
     <div class="intro lb-wrap">
       <h1 class="lb-display">
-        {{ t('home.heading') }}
+        {{ t('projects.heading') }}
       </h1>
       <div class="ask">
         <p class="lede">
-          {{ t('home.lede') }}
+          {{ t('projects.lede') }}
         </p>
-        <form
-          class="finder"
-          role="search"
-          @submit.prevent="openBest"
-        >
-          <label for="finder">{{ t('home.finder.label') }}</label>
-          <div class="field">
-            <input
-              id="finder"
-              v-model="said"
-              type="text"
-              maxlength="160"
-              autocomplete="off"
-              enterkeyhint="go"
-              :placeholder="t('home.finder.placeholder')"
-              aria-describedby="finder-status"
-              @input="pointed = undefined"
-            >
-            <button
-              v-if="best && bestName"
-              type="submit"
-              class="lb-button go"
-            >
-              <span>{{ t('home.finder.open', { name: bestName }) }}</span>
-              <LbIcon
-                name="arrow-right"
-                :size="18"
-                tone="mono"
-              />
-            </button>
-          </div>
-          <p
-            id="finder-status"
-            class="status"
-            role="status"
-          >
-            {{ status }}
-          </p>
-          <ul
-            class="examples"
-            :aria-label="t('home.finder.examples')"
-          >
-            <li
-              v-for="example in examples"
-              :key="example"
-            >
-              <button
-                type="button"
-                :aria-pressed="said === example"
-                @click="said = said === example ? '' : example; pointed = undefined"
-              >
-                {{ example }}
-              </button>
-            </li>
-          </ul>
-        </form>
+        <ProjectFinder
+          v-model="said"
+          eager
+        />
       </div>
     </div>
 
     <nav
       class="shelf-frame"
-      :aria-label="t('home.shelf')"
+      :aria-label="t('projects.shelf')"
     >
       <ol
         class="shelf"
@@ -181,13 +115,13 @@ onMounted(start)
 
     <p class="trained lb-wrap">
       <template v-if="finder">
-        {{ t('home.finder.trained', { sentences: numbers.format(finder.sentences), seconds: numbers.format(finder.seconds), right: finder.right, total: finder.total }) }}
+        {{ t('finder.trained', { sentences: numbers.format(finder.sentences), seconds: numbers.format(finder.seconds), right: finder.right, total: finder.total }) }}
         <NuxtLinkLocale to="/systems/lb-14/board">
-          {{ t('home.finder.how') }}
+          {{ t('finder.how') }}
         </NuxtLinkLocale>
       </template>
       <template v-else>
-        {{ t('home.finder.training') }}
+        {{ t('finder.training') }}
       </template>
     </p>
   </section>
@@ -224,100 +158,6 @@ h1 {
   max-width: 46ch;
   font-size: 17.5px;
   line-height: 1.5;
-}
-
-.finder {
-  display: grid;
-  gap: 8px;
-}
-
-.finder label {
-  font-size: 1.1rem;
-  font-weight: 650;
-  line-height: 1.3;
-}
-
-.field {
-  position: relative;
-  display: flex;
-  background: var(--lb-sheet);
-  border: 1.5px solid var(--lb-ink);
-  border-radius: 3px;
-}
-
-.field:focus-within {
-  outline: 3px solid var(--lb-signal);
-  outline-offset: 2px;
-}
-
-.field input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 56px;
-  padding: 0 16px;
-  font: 500 19px/1 var(--lb-font-sans);
-  color: var(--lb-ink);
-  background: transparent;
-  border: 0;
-  outline: none;
-}
-
-.field input::placeholder {
-  color: var(--lb-graphite);
-  opacity: 1;
-}
-
-.go {
-  flex: none;
-  max-width: 60%;
-  min-height: 0;
-  margin: 5px;
-  padding: 0 14px;
-  font-size: 15px;
-}
-
-.go span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Two lines are kept for it, so that the page does not move when the answer is longer than the hint. */
-.status {
-  min-height: 2.9em;
-  max-width: 60ch;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--lb-graphite);
-}
-
-.examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  list-style: none;
-}
-
-.examples button {
-  min-height: 36px;
-  padding: 0 12px;
-  font: 550 14.5px/1.2 var(--lb-font-sans);
-  color: var(--lb-ink);
-  background: var(--lb-shade);
-  border: 0;
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.examples button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.examples button[aria-pressed="true"] {
-  color: var(--lb-sheet);
-  background: var(--lb-ink);
 }
 
 /* The shelf. Each spine takes its share of the row; its upright name is sized to fit its height, so a long Czech
@@ -530,20 +370,6 @@ h1 {
   .share {
     grid-column: 2;
     grid-row: 1;
-  }
-}
-
-@media (max-width: 480px) {
-  .go {
-    padding: 0 12px;
-  }
-
-  .go span {
-    display: none;
-  }
-
-  .examples button {
-    min-height: 40px;
   }
 }
 </style>

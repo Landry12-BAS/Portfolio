@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs"/>
   </url>
   <url>
+    <loc>https://landrybodjona.com/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/projects"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/projects"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/projects"/>
+  </url>
+  <url>
     <loc>https://landrybodjona.com/systems/lb-01</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-01"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-01"/>
@@ -19,36 +29,6 @@
     <loc>https://landrybodjona.com/cs/systems/lb-01</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-01"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-01"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/systems/lb-02</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-02"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-02"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-02</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-02"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-02"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/systems/lb-03</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-03"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-03"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-03</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-03"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-03"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/systems/lb-04</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-04"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-04"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-04</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-04"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-04"/>
   </url>
   <url>
     <loc>https://landrybodjona.com/systems/lb-05</loc>
@@ -71,36 +51,6 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-06"/>
   </url>
   <url>
-    <loc>https://landrybodjona.com/systems/lb-07</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-07"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-07"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-07</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-07"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-07"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/systems/lb-08</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-08"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-08"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-08</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-08"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-08"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/systems/lb-09</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-09"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-09"/>
-  </url>
-  <url>
-    <loc>https://landrybodjona.com/cs/systems/lb-09</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-09"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-09"/>
-  </url>
-  <url>
     <loc>https://landrybodjona.com/systems/lb-10</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-10"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-10"/>
@@ -109,5 +59,65 @@
     <loc>https://landrybodjona.com/cs/systems/lb-10</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-10"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-10"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-11</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-11"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-11"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-11</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-11"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-11"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-12</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-12"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-12"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-12</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-12"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-12"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-13</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-13"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-13"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-13</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-13"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-13"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-14</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-14"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-14"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-14</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-14"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-14"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-15</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-15"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-15"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-15</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-15"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-15"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/systems/lb-16</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-16"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-16"/>
+  </url>
+  <url>
+    <loc>https://landrybodjona.com/cs/systems/lb-16</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://landrybodjona.com/systems/lb-16"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://landrybodjona.com/cs/systems/lb-16"/>
   </url>
 </urlset>

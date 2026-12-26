@@ -23,6 +23,16 @@ function contrast(one: string, two: string): number {
 }
 
 test.describe('themes', () => {
+  test('opens a first visit on the near-black page, whatever the system prefers', async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.removeItem('lb-theme'))
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 11, 13)')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0a0b0d')
+    await expect(page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
   test('follows a light system setting and shows the light logo', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' })
     await page.goto('/')

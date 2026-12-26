@@ -45,10 +45,6 @@ export default defineNuxtConfig({
     head: {
       // The page language and the description come from app.vue, per language.
       titleTemplate: `%s · ${OWNER}`,
-      meta: [
-        { name: 'theme-color', content: '#f1f4f9', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#0c1018', media: '(prefers-color-scheme: dark)' },
-      ],
     },
   },
   // The settings of the server that talks to the back ends. Each one is read from the environment
