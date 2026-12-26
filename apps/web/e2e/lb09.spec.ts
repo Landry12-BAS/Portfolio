@@ -143,8 +143,11 @@ test.describe('live meetings', () => {
 
   test('read the meeting instead when the socket is dropped, and still finish', async ({ page }) => {
     await openBoard(page)
+    // The board names the WebSocket while it is still connecting, and only a socket that is open can be dropped.
+    const connected = page.waitForEvent('websocket').then(socket => socket.waitForEvent('framereceived'))
     await page.getByTestId('run-sample').click()
     await expect(page.getByTestId('progress-feed')).toContainText('WebSocket')
+    await connected
     await control(page, 'drop', { code: 1012 })
     await expect(page.getByTestId('progress-feed')).toContainText('read again', { timeout: 10_000 })
     await expectResult(page)
