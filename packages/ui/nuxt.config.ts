@@ -9,10 +9,11 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/color-mode'],
   css: [here('./app/assets/css/main.css')],
   colorMode: {
-    // Follow the visitor's operating-system setting until they choose a theme.
+    // A first visit opens on the near-black page the site is drawn for (docs/DESIGN.md). The switch in the bar
+    // offers the light page, and "Auto", which follows the operating system's setting.
     // This preference is saved locally, never in a cookie.
-    preference: 'system',
-    fallback: 'light',
+    preference: 'dark',
+    fallback: 'dark',
     classSuffix: '',
     storage: 'localStorage',
     storageKey: 'lb-theme',
