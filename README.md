@@ -47,5 +47,5 @@ nightly, judge and baselines, which the free tiers' daily budgets spread over se
 [`AGENTS.md`](AGENTS.md) says where each
 system lives, and every README says what was measured and what was not.
 
-Run it with Node 22.18 or later, pnpm 10 and uv: `just install`, then `just dev`. The
+Run it with Node 22.22.3 or later, pnpm 10 and uv: `just install`, then `just dev`. The
 commands are listed in [`AGENTS.md`](AGENTS.md#commands).

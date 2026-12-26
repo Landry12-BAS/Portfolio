@@ -5,7 +5,7 @@
   "description": "LB-00 AI gateway: the one door for every model call, with routing, fallback, budgets, quotas and run spans.",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.22.3"
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/main.ts",
@@ -18,15 +18,15 @@
   },
   "dependencies": {
     "eventsource-parser": "^4.1.1",
-    "fastify": "^5.12.5",
+    "fastify": "^5.12.10",
     "ioredis": "^6.0.0",
     "jose": "^6.2.12",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@testcontainers/redis": "^12.1.0",
+    "@testcontainers/redis": "^12.2.3",
     "@types/node": "^24.19.0",
-    "vitest": "^5.0.2"
+    "vitest": "^5.1.2"
   }
 }

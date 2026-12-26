@@ -7,11 +7,11 @@ version = "0.1.0"
 description = "The LB systems built on Django: one project, one Postgres schema per system."
 requires-python = ">=3.13"
 dependencies = [
-    "av>=19.0.0",
+    "av>=19.0.2",
     "celery[redis]>=5.6.3",
     "channels>=4.3.2",
     "channels-redis>=4.3.0",
-    "django>=5.2.17,<5.3",
+    "django>=5.2.20,<5.3",
     "django-ninja>=1.7.1",
     "faster-whisper>=1.2.1",
     "lb-common",

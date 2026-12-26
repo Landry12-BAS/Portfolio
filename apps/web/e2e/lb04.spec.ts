@@ -32,15 +32,18 @@ function watchWrites(page: Page): string[] {
   return writes
 }
 
-/** Records the requests for pdf.js's worker and the scripts bigger than 300 kB, which here means pdf.js itself. */
-function watchPdfCode(page: Page): { worker: string[], big: string[] } {
-  const loaded = { worker: [] as string[], big: [] as string[] }
+/** A class name pdf.js keeps in its minified code, and which no other script of the site holds. */
+const PDF_LIBRARY_MARK = 'PDFDocumentLoadingTask'
+
+/** Records the requests for pdf.js's worker, and the scripts that hold pdf.js itself, known by what is in them. */
+function watchPdfCode(page: Page): { worker: string[], library: string[] } {
+  const loaded = { worker: [] as string[], library: [] as string[] }
   page.on('response', (response) => {
     const url = response.url()
     if (/pdf\.worker/.test(url)) loaded.worker.push(url)
     if (!url.endsWith('.js')) return
     void response.body().then((body) => {
-      if (body.length > 300_000) loaded.big.push(url)
+      if (body.includes(PDF_LIBRARY_MARK)) loaded.library.push(url)
     }).catch(() => undefined)
   })
   return loaded
@@ -415,13 +418,13 @@ test.describe('the PDF viewer', () => {
     await expect(page.getByTestId('report')).toBeVisible({ timeout: 40_000 })
     await expect(page.getByTestId('open-viewer')).toBeVisible()
     expect(code.worker).toEqual([])
-    expect(code.big).toEqual([])
+    expect(code.library).toEqual([])
 
     await openViewer(page)
 
     expect(code.worker).toHaveLength(1)
     expect(new URL(code.worker[0] ?? 'http://elsewhere.test').origin).toBe(new URL(page.url()).origin)
-    expect(code.big.length).toBeGreaterThan(0)
+    expect(code.library.length).toBeGreaterThan(0)
     await expect(page.getByTestId('viewer')).toHaveAttribute('data-status', 'ready')
   })
 

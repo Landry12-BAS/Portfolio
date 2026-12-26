@@ -118,6 +118,16 @@ describe('LB-04\'s additions to the Content Security Policy', () => {
     }
   })
 
+  it('keeps the boards\' own policies whatever the framework calls their rule: Nuxt 4.7 renames the route', () => {
+    const rules: SecurityRules = {}
+    for (const [route, rule] of Object.entries(baseRules())) rules[route.replace('*/board', ':_2/board')] = rule
+    addLb04Policy(rules)
+
+    for (const route of LB04_BOARD_PAGE_ROUTES) {
+      expect(directive(rules, route, 'trusted-types')).toEqual(['vue', 'lb-turnstile', PDF_WORKER_POLICY])
+    }
+  })
+
   it('leaves every other rule exactly as it was, and touches neither the script nor the connect sources', () => {
     const rules = baseRules()
     addLb04Policy(rules)

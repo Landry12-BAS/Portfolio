@@ -5,7 +5,7 @@
   "description": "The LB systems built on Node: one Fastify monolith with a BullMQ worker, and one Postgres schema per system. LB-08 Automation Studio today.",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.22.3"
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/main.ts",
@@ -35,9 +35,9 @@
     "@lb/contracts": "workspace:*",
     "ai": "^7.0.126",
     "axe-core": "4.13.0",
-    "bullmq": "^6.3.11",
+    "bullmq": "~6.3.19",
     "drizzle-orm": "^0.45.3",
-    "fastify": "^5.12.5",
+    "fastify": "^5.12.10",
     "fastify-type-provider-zod": "^7.0.0",
     "ioredis": "^6.0.0",
     "pdfjs-dist": "^6.3.289",
@@ -48,15 +48,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "^12.2.0",
-    "@testcontainers/redis": "^12.1.0",
+    "@testcontainers/postgresql": "^12.2.3",
+    "@testcontainers/redis": "^12.2.3",
     "@types/node": "^24.19.0",
     "@types/pg": "^8.15.0",
     "@types/ws": "8.18.1",
     "drizzle-kit": "^0.31.11",
     "pdf-lib": "^1.17.1",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.2",
-    "ws": "8.22.0"
+    "vitest": "^5.1.2",
+    "ws": "8.23.4"
   }
 }
