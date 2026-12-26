@@ -163,10 +163,12 @@ Add each new command to the Commands section in the change that introduces it.
 
 [`docs/DESIGN.md`](docs/DESIGN.md) is the whole of it. What a change must keep:
 
-- Light theme by default; a dark theme follows the visitor's system setting, with a toggle.
+- A first visit opens on the near-black page (owner's brief of 2026-12-26); the switch offers the light theme, and Auto,
+  which follows the visitor's system setting. Every page is checked in both.
 - Each project has one colour, set by `data-project` and defined in `packages/ui`'s `projects.css`: ground, ink,
   second-rank ink and mark, light and dark. A test computes their contrast. A screen shows one of them at a time: the
-  open spine and the first project of a chapter on the home page, the head of the project's own page and demo.
+  featured project's panel on the home page, the open spine and the first project of a chapter on `/projects`, the head
+  of the project's own page and demo.
   Everything else is the plain page.
 - Everything else comes from the tokens in `packages/ui`, and every token has a light and a dark value. No hard-coded
   colors, and no gradients outside the LB mark. Signal blue is for focus.
@@ -176,7 +178,8 @@ Add each new command to the Commands section in the change that introduces it.
 - Nothing fades: text moves or is there. A page change grows the pressed sheet into the next page's head.
 - A chart that must tell series apart uses the eight `--lb-series-*` tokens, for data marks only.
 - Icons come only from `@lb/icons`, drawn in the logo's pattern. No emoji, no
-  third-party icon sets.
+  third-party icon sets. The four 3D pictures of the home page (`apps/web/app/assets/home`) are decoration, not icons:
+  empty alternative text, a width and a height, and no other use.
 - The LB mark comes only from the files in `brand/`: `lb-mark-light.svg` in the light
   theme, `lb-mark-dark.svg` in the dark theme. Never redraw, recolour or retype it.
 - WCAG 2.2 AA in both themes, full keyboard use, `prefers-reduced-motion` respected.
