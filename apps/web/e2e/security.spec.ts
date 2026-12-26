@@ -77,6 +77,20 @@ test.describe('the policy of LB-02\'s board pages (docs/SECURITY.md, section 3)'
   })
 })
 
+test.describe('the policy every board page has, read from the header the server sends', () => {
+  for (const board of ['lb-01', 'lb-02', 'lb-03', 'lb-04', 'lb-05', 'lb-06', 'lb-07', 'lb-08', 'lb-09', 'lb-10']) {
+    test(`${board} may run Vue and the Turnstile check, in both languages`, async ({ request }) => {
+      for (const path of [`/systems/${board}/board`, `/cs/systems/${board}/board`]) {
+        const csp = (await request.get(path)).headers()['content-security-policy'] ?? ''
+        // LB-02 and LB-04 add a policy of their own after these two, and must not lose them.
+        expect(csp, path).toContain('trusted-types vue lb-turnstile')
+        expect(csp, path).toContain('frame-src https://challenges.cloudflare.com')
+        expect(csp, path).toContain('require-trusted-types-for \'script\'')
+      }
+    })
+  }
+})
+
 test.describe('the policy of LB-09\'s board pages (docs/SECURITY.md, section 3)', () => {
   // The WebSocket origin the end-to-end server's API listens on, which the site names in the policy of these pages only.
   const socket = `ws://127.0.0.1:${process.env.E2E_MOCK_PORT ?? 8121}`

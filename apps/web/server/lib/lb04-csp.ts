@@ -16,27 +16,15 @@
 // specific one's, so each array here is written out in full.
 import type { NuxtSecurityRouteRules } from 'nuxt-security'
 
+import { BOARD_POLICY } from '../../shared/board-policy.ts'
 import { LB04_BOARD_PAGE_ROUTES, PDF_WORKER_POLICY } from '../../shared/lb04-viewer.ts'
-
-// The route rules that already give the boards their policy (nuxt.config.ts).
-const ANY_BOARD_ROUTE = '/systems/*/board'
 
 /** The route rules by route, as nuxt-security keeps them. */
 export type SecurityRules = Record<string, NuxtSecurityRouteRules>
 
-/** Reads the sources one rule gives a directive, or none when the rule does not say. */
-function sourcesOf(rule: NuxtSecurityRouteRules | undefined, directive: string): string[] {
-  const headers = rule?.headers
-  if (!headers) return []
-  const policy: unknown = headers.contentSecurityPolicy
-  if (typeof policy !== 'object' || policy === null) return []
-  const value = (policy as Record<string, unknown>)[directive]
-  return Array.isArray(value) ? value.filter((source): source is string => typeof source === 'string') : []
-}
-
 /** Adds LB-04's additions to the rules for its two pages. */
 export function addLb04Policy(rules: SecurityRules): void {
-  const trustedTypes = [...new Set([...sourcesOf(rules[ANY_BOARD_ROUTE], 'trusted-types'), PDF_WORKER_POLICY])]
+  const trustedTypes = [...BOARD_POLICY['trusted-types'], PDF_WORKER_POLICY]
   for (const route of LB04_BOARD_PAGE_ROUTES) {
     const existing = rules[route]
     const headers = existing?.headers || undefined
