@@ -553,10 +553,9 @@ test.describe('both languages and the reading modes', () => {
     await expect(page.getByTestId('asked-question')).not.toHaveAttribute('lang', 'en')
   })
 
-  test('shows less in the Brief reading, and the datasheet links to the board in both languages', async ({ page }) => {
+  test('shows less in the Brief reading, and the project page links to the demo in both languages', async ({ page }) => {
     await page.goto('/systems/lb-05')
-    await expect(page.getByText('The evaluation board for this part is open.')).toBeVisible()
-    await page.getByRole('link', { name: 'Open the evaluation board' }).first().click()
+    await page.getByRole('link', { name: 'Open the demo' }).first().click()
     await expect(page).toHaveURL(/\/systems\/lb-05\/board$/)
     await expect(page.getByTestId('quota')).toContainText('25 of 25')
     await expect(page.getByTestId('semantic')).toBeVisible()
@@ -572,7 +571,7 @@ test.describe('both languages and the reading modes', () => {
     await expect(page.getByTestId('quota')).toBeVisible()
 
     await page.goto('/cs/systems/lb-05')
-    await page.getByRole('link', { name: 'Otevřít vývojovou desku' }).first().click()
+    await page.getByRole('link', { name: 'Otevřít demo' }).first().click()
     await expect(page).toHaveURL(/\/cs\/systems\/lb-05\/board$/)
   })
 

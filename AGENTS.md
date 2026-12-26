@@ -4,19 +4,23 @@ Guidance for coding agents working in this repository.
 
 ## Project
 
-A live AI portfolio: ten AI systems (LB-01 to LB-10) built around one reference business,
-Basalt & Bean Coffee Co. (invented for the platform; its data is generated), on a shared
-platform (LB-00). The site never calls it fictional: the owner's rule of 2026-10-11 is that
-the copy reads as a product, so it says "reference business" and "demo data". Every system runs live on the
-main site and any visitor can try it, inspect its trace, and try to break it.
+A live portfolio of ten working projects. Four are AI systems with a back end (LB-01, LB-05, LB-06, LB-10), built
+around one reference business, Basalt & Bean Coffee Co. (invented for the platform; its data is generated), on a
+shared platform (LB-00). Six run wholly in the visitor's browser (LB-11 to LB-16). Six more systems (LB-02, LB-03,
+LB-04, LB-07, LB-08, LB-09) are built and off the site since 2026-12-26 by the owner's decision, with their code,
+services and tests kept: `apps/web/shared/data/shelf.ts` is the one list of what is on it. The site never calls the
+business fictional: the owner's rule of 2026-10-11 is that
+the copy reads as a product, so it says "reference business" and "demo data". Every project runs live on the
+main site and any visitor can try it and try to break it.
 
 - Stack and the reasons behind it: [`docs/STACK.md`](docs/STACK.md)
 - How each system is built and shipped: [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md)
-- Brand: Landry Bodjona, logo mark LB ([`brand/`](brand/README.md)). Part numbers and
+- How the site looks and moves, and why: [`docs/DESIGN.md`](docs/DESIGN.md)
+- Brand: Tchiwa Kibolou Bodjona (`apps/web/shared/owner.ts`), logo mark LB ([`brand/`](brand/README.md)). Part numbers and
   internal names use the LB prefix (`LB-01`, `lb-fast`).
 
-Status: all ten systems are built and on the site. Each is a back end, an evaluation board in English
-and Czech at `/systems/lb-NN/board`, a datasheet and tests; each service's README says how it works and
+Status: LB-01 to LB-10 are each a back end, a demo in English
+and Czech at `/systems/lb-NN/board`, a project page and tests; each service's README says how it works and
 what it measured, and what it did not. Provider keys reach the development environment only as network
 secrets its proxy adds (never in the repository, a session or the site's settings), and the curated
 samples were run for real through the gateway on a development machine's local stack: most of them have a
@@ -38,12 +42,23 @@ are the measured numbers), and every doc says where a number was measured and on
 | LB-07 | QA Engineer | `services/node-systems`, `lb07`, and the `lb07-sandbox` container | the browser runs in its own container (`just test-lb07-sandbox` proves it); the model never writes code that runs |
 | LB-08 | Automation Studio | `services/node-systems`, `lb08` | workflow graphs checked by one schema; BullMQ engine with replay |
 
+| LB-11 | Route Planner | `apps/web/shared/labs/route.ts`, `app/boards/lb-11` | simulated annealing on straight-line distances; the page says so |
+| LB-12 | Demand Forecaster | `shared/labs/forecast.ts`, `app/boards/lb-12` | tested on four hidden weeks against repeating last week, and says when that wins |
+| LB-13 | Privacy Filter | `shared/labs/privacy.ts` with its cases, `app/boards/lb-13` | patterns with check digits; every pattern must stay fast on hostile text (`lab-privacy.test.ts`) |
+| LB-14 | Text Trainer | `shared/router/model.ts` and `examples.ts`, `app/boards/lb-14` | the model behind the home page's field; its 80 test sentences are never trained on |
+| LB-15 | Feedback Trainer | `shared/labs/preference.ts`, `app/boards/lb-15` | a reward model from pairs, with three people who choose differently |
+| LB-16 | Sketch Trainer | `shared/labs/sketch.ts`, `app/boards/lb-16` | a small neural network; its slopes are checked against measured ones |
+
+The six in the browser are plain TypeScript with no library, no server call and no model call: nothing a visitor
+enters may leave the page (`e2e/lab.spec.ts` watches the network). Engines live in `shared/labs` and know nothing of
+Vue; anything handed to one from a reactive value is copied to plain objects first, or it runs many times slower.
+
 The shared design lives in the playbook ([`docs/PLAYBOOK.md`](docs/PLAYBOOK.md)) and in the READMEs of
 `services/*`, `packages/*` and `apps/web`. The box's memory is counted in waves (a deploy's jobs run in
 three waves and only the biggest counts, with the nightly backup under the deploy's lock): `just
 infra-check` fails a change that breaks it, and `docs/DEPLOY.md` says why.
 
-What is not done: the one sample still without a recording (LB-07's partner link, `just record-sample
+What is not done: the one sample still without a recording (LB-07's partner link, off the site now, `just record-sample
 <system> <sample>`), the live evals (`just eval-lb0N`, `just wer-lb09` in fast mode) and the nightly, judge
 and gate of LB-10, which the free tiers' daily budgets spread over several days; and timings under load on
 the box's Ampere A1 (the platform has run there since 2026-10-10, `docs/DEPLOY.md` part 11, but every
@@ -137,7 +152,7 @@ Add each new command to the Commands section in the change that introduces it.
   they import: the board kit and each system's board keep theirs in
   `i18n/locales/boards/<name>.en.ts` and `.cs.ts`. `cs.ts` must satisfy the English
   shape, so a missing translation fails the type check.
-- Datasheet text: English in `apps/web/shared/data/systems.ts` (the source of truth),
+- Project text: English in `apps/web/shared/data/systems.ts` (the source of truth),
   Czech in `systems.cs.ts`. Unit tests check that the two match field by field.
 - The language lives in the URL, never in a cookie. Links use `<NuxtLinkLocale>` so a
   visitor stays in their language.
@@ -146,16 +161,19 @@ Add each new command to the Commands section in the change that introduces it.
 
 ## Design rules
 
-- Light theme by default; a dark theme follows the visitor's system setting, with a
-  toggle. Both follow electronic component datasheets: part numbers, spec tables,
-  numbered figures, revision history.
-- Colors and type come from the tokens in `packages/ui`, and every token has a light
-  and a dark value. Archivo (display and text) and Martian Mono (data). No hard-coded
-  colors, and no gradients outside the LB mark.
-- Signal blue, the logo's ribbon, is the one accent colour. The evaluation board, in
-  a deep shade of it, marks live demos and nothing else. A chart that must tell series
-  apart uses the eight `--lb-series-*` tokens (the first is signal blue, so a chart of
-  one series is blue), for data marks only.
+[`docs/DESIGN.md`](docs/DESIGN.md) is the whole of it. What a change must keep:
+
+- Light theme by default; a dark theme follows the visitor's system setting, with a toggle.
+- Each project has one colour of paper, set by `data-project` and defined in `packages/ui`'s `projects.css`: ground,
+  ink, second-rank ink, mark and wash, light and dark. A test computes their contrast. A project's colour appears only
+  on that project.
+- Everything else comes from the tokens in `packages/ui`, and every token has a light and a dark value. No hard-coded
+  colors, and no gradients outside the LB mark. Signal blue is for focus.
+- Type: Archivo across its width axis (condensed and heavy for names, normal for text); Martian Mono only for code,
+  prompts and traces.
+- A scene shows the project working: a recorded run for one with a back end, the engine itself for one in the browser.
+- Nothing fades: text moves or is there. A page change grows the pressed sheet into the next page's head.
+- A chart that must tell series apart uses the eight `--lb-series-*` tokens, for data marks only.
 - Icons come only from `@lb/icons`, drawn in the logo's pattern. No emoji, no
   third-party icon sets.
 - The LB mark comes only from the files in `brand/`: `lb-mark-light.svg` in the light

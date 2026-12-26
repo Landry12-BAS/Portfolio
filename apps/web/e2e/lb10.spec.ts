@@ -246,7 +246,7 @@ test.describe('the nightly, the reading modes, the keyboard, Czech and a phone',
     })
     await control(page, 'baselines', { baselines: [{ pack: 'lb01-drafter', pack_version: '0123456789abcdef', alias: 'lb-eval-groq-120b', score: 0.8, low: 0.6, high: 1, cases: 20, measured_on: '2026-10-01', source: 'live' }] })
     await openBoard(page)
-    await expect(page.getByTestId('nightly-results')).toContainText('LB-01 reply drafter')
+    await expect(page.getByTestId('nightly-results')).toContainText('Reply drafter, support desk')
     await expect(page.getByTestId('judge-row')).toHaveAttribute('data-counts', 'false')
     await expect(page.getByTestId('baseline-row')).toHaveCount(1)
   })

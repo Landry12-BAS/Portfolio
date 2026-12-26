@@ -1,69 +1,65 @@
-The design of the site: the direction the owner chose and the rules it runs on
+The design of the site: ten projects, first to last, each on its own sheet
 
-Written on 2026-10-11, after the owner chose between six directions for the landing page's first screen (docs/DESIGN-BRIEF.md says how). He chose a mix of two: "the Scope first" and "ten signals". This file is the design system as it stands; it grows with each slice (the landing page, then LB-01, LB-02 and on).
+Rewritten on 2026-12-26, when the owner asked for a complete redesign of the site from the home page to the last project, for six of the ten projects to leave it, and for six new ones, some of them about training an AI. It replaces the direction of 2026-10-11 (the Scope first, ten signals), which docs/DESIGN-BRIEF.md records.
 
 The idea, in one line
 
-The site shows its own work. The first thing a visitor sees is a real recorded run playing in the Scope, and the ten systems are shown working, not listed.
+A shelf of ten coloured sheets. Each project has one colour of paper, and that colour is the only decoration it gets: it is its spine on the shelf, its band on the home page, the head of its page and of its demo. On the sheet stands the project itself, working.
 
-The first screen
+The home page, top to bottom
 
-1. Left, the headline, the lede, two ways in (pick a system, read this trace) and a stamp with the facts: no accounts, two languages, free model tiers behind one gateway.
-2. Right, the Scope: the nine steps of LB-01's torn-bag run as bars on one time axis, the model call under each with its tokens, a playhead that crosses the run in the run's own time (10.9 seconds) and starts again. The numbers come from the recording in apps/web/recordings; shared/data/hero-trace.ts holds them and a unit test keeps them equal to the file.
-3. Under the fold's edge, the wall: ten tiles, one per system, each with a small scene of that system at work, the part number, the back end, the name and what a visitor does there. The tile opens the datasheet.
-4. Then the sections that were there: the selection guide with its filters, what every system page shows, the build order.
+1. The headline and a field that asks what the visitor needs done. A small model trains in the browser when the page opens (LB-14's own engine) and finds the project from a sentence, in English or Czech. The line under the shelf says how it did on sentences it had never seen, measured on the spot.
+2. The shelf: ten spines. The one that fits, or the one under the pointer or the focus, opens and says what it does. On a phone the shelf is a list.
+3. Three chapters: agents with a back end (LB-01, LB-05, LB-06, LB-10), everyday problems solved in the browser (LB-11, LB-12, LB-13), and training an AI (LB-14, LB-15, LB-16). Each project is a band with its scene.
+4. About, and a way to reach the owner.
 
-What a visitor should remember after ten seconds: the trace moving, and ten machines working.
+The scenes
+
+A scene is never a picture of a project. For the four with a back end it is drawn from a recorded run (apps/web/recordings, reduced in shared/data, with unit tests that reduce the recordings again). For the six in the browser it is the engine itself, running on the page. Each can be touched: plan the route again, read a month off the chart, show what the filter hid, choose an answer, draw a shape.
+
+A project's page
+
+The head on the project's colour with its name, one sentence, the way into the demo, the code and the scene. Then a story in one column: the problem, what can be tried, how a run goes, the decisions, what was measured, the limits. At the foot, the next project on its own colour, so the ten read from first to last and round again.
 
 Type
 
-Archivo for display and text, Martian Mono for data, both served by the site. The headline at font-stretch 118 percent, weight 800, line-height 0.96, from 2.4 rem on a phone to 5.2 rem on a desktop. Kickers and every number in the mono face, in capitals with wide tracking, 10 to 12 pixels.
+Archivo, one family, used across its width axis. Names and headings are heavy and condensed (lb-display); text is set at its normal width, 17 to 19 pixels, no more than about 62 characters to a line. Martian Mono only where the characters are the point: code, prompts, a trace.
 
 Colour
 
-Only the tokens in packages/ui/app/assets/css/tokens.css, each with a light and a dark value. Signal blue stays the one accent: the kicker, the lit tile, the playhead, the pulse. The Scope's four channels keep their colours (model, tool, retrieval, guard) in the hero exactly as in the real Scope, so a visitor who opens a board recognises them. A scene that draws a document uses the paper tokens, white in both themes. No gradients, no new colours: the chosen direction did not need the two rules it was allowed to bend.
+1. The page is a neutral desk and sheet, from the tokens in packages/ui/app/assets/css/tokens.css, each with a light and a dark value.
+2. The ten project colours live in packages/ui/app/assets/css/projects.css, set by data-project: the ground, the ink on it, the second-rank ink, the mark for bars and lines, and a pale wash. In the dark theme the ground turns deep and the mark keeps the hue.
+3. packages/ui/test/projects.test.ts computes the contrast of every pair in both themes: ink at least 6.8 to 1 on its ground, second-rank ink at least 4.8.
+4. Signal blue, the logo's ribbon, marks focus and nothing else. No gradients outside the mark.
 
 Motion
 
-1. Everything moves with CSS alone: keyframes and transitions, no library. The security policy stays as it is.
-2. One pace for the whole site, in tokens: fast (160 ms) for a control that answers, slow (420 ms) for a part that arrives as the page is scrolled, enter (640 ms) for a page's first screen, and one easing, quick to start and soft to land.
-3. The first screen comes in once, top to bottom, the Scope a beat after the headline: it rises and wipes in, the way a sheet prints. What is below the fold comes in as the visitor reaches it, with a short rise, siblings staggered by 50 ms (useRevealOnScroll). Nothing fades: text at partial opacity reads as low contrast, to an accessibility check that runs while it arrives and to anyone who catches that moment. Nothing is ever hidden from someone who can see it: the page renders whole, and only parts still below the fold are set back, once the page is scripted.
-4. Pages change with a four-pixel rise of the new page; the old one leaves at once. No fade here either: a visitor who follows a link within the site reaches the next page's text at once, at full contrast.
-5. One load-bearing motion per screen: the playhead. The tiles' scenes are quiet loops, under four seconds each, and none carries meaning on its own.
-6. Every animation has a still state under prefers-reduced-motion: the playhead parks at the drafting step, the scenes stop, hover lifts are off, the reveals and page changes are instant.
-7. Hover lifts a tile two pixels and darkens its border; nothing else reacts to the pointer.
+1. CSS and the browser's own animations, no library. The security policy stays as it is.
+2. Opening a project is the one large movement: the sheet that was pressed grows into the head of the page it leads to (view transitions, base.css and app/plugins/sheets.client.ts). Only the box moves; the new page is drawn at its own size from the first frame, so no text is stretched or half faded.
+3. Scroll moves what the reader comes to: a scene rises into its band, the bars of a recorded run grow, the line between the steps draws itself (animation-timeline: view(), and nothing at all where a browser lacks it).
+4. Inside a scene, movement is the project's own work: a route untangling, a loss falling, a hand drawing.
+5. Nothing fades. Text at partial opacity reads as low contrast to a check that runs while it arrives and to anyone who catches that moment.
+6. With prefers-reduced-motion every scene shows its result at once and pages change instantly.
 
-Layout
+The demos
 
-1. The page keeps its 16 pixel gutter and its sheet. The hero is a 5 to 7 grid on a desktop and one column under 980 pixels.
-2. The wall is five tiles across, three under 1100 pixels, two under 640, where the scenes shrink and the one-line action gives way to the name alone.
-3. Every link and button is at least 44 pixels tall.
+The four with a back end keep their boards, on the new sheet (components/board). The six in the browser share one bench (components/lab/Bench.vue and bench.css) and say at the foot that nothing entered leaves the page; e2e/lab.spec.ts proves it by watching the network.
 
 Honesty
 
-1. A replay is labelled a replay, in the Scope's header.
-2. The hero says when the run was recorded.
-3. The scenes are decoration and are hidden from assistive technology; the words on each tile say everything the scene does.
+1. A recorded run says it is recorded, and when.
+2. Every number on a project's page is measured, and a unit test measures it again: the seven engine tests (apps/web/test/unit/lab-*.test.ts, router.test.ts) fail when a claim drifts from the code.
+3. A model that is unsure says so. The forecaster names the products where repeating last week beats it.
 
-The datasheet (from the LB-01 slice, 2026-10-11)
+Layout and access
 
-A datasheet states what was measured, under what conditions. Each system's page keeps its title block, its Brief and Technical readings and its operating limits, and the Technical reading gains two things the recordings can prove:
+1. The text sits in one width (lb-wrap); the coloured bands run to both edges of the window.
+2. One column under 1000 pixels. Nothing scrolls sideways at 360, in either language.
+3. Every control is at least 36 pixels tall, 40 or more on a phone, and works from the keyboard. A panel that scrolls takes the focus.
+4. axe runs on every page and every demo, before and after use, in both themes.
 
-1. Figure 1, time per step: the signal chain drawn as one recorded run, a row per step in the chain's order, a bar against the longest step, the time in words beside it, in the Scope's four channel colours (a plain step in ink). The caption names the sample, the number of steps, the total time and the day. The bars grow in once, left to right, 40 ms apart, and nothing fades; the names and times are text, so the figure reads without the bars. A part with no reduced recording lists its chain as before.
-2. Table 2, measured characteristics: one row per curated sample, with its language, steps taken, calls through the gateway, tokens in and out, time, and how the run ended. The row where a person had to take over is set in bold. The note under the table says the day, the machine and the free tiers it was measured on, and that a live run varies.
-3. Table 1 is the operating limits, captioned so. Numbers are grouped in the visitor's language (1,351 and 1 351) and days are written out.
-4. The title block: the part number larger in the mono face, the name at the headline's stretch, and a third line on the right that says what a visitor does there.
+Taking a project off the site
 
-The numbers come from apps/web/recordings, reduced by shared/data/measured.ts and shared/data/hero-trace.ts; unit tests reduce every recording again and fail when a constant drifts. Adding a system to the datasheet's figures means a recording, a reduced constant and the test, nothing typed in by hand.
+shared/data/shelf.ts says which projects are on the site and in what order. The six that left (LB-02, LB-03, LB-04, LB-07, LB-08, LB-09) keep their code, services and tests; their addresses lead to the home page with a temporary redirect (nuxt.config.ts). Moving a project back is one line there, plus a colour in projects.css and a scene in components/stage.
 
-The board follows the same colours: a finished pipeline step shows how long it took and takes the channel of the call it made, read from its span, so a run reads the same on the landing page, the datasheet and the board.
-
-Where it lives
-
-1. apps/web/app/components/home/HeroScope.vue, SystemsWall.vue and TileScene.vue.
-2. apps/web/shared/data/hero-trace.ts and its test, apps/web/test/unit/hero-trace.test.ts.
-3. The strings under home.hero and home.wall in apps/web/i18n/locales/en.ts and cs.ts.
-4. apps/web/app/components/datasheet/RunFigure.vue and MeasuredTable.vue, apps/web/app/composables/useDatasheetFormat.ts, apps/web/shared/data/measured.ts and its test, and the strings under datasheet.figure and datasheet.measured.
-5. apps/web/app/boards/lb-01/pipeline.ts and components/PipelineSteps.vue.
-
-Still to come in this slice, once the owner sends them: his own presence on the page (a short text, where to reach him, a CV, a portrait if he wants one) and the image shown when a link is shared.
+Still to come, once the owner sends them: a portrait, a CV, an address to write to, and the image shown when a link is shared.

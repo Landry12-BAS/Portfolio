@@ -6,16 +6,16 @@ for (const prefix of ['', '/cs']) {
     const datasheet = `${prefix}/systems/lb-01`
     const board = `${datasheet}/board`
     await page.goto(datasheet)
-    const open = prefix ? 'Otevřít vývojovou desku' : 'Open the evaluation board'
+    const open = prefix ? 'Otevřít demo' : 'Open the demo'
     const [document] = await Promise.all([
       page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === board),
       page.getByRole('link', { name: open }).first().click(),
     ])
     expect(document.headers()['content-security-policy']).toContain('trusted-types vue lb-turnstile')
     expect(document.headers()['content-security-policy']).toContain('frame-src https://challenges.cloudflare.com')
-    await expect(page.getByRole('heading', { name: /^LB-01 / })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: prefix ? 'Agent zákaznické podpory' : 'Support Desk Agent' })).toBeVisible()
 
-    const back = prefix ? 'Zpět na katalogový list' : 'Back to the datasheet'
+    const back = prefix ? 'O tomto projektu' : 'About this project'
     const [returned] = await Promise.all([
       page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === datasheet),
       page.getByRole('link', { name: back, exact: true }).click(),

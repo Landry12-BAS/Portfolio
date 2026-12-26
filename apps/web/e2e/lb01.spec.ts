@@ -164,7 +164,7 @@ test.describe('a live ticket from the visitor\'s own text', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trace of a run')
     await expect(page.getByTestId('scope-row').first()).toContainText('support ticket')
     await expect(page.getByTestId('scope-row')).toHaveCount(20)
-    await expect(page.locator('.facts a[href="/systems/lb-01"]')).toContainText('LB-01')
+    await expect(page.locator('.facts a[href="/systems/lb-01"]')).toHaveText('Support Desk Agent')
   })
 
   test('works in Czech, from the visitor\'s own text to a decision', async ({ page }) => {
@@ -266,11 +266,10 @@ test.describe('when something fails', () => {
   })
 })
 
-test.describe('reading modes, the datasheet link and the headers', () => {
-  test('shows less in the Brief reading, and the datasheet links to the board in both languages', async ({ page }) => {
+test.describe('reading modes, the project link and the headers', () => {
+  test('shows less in the Brief reading, and the project page links to the demo in both languages', async ({ page }) => {
     await page.goto('/systems/lb-01')
-    await expect(page.getByText('The evaluation board for this part is open.')).toBeVisible()
-    await page.getByRole('link', { name: 'Open the evaluation board' }).first().click()
+    await page.getByRole('link', { name: 'Open the demo' }).first().click()
     await expect(page).toHaveURL(/\/systems\/lb-01\/board$/)
     await expect(page.getByTestId('quota')).toContainText('20 of 20')
     await expect(page.locator('.pipeline')).toBeVisible()
@@ -281,7 +280,7 @@ test.describe('reading modes, the datasheet link and the headers', () => {
     await expect(page.getByTestId('quota')).toBeVisible()
 
     await page.goto('/cs/systems/lb-01')
-    await page.getByRole('link', { name: 'Otevřít vývojovou desku' }).first().click()
+    await page.getByRole('link', { name: 'Otevřít demo' }).first().click()
     await expect(page).toHaveURL(/\/cs\/systems\/lb-01\/board$/)
   })
 

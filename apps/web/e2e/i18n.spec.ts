@@ -1,6 +1,6 @@
 // End-to-end tests for the two languages: Czech pages at /cs, the page language and
 // hreflang links, the language switch, and links that stay in the visitor's language.
-import { expect, pressUntilPressed, test } from './fixtures'
+import { expect, test } from './fixtures'
 
 test.describe('languages', () => {
   test('keeps mobile navigation and settings inside the viewport', async ({ page }) => {
@@ -54,9 +54,9 @@ test.describe('languages', () => {
   test('serves Czech at /cs, marked as Czech for browsers and search engines', async ({ page }) => {
     await page.goto('/cs')
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
-    await expect(page).toHaveTitle('Full-stack a AI vývojář · Landry Bodjona')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vyvíjím AI systémy, které můžete používat, kontrolovat a kterým můžete důvěřovat.')
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Portfolio Landryho Bodjony/)
+    await expect(page).toHaveTitle('Full-stack a AI vývojář · Tchiwa Kibolou Bodjona')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deset funkčních systémů, které si můžete otevřít, spustit a zkusit rozbít.')
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Tchiwa Kibolou Bodjona/)
 
     // Each page links to its twin in the other language, and to a default for everyone else.
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /^https?:\/\/[^/]+\/?$/)
@@ -71,29 +71,27 @@ test.describe('languages', () => {
     await expect(languages.getByRole('link', { name: 'EN English' })).toHaveAttribute('aria-current', 'true')
   })
 
-  test('switches a datasheet to Czech and back, staying on the same part', async ({ page }) => {
+  test('switches a project page to Czech and back, staying on the same project', async ({ page }) => {
     await page.goto('/systems/lb-01')
     await page.getByRole('navigation', { name: 'Language' }).getByRole('link', { name: 'CZ Čeština' }).click()
     await expect(page).toHaveURL(/\/cs\/systems\/lb-01$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agent zákaznické podpory')
-    await expect(page.getByRole('heading', { name: 'Signálový řetězec' })).toBeVisible()
-    await expect(page.getByRole('table', { name: 'Tabulka 1. Provozní limity' })).toContainText('Požadavků na návštěvníka za den')
+    await expect(page.getByRole('heading', { name: 'Jak probíhá jeden běh' })).toBeVisible()
+    await expect(page.getByRole('main')).toContainText('Požadavků na návštěvníka za den')
 
     await page.getByRole('navigation', { name: 'Jazyk' }).getByRole('link', { name: 'EN English' }).click()
     await expect(page).toHaveURL(/\/systems\/lb-01$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Support Desk Agent')
   })
 
-  test('filters the catalog in Czech and keeps its links in Czech', async ({ page }) => {
+  test('finds a project from a Czech sentence and keeps its links in Czech', async ({ page }) => {
     await page.goto('/cs')
-    const backend = page.getByRole('group', { name: 'Filtrovat podle backendu' })
-    // The first press may land before hydration; see pressUntilPressed.
-    await pressUntilPressed(backend.getByRole('button', { name: 'Django' }))
-    await expect(page.getByText('Zobrazeno 3 z 10 systémů')).toBeVisible()
+    await expect(page.locator('.trained')).toContainText('natrénoval ve vašem prohlížeči')
+    await page.getByRole('textbox', { name: 'Co potřebujete vyřešit?' }).fill('zákazník chce vrátit peníze')
+    await page.getByRole('button', { name: 'Otevřít: Agent zákaznické podpory' }).click()
 
-    await page.getByRole('region', { name: 'Systémy' }).getByRole('link', { name: 'LB-09', exact: true }).click()
-    await expect(page).toHaveURL(/\/cs\/systems\/lb-09$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Záznamník schůzek')
+    await expect(page).toHaveURL(/\/cs\/systems\/lb-01$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agent zákaznické podpory')
   })
 
   test('keeps single-letter Czech words off the end of a line', async ({ page }) => {
@@ -104,11 +102,11 @@ test.describe('languages', () => {
     expect(text).not.toContain('návrat k předchozí')
   })
 
-  test('answers an unknown part in Czech with a 404, and goes back to the Czech catalog', async ({ page }) => {
+  test('answers an unknown project in Czech with a 404, and goes back to the Czech home page', async ({ page }) => {
     const response = await page.goto('/cs/systems/lb-99')
     expect(response?.status()).toBe(404)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Díl nenalezen')
-    await page.getByRole('button', { name: 'Zpět do katalogu' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Na této adrese nic není')
+    await page.getByRole('link', { name: 'Zpět na úvodní stránku' }).click()
     await expect(page).toHaveURL(/\/cs$/)
   })
 
