@@ -2,7 +2,7 @@
 // language, once the theme switch has rendered.
 import { expect, test } from './fixtures'
 
-for (const path of ['/', '/cs', '/systems/lb-01', '/cs/systems/lb-06', '/systems/lb-11', '/cs/systems/lb-14', '/runs/none']) {
+for (const path of ['/', '/cs', '/projects', '/cs/projects', '/systems/lb-01', '/cs/systems/lb-06', '/systems/lb-11', '/cs/systems/lb-14', '/runs/none']) {
   test(`${path} fits a 360-pixel screen without sideways scrolling`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto(path)
@@ -15,7 +15,7 @@ for (const path of ['/', '/cs', '/systems/lb-01', '/cs/systems/lb-06', '/systems
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBe(0)
     // The home link keeps its name, however little room there is.
-    await expect(page.getByRole('link', { name: 'Tchiwa Kibolou Bodjona', exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Landry Bodjona', exact: true })).toBeVisible()
   })
 }
 

@@ -33,6 +33,11 @@ export const test = base.extend<{ problems: PageProblems }>({
         window.__cspViolations.push(`${event.violatedDirective} blocked ${event.blockedURI} ${event.sample}`.trim())
       })
     })
+    // The site opens dark for a first visit. The journeys are those of a visitor who chose "Auto", so that each one sees
+    // the theme it asks the browser for (emulateMedia); theme.spec.ts tests the first visit itself.
+    await page.addInitScript(() => {
+      if (location.protocol.startsWith('http') && window === window.top) window.localStorage.setItem('lb-theme', window.localStorage.getItem('lb-theme') ?? 'system')
+    })
     page.on('pageerror', error => problems.errors.push(error.message))
     page.on('console', (message) => {
       if (message.type() !== 'error') return

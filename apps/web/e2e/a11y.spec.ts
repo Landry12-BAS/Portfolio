@@ -3,7 +3,7 @@
 import { expect, test } from './fixtures'
 import { expectNoViolations } from './support/accessibility'
 
-const pages = ['/', '/systems/lb-01', '/systems/lb-99', '/cs', '/cs/systems/lb-05', '/cs/systems/lb-99', '/systems/lb-06', '/systems/lb-10', '/systems/lb-11', '/systems/lb-12', '/systems/lb-13', '/systems/lb-14', '/systems/lb-15', '/systems/lb-16']
+const pages = ['/', '/projects', '/systems/lb-01', '/systems/lb-99', '/cs', '/cs/projects', '/cs/systems/lb-05', '/cs/systems/lb-99', '/systems/lb-06', '/systems/lb-10', '/systems/lb-11', '/systems/lb-12', '/systems/lb-13', '/systems/lb-14', '/systems/lb-15', '/systems/lb-16']
 
 // The class the theme script puts on <html>, matched as a whole word.
 const themeClass = { light: /\blight\b/, dark: /\bdark\b/ } as const

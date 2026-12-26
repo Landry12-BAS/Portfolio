@@ -26,8 +26,9 @@ describe('what the server projects show at a glance', () => {
 
   it('is the recorded incident, a reading a minute, with its moments in order', () => {
     expect(incidentStageOf(recording('lb-06/slow-payment'))).toEqual(INCIDENT_STAGE)
-    const { fault, alert, approved, recovered, errorRates } = INCIDENT_STAGE
-    expect([fault, alert, approved, recovered]).toEqual([fault, alert, approved, recovered].sort((a, b) => a - b))
+    const { fault, alert, diagnosed, approved, recovered, errorRates } = INCIDENT_STAGE
+    const moments = [fault, alert, diagnosed, approved, recovered]
+    expect(moments).toEqual(moments.toSorted((a, b) => a - b))
     expect(errorRates).toHaveLength(recovered + 1)
   })
 

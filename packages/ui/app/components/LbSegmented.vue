@@ -43,10 +43,14 @@ const model = defineModel<V>({ required: true })
 </template>
 
 <style scoped>
+/* On a project's sheet of colour it takes that sheet's ink and ground, as a button does; elsewhere the page's own. */
 .lb-seg {
+  --seg-ink: var(--b-ink, var(--lb-ink));
+  --seg-ground: var(--b-ground, var(--lb-sheet));
+
   display: inline-flex;
   flex: none;
-  border: 1.5px solid var(--lb-ink);
+  border: 1.5px solid var(--seg-ink);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -60,23 +64,23 @@ const model = defineModel<V>({ required: true })
   min-height: 36px;
   padding: 0 12px;
   font: 600 13.5px/1 var(--lb-font-sans);
-  color: var(--lb-ink);
+  color: var(--seg-ink);
   background: transparent;
   border: 0;
   cursor: pointer;
 }
 
 .lb-seg__btn + .lb-seg__btn {
-  border-left: 1.5px solid var(--lb-ink);
+  border-left: 1.5px solid var(--seg-ink);
 }
 
 .lb-seg__btn:hover {
-  background: var(--lb-shade);
+  background: color-mix(in srgb, var(--seg-ink) 10%, transparent);
 }
 
 .lb-seg__btn[aria-pressed="true"] {
-  background: var(--lb-ink);
-  color: var(--lb-sheet);
+  background: var(--seg-ink);
+  color: var(--seg-ground);
 }
 
 .lb-seg__btn:focus-visible {

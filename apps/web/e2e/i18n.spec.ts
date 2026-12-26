@@ -55,7 +55,7 @@ test.describe('languages', () => {
     await page.goto('/cs')
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
     await expect(page).toHaveTitle('Full-stack a AI vývojář · Tchiwa Kibolou Bodjona')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jsem Tchiwa Kibolou Bodjona, full-stack a AI vývojář. Postavil jsem těchto deset projektů a všechny si tu můžete vyzkoušet.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stavím celé produkty.')
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Tchiwa Kibolou Bodjona/)
 
     // Each page links to its twin in the other language, and to a default for everyone else.
@@ -85,7 +85,7 @@ test.describe('languages', () => {
   })
 
   test('finds a project from a Czech sentence and keeps its links in Czech', async ({ page }) => {
-    await page.goto('/cs')
+    await page.goto('/cs/projects')
     await expect(page.locator('.trained')).toContainText('natrénoval ve vašem prohlížeči')
     await page.getByRole('textbox', { name: 'Co potřebujete vyřešit?' }).fill('zákazník chce vrátit peníze')
     await page.getByRole('button', { name: 'Otevřít: Agent zákaznické podpory' }).click()

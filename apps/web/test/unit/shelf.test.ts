@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { findSystemIn, systemsIn } from '#shared/data/datasheets'
-import { CHAPTERS, codeFolderOf, IN_BROWSER, isOnSite, OFF_SITE, ON_SITE } from '#shared/data/shelf'
+import { CHAPTERS, codeFolderOf, FEATURED, IN_BROWSER, isOnSite, LAB, OFF_SITE, ON_SITE } from '#shared/data/shelf'
 import { systems } from '#shared/data/systems'
 
 const REPOSITORY = join(import.meta.dirname, '../../../..')
@@ -28,6 +28,19 @@ describe('the shelf', () => {
 
   it('knows which projects run in the browser: those whose datasheet says so', () => {
     expect(systems.filter(system => system.backend === 'browser').map(system => system.slug)).toEqual([...IN_BROWSER])
+  })
+
+  it('shows four projects on the home page, each on the site and none twice', () => {
+    const shown = [FEATURED, ...LAB]
+    expect(shown.every(slug => isOnSite(slug))).toBe(true)
+    expect(new Set(shown).size).toBe(4)
+  })
+
+  it('has every page of the site in the sitemap, in both languages, and no address that leads away', () => {
+    const sitemap = readFileSync(join(import.meta.dirname, '../../public/sitemap.xml'), 'utf8')
+    const listed = [...sitemap.matchAll(/<loc>https:\/\/landrybodjona\.com([^<]*)<\/loc>/g)].map(match => match[1])
+    const pages = ['', '/projects', ...ON_SITE.map(slug => `/systems/${slug}`)]
+    expect(listed).toEqual(pages.flatMap(page => [page || '/', `/cs${page}`]))
   })
 
   it('says of a slug whether it is on the site', () => {

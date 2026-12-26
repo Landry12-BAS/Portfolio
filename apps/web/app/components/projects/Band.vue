@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// <HomeBand>: one project on the home page: its name, what it does, the two ways in, and the project at a glance. A lead
-// band opens a chapter on a whole sheet of the project's colour; the others stand on the plain page. A wide band sets
-// the words beside the scene, a half one shares the row with its neighbour and sets them above it.
+// <ProjectsBand>: one project on the page of all projects: its name, what it does, the two ways in, and the project at
+// a glance. A lead band opens a chapter on a whole sheet of the project's colour; the others stand on the plain page. A
+// wide band sets the words beside the scene, a half one shares the row with its neighbour and sets them above it.
 import type { OnSite } from '#shared/data/shelf'
 import type { System } from '#shared/schema/system'
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// <SiteToolbar>: the bar that sticks to the top of every page. On a wide screen it holds the name, the four
-// sections of the home page, the language and the theme. On a narrow one everything but the name moves into a
-// panel that opens under the bar and closes on Escape, on a press outside it, on a page change and when the page
+// <SiteToolbar>: the bar that sticks to the top of every page. On a wide screen it holds the name, three sections of
+// the home page, the language, the theme and the way to get in touch. On a narrow one everything but the name moves
+// into a panel that opens under the bar and closes on Escape, on a press outside it, on a page change and when the page
 // is scrolled.
 import type { ColorPreference } from '@lb/ui/types'
 import { LbIcon } from '@lb/icons'
 
-import { OWNER } from '#shared/owner'
+import { NAME_IN_BAR } from '#shared/owner'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -32,12 +32,12 @@ const themeLabels = computed(() => ({
   system: t('toolbar.theme.system'),
 }))
 
-// The sections of the home page, which every page links to.
+// The sections of the home page, which every page links to. The last one, Contact, stands by itself at the end.
+const CONTACT = { path: '/', hash: '#contact' }
 const sections = computed(() => [
-  { hash: '#projects', name: t('toolbar.projects') },
-  { hash: '#training', name: t('toolbar.training') },
+  { hash: '#work', name: t('toolbar.work') },
+  { hash: '#lab', name: t('toolbar.lab') },
   { hash: '#about', name: t('toolbar.about') },
-  { hash: '#contact', name: t('toolbar.contact') },
 ])
 
 /** Closes the panel. */
@@ -95,7 +95,7 @@ onUnmounted(() => {
           :height="22"
           label=""
         />
-        <span class="name">{{ OWNER }}</span>
+        <span class="name">{{ NAME_IN_BAR }}</span>
       </NuxtLinkLocale>
 
       <nav
@@ -126,6 +126,12 @@ onUnmounted(() => {
             />
           </template>
         </ClientOnly>
+        <NuxtLinkLocale
+          class="contact"
+          :to="CONTACT"
+        >
+          {{ t('toolbar.contact') }}
+        </NuxtLinkLocale>
       </div>
 
       <button
@@ -161,6 +167,13 @@ onUnmounted(() => {
           @click="close"
         >
           {{ section.name }}
+        </NuxtLinkLocale>
+        <NuxtLinkLocale
+          class="lb-display"
+          :to="CONTACT"
+          @click="close"
+        >
+          {{ t('toolbar.contact') }}
         </NuxtLinkLocale>
       </nav>
       <div class="panel-settings">
@@ -243,6 +256,25 @@ onUnmounted(() => {
   align-items: center;
 }
 
+.contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--lb-sheet);
+  text-decoration: none;
+  background: var(--lb-ink);
+  border: 1px solid var(--lb-ink);
+  border-radius: 3px;
+}
+
+.contact:hover {
+  color: var(--lb-ink);
+  background: transparent;
+}
+
 /* The same quiet frame as the language switch beside it; in the demos the switch stays solid. */
 .settings :deep(.lb-seg),
 .panel-settings :deep(.lb-seg) {
@@ -270,7 +302,7 @@ onUnmounted(() => {
   display: none;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 900px) {
   .sections,
   .settings {
     display: none;

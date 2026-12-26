@@ -25,12 +25,14 @@ export interface AnalystStage {
   months: number[]
 }
 
-/** LB-06: the share of failed requests, minute by minute, and the four moments that matter. */
+/** LB-06: the share of failed requests, minute by minute, and the five moments that matter. */
 export interface IncidentStage {
   recordedAt: string
   errorRates: number[]
   fault: number
   alert: number
+  /** When the agents ranked the likely causes. */
+  diagnosed: number
   approved: number
   recovered: number
   cause: string
@@ -119,6 +121,7 @@ export function incidentStageOf(recording: Recording): IncidentStage {
     errorRates: events.filter(event => event.kind === 'tick').map(event => tickData.parse(event.data).metrics.web.error_rate),
     fault: first('fault.injected').minute,
     alert: first('alert.fired').minute,
+    diagnosed: first('hypotheses.ranked').minute,
     approved: first('proposal.approved').minute,
     recovered: first('slo.recovered').minute,
     cause: leading.summary,
@@ -180,6 +183,7 @@ export const INCIDENT_STAGE: IncidentStage = {
   errorRates: [0.002, 0.0021, 0.0023, 0.0019, 0.0014, 0.0019, 0.0019, 0.0023, 0.0021, 0.0017, 0.0021, 0.0019, 0.0023, 0.0023, 0.002, 0.0017, 0.0024, 0.0021, 0.0024, 0.0025, 0.0019, 0.0019, 0.002, 0.0022, 0.0022, 0.0017, 0.0025, 0.0019, 0.0016, 0.0018, 0.0388, 0.0686, 0.0663, 0.06, 0.0682, 0.0491, 0.0694, 0.0655, 0.06, 0.0785, 0.0693, 0.056, 0.0697, 0.0454, 0.0636, 0.0552, 0.0732, 0.0594, 0.0767, 0.0514, 0.0504, 0.0586, 0.0699, 0.0603, 0.0548, 0.0786, 0.0681, 0.0554, 0.0576, 0.0426, 0.0655, 0.0015, 0.0014, 0.0017, 0.0025, 0.0018, 0.0015],
   fault: 30,
   alert: 32,
+  diagnosed: 34,
   approved: 60,
   recovered: 66,
   cause: 'External payment provider acme‑pay timed out, causing payment error_rate and latency spikes that cascade to cart and web.',

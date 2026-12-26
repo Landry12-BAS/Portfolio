@@ -1,5 +1,6 @@
 /* LB design tokens. Every colour has a light and a dark value; components use only
-   these variables. The dark values apply when @nuxtjs/color-mode puts `dark` on <html>. */
+   these variables. The dark values apply when @nuxtjs/color-mode puts `dark` on <html>, which it
+   does unless the visitor chose otherwise: the site opens on a near-black page (nuxt.config.ts). */
 :root {
   --lb-desk: #f6f6f3;
   --lb-sheet: #ffffff;
@@ -64,21 +65,29 @@
   --lb-page-line: #045efe;
   --lb-page-ink: #111214;
   --lb-page-marker: #ffe45c;
+  /* The panel a recorded run is shown on: dark in both themes, because it lies on a project's cobalt. Its ink,
+     second-rank ink and hairline, the light cobalt that marks a step of the work, and the amber that marks trouble. */
+  --lb-night: #0b0d12;
+  --lb-night-ink: #f7f8fa;
+  --lb-night-soft: #a6abb3;
+  --lb-night-rule: #262a33;
+  --lb-night-mark: #7ea6ff;
+  --lb-night-alarm: #ffb02e;
   color-scheme: light;
 }
 
 html.dark {
-  --lb-desk: #121315;
-  --lb-sheet: #17191d;
-  --lb-ink: #f0f0ec;
-  --lb-ink-hover: #d2d3d0;
-  --lb-graphite: #a9adb3;
-  --lb-rule: #34373c;
-  --lb-shade: #222529;
+  --lb-desk: #0a0b0d;
+  --lb-sheet: #121417;
+  --lb-ink: #f7f8fa;
+  --lb-ink-hover: #d5d7db;
+  --lb-graphite: #a6abb3;
+  --lb-rule: #2b2e34;
+  --lb-shade: #1c1f24;
   --lb-signal: #7ea6ff;
   --lb-board: #1b2a5c;
   --lb-board-deep: #070a11;
-  --lb-board-tint: #222529;
+  --lb-board-tint: #1c1f24;
   --lb-board-mark: var(--lb-signal);
   --lb-silk: #eef2f9;
   --lb-marker: #5a4e12;
@@ -101,5 +110,11 @@ html.dark {
   --lb-page-line: #045efe;
   --lb-page-ink: #111214;
   --lb-page-marker: #ffe45c;
+  --lb-night: #0b0d12;
+  --lb-night-ink: #f7f8fa;
+  --lb-night-soft: #a6abb3;
+  --lb-night-rule: #262a33;
+  --lb-night-mark: #7ea6ff;
+  --lb-night-alarm: #ffb02e;
   color-scheme: dark;
 }

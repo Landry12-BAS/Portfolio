@@ -18,7 +18,13 @@ useHead(() => ({
   link: [{ rel: 'icon', type: 'image/svg+xml', href: favicon }, ...localeHead.value.link],
   meta: [...localeHead.value.meta],
 }))
-useSeoMeta({ description: () => t('site.description') })
+// The browser draws its own bar in the page's ground: the two values of --lb-desk (packages/ui, tokens.css).
+const DESK = { light: '#f6f6f3', dark: '#0a0b0d' } as const
+const colorMode = useColorMode()
+useSeoMeta({
+  description: () => t('site.description'),
+  themeColor: () => (colorMode.value === 'light' ? DESK.light : DESK.dark),
+})
 </script>
 
 <template>

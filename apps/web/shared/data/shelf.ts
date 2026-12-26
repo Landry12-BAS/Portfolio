@@ -19,6 +19,15 @@ export const CHAPTERS = [
   { key: 'training', projects: ['lb-14', 'lb-15', 'lb-16'] },
 ] as const satisfies readonly { key: string, projects: readonly OnSite[] }[]
 
+/** The project the home page opens with, on a panel of its colour. */
+export const FEATURED = 'lb-06' satisfies OnSite
+
+/** The three projects of the home page's Engineering Lab, each a way straight into its demo. */
+export const LAB = ['lb-01', 'lb-05', 'lb-10'] as const satisfies readonly OnSite[]
+
+/** One project of the Engineering Lab. */
+export type InLab = typeof LAB[number]
+
 /** The projects that run entirely in the visitor's browser: no server, no model provider, no quota. */
 export const IN_BROWSER: readonly string[] = ['lb-11', 'lb-12', 'lb-13', 'lb-14', 'lb-15', 'lb-16']
 
